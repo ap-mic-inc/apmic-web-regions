@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved｜APMIC</title>
+<meta name="description" content="Companies that want AI to understand their professional domain must manage more than model selection. They also need to manage data, training cost, an…">
+<link rel="canonical" href="https://www.apmic.ai/en/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved">
+<meta property="og:description" content="Companies that want AI to understand their professional domain must manage more than model selection. They also need to manage data, training cost, an…">
+<meta property="og:url" content="https://www.apmic.ai/jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_26e26033ed9249f197ea79c1a2319cf1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved","datePublished":"2026-10-22T10:00:00+08:00","dateModified":"2026-11-22T09:24:45.831502+08:00","image":"https://www.apmic.ai/media/import/d13c3d_26e26033ed9249f197ea79c1a2319cf1.webp","author":{"@type":"Organization","name":"APMIC Research"},"publisher":{"@type":"Organization","name":"APMIC"}}</script>
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
+      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+  <header class="article-head">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href="../../../jp/resources/">Resources</a> / <a href="../../../jp/resources/categories/article/">AI Insights</a>
+      </nav>
+      <h1>Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved</h1>
+      <div class="post-meta">
+        <span class="cat">AI Insights</span>
+        <time datetime="2026-10-22">Oct 22, 2026</time>
+        <span>41 min read</span>
+        <span>APMIC Research</span>
+        
+      </div>
+    </div>
+  </header>
+  <div class="container container-narrow article-cover"><img src="../../../media/import/d13c3d_26e26033ed9249f197ea79c1a2319cf1.webp" alt="Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved"></div>
+  <div class="container container-narrow article-body">
+    
+    <div class="prose"><p>Companies that want AI to understand their professional domain must manage more than model selection. They also need to manage data, training cost, and deployment. For this finance experiment, one requirement came first: the data had to stay inside the data center.</p>
+<p>APMIC fine-tuned a large model on an NVIDIA DGX™ B300 server with eight NVIDIA Blackwell Ultra GPUs using Taiwanese financial textbooks and achieved outstanding results: <strong>the model reached close to the base model's finance-benchmark accuracy with shorter reasoning output and a much shorter batch evaluation time</strong>. This shows why domain fine-tuning should be judged by more than correct answers: we should also ask how much output and time are needed to solve the same questions.</p>
+<p>With LoRA (Low-Rank Adaptation) and reasoning enabled, average output fell from 3,352 to 986 tokens, a reduction of about 71%. Under the same benchmark, repeat count, and concurrency settings, the full evaluation took <strong>90.98 minutes for the base model and 14.70 minutes for LoRA</strong>, or about <strong>1/6.19</strong> of the time. Accuracy fell from 78.4 to 75.2. <strong>Although the score decreased, the result shows a substantial improvement in answer-generation efficiency.</strong> Here, efficiency means output volume and batch evaluation time; the result alone does not prove that the model understands the questions better.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>A single server can fine-tune a model of this size</strong>: APMIC used an NVIDIA DGX™ B300 server with eight NVIDIA Blackwell Ultra GPUs to fine-tune NVIDIA Nemotron™ 3.5 Super VL with NVIDIA NeMo™ AutoModel, then deployed it with NVIDIA NIM™. Training, deployment, and evaluation all ran on-premises, with data kept inside the data center. One experiment took only a few hours.</li>
+<li><strong>LoRA used less output and time while staying close to the base model's accuracy</strong>: With reasoning enabled, average output fell by <strong>71%</strong>. Under the same benchmark, repeat count, and concurrency settings, total evaluation time dropped from <strong>90.98 to 14.70 minutes</strong>, about <strong>1/6.19</strong> of the base model's time. Accuracy fell from 78.4 to 75.2, a difference of 3.2 points (Note 5). With reasoning disabled, accuracy was <strong>3.8 points higher</strong> than the base model, but responses took longer; after excluding questions seen during training, the gain was +2.1 points (Note 2).</li>
+<li><strong>Most tool-calling performance was preserved</strong>: On BFCL, LoRA scored about <strong>96–98%</strong> of the base model's score. This gives an AI agent the ability to query or act through external tools, although full multi-turn agent workflows were not evaluated (Note 6).</li>
+<li><strong>Domain data also changes how a model reasons</strong>: Building on APMIC's experience organizing domain data, we checked question overlap, validated training formats, and compared reasoning content. Fine-tuned responses became shorter and more consistent; the next step is to preserve that efficiency while improving performance on harder questions.</li>
+</ul>
+<h2>Background: Why Fine-Tune a 120B Model On-Premises?</h2>
+<p>Financial institutions need AI to understand regulations, lending, trusts, foreign exchange, and other specialized topics. They also need control over where their data is used. When textbooks, internal policies, and exam questions cannot leave the company data center, training and deployment on the company's own servers become an important option.</p>
+<p>In this article, <strong>fine-tuning</strong> means starting with an already trained model and adjusting its parameters with domain data so that its answers better fit the target use case. A <strong>single node</strong> means one server; that server can contain multiple GPUs that work together.</p>
+<p>Nemotron 3.5 Super VL is NVIDIA's hybrid reasoning model. It has about 121B total parameters, or roughly 121 billion parameters, and activates about 12B parameters for each token. A token is a basic unit of text processed by a model. It may be a character, a word, or part of a word, so it cannot be treated as a direct count of Chinese characters.</p>
+<p>Its architecture combines Mamba-2, Transformer attention, and MoE (Mixture of Experts, with 512 routed experts). It also includes a multi-token prediction head (MTP head) and a vision encoder. MoE selects only some experts for a given input, so the total parameter count and the number of active parameters are different. This helps explain compute cost, but it does not mean training only needs to load the active subset of weights.</p>
+<p>The base model already scored above 78 on the Taiwan financial certification benchmark with reasoning enabled. We wanted to answer two questions:</p>
+<ol>
+<li><strong>Can a model of this size be fine-tuned efficiently on a single on-premises node?</strong></li>
+<li><strong>After fine-tuning on Taiwanese financial textbook data, can the model better fit financial applications while retaining tool-calling ability?</strong></li>
+</ol>
+<h2>Experiment Design: Data and Two Fine-Tuning Methods</h2>
+<p>The data preparation builds on <strong>APMIC's practical experience organizing domain data and checking data quality</strong>. In addition to preparing the financial textbook data, we used evaluation to examine what the model learned and which response habits changed.</p>
+<p>The training data contains four Traditional Chinese datasets derived from Taiwanese financial textbooks, with <strong>14,792 examples</strong> covering bank lending, trusts, foreign exchange, financial planning, internal control and auditing, and anti-money laundering. We used supervised fine-tuning (SFT), which means providing answer demonstrations for the model to learn from. Each example contains reasoning (<think>) followed by an answer, so the model learns the style of the reasoning as well as the content.</p>
+<p><strong>LoRA</strong> keeps the original weights frozen and trains a small set of added adapter parameters, so fewer parameters need to be updated. <strong>Full fine-tuning (Full FT)</strong> updates all language-model parameters, giving it a larger adjustment range but requiring more training memory. Neither method updated the vision encoder in this experiment.</p>
+<p>We compared the base model, LoRA, and Full FT on the finance benchmark and tool calling. Because LoRA has a shorter experiment cycle, we used it as the main iteration version first. Full FT combined with general-purpose data, tool-calling data, and other extensions has not yet been fully validated. This article therefore records the results currently available; it does not claim that LoRA is always better than Full FT. The environment, container, training settings, and memory analysis are included in the technical appendices.</p>
+<h2>First Look at the Results: Domain Performance and Tool Calling</h2>
+<p>We evaluated the models from two angles: the Taiwan financial certification benchmark measures domain question answering, while BFCL measures tool-calling ability.</p>
+<p><strong>Thinking ON</strong> means that the model generates reasoning content before its answer. <strong>Thinking OFF</strong> disables that mode. We also call OFF the “fast-answer mode,” but that is only a mode name: after fine-tuning, it is not necessarily faster.</p>
+<p>To keep the comparison consistent, all models used the same generation settings (temperature 1.0 and top_p 0.95), and scores are averages over repeated evaluations. The finance benchmark reports the percentage of questions answered correctly. A question with multiple valid answers receives credit if any valid answer is produced. “Points gained” means a difference in score, not a relative percentage increase.</p>
+<h3>Check for Data Contamination First</h3>
+<p>If an exam question already appeared in the study material, a higher score may partly reflect memorization. Model evaluation has the same problem.</p>
+<p>We used literal matching to identify overlap between the training data and test set. About <strong>10%</strong> of the questions had already appeared in the training data, concentrated in internal control and auditing, foreign exchange, and financial planning. The tables below therefore show both the full benchmark and the “unseen” subset.</p>
+<p>“Unseen” means that the literal comparison did not find the question in the fine-tuning data. Rewritten variants may still go undetected (Note 2). Separating the two groups gives a clearer view of whether fine-tuning improved performance on new questions.</p>
+<h3>Taiwan Financial Certification Benchmark</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td><strong>Thinking OFF: All</strong></td>
+<td><strong>OFF: Unseen</strong></td>
+<td><strong>Thinking ON: All</strong></td>
+<td><strong>ON: Unseen</strong></td>
+</tr>
+<tr>
+<td>Base model</td>
+<td>71.6</td>
+<td>72.8</td>
+<td><strong>78.4</strong></td>
+<td><strong>79.5</strong></td>
+</tr>
+<tr>
+<td>LoRA (2 epochs)</td>
+<td><strong>75.4</strong></td>
+<td><strong>74.9</strong></td>
+<td>75.2</td>
+<td>74.9</td>
+</tr>
+<tr>
+<td>Full FT (1 epoch)</td>
+<td>74.8</td>
+<td>73.9</td>
+<td>76.0</td>
+<td>74.9</td>
+</tr>
+</tbody>
+</table>
+<h3>BFCL (Tool Calling, Single-Turn AST)</h3>
+<p>Tool calling means that the model selects an external tool and produces the required arguments. For example, when asked for an exchange rate, the model must issue a valid query instead of merely writing a plausible-looking answer. We used BFCL's single-turn AST evaluation to check the structure and arguments of tool calls. It covers only a limited part of agent capability and does not represent a complete agent workflow.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td><strong>Thinking OFF</strong></td>
+<td><strong>Thinking ON</strong></td>
+</tr>
+<tr>
+<td>Base model</td>
+<td>81.0</td>
+<td>82.4</td>
+</tr>
+<tr>
+<td>LoRA (2 epochs)</td>
+<td>79.2</td>
+<td>79.3</td>
+</tr>
+<tr>
+<td>Full FT (1 epoch)</td>
+<td>65.6</td>
+<td>23.9</td>
+</tr>
+</tbody>
+</table>
+<h3>How to Read the Results</h3>
+<p><img loading="lazy" alt="Bar charts titled “Evaluation Results: Trade-offs Between Domain Performance and Tool Calling Ability,” comparing the original model, LoRA (2 epochs), and Full FT (1 epoch) with Thinking OFF and ON. Left, Taiwan Financial License Exam Question Bank (unseen questions): Thinking OFF scores are 72.8, 74.9, and 73.9; Thinking ON scores are 79.5, 74.9, and 74.9. Right, Tool Calling (BFCL v3 Single-Round AST): Thinking OFF scores are 81.0, 79.2, and 65.6; Thinking ON scores are 82.4, 79.3, and 23.9. Financial exam scores stay similar across models, while Full FT sharply reduces tool-calling ability, especially with Thinking ON." src="../../../media/import/d13c3d_77460a8da68b4374bf5ea2ffbb931851.webp" /></p>
+<p><em>Figure 1: Recreated from the archived evaluation records; fine-tuned scores were cross-checked against Trackio. The finance chart shows only unseen questions. The figure does not establish statistical significance; see Note 2.</em></p>
+<p>We use <strong>LoRA (2 epochs)</strong> as the main analysis subject because its shorter experiment cycle allowed us to complete one round of data and behavior checks quickly. The results describe the current trade-offs; they do not establish LoRA as the best method for every scenario:</p>
+<ul>
+<li><strong>Better domain answers in fast-answer mode</strong>: Accuracy was 3.8 points higher than the base model (75.4 vs. 71.6); after excluding training-overlap questions, the gain was still +2.1 points (Note 2).</li>
+<li><strong>Tool-calling ability was largely retained</strong>: LoRA's BFCL scores in Thinking OFF and ON were 97.7% (79.2 / 81.0) and 96.3% (79.3 / 82.4) of the base model's scores. These are ratios to the base-model score, not tool-call success rates of 96–98% (Note 6).</li>
+<li><strong>The reasoning-mode advantage is answer-generation efficiency</strong>: LoRA's accuracy on all questions was 3.2 points below the base model, but average output fell by about 71% and total evaluation time fell from 90.98 to 14.70 minutes, an 84% reduction. If accuracy alone is the priority, the base model remains stronger on unseen questions. Efficiency and score must be considered together; see “Actual Inference Time.”</li>
+</ul>
+<h3>LoRA and Full FT</h3>
+<p>Loss measures the gap between the model output and the training target. Validation loss is computed on held-out data that does not update the model parameters. Under otherwise identical conditions, a lower loss usually means the model fits that dataset's answer style better, but it is not the same as finance-benchmark accuracy.</p>
+<p><img loading="lazy" alt="Line charts titled “Training Convergence Record: LoRA and Full FT.” Left, Training Loss: both runs drop quickly from about 0.7–0.8. Full FT ends around step 450 at roughly 0.48; LoRA drops sharply to about 0.43 when its second epoch begins (around step 460) and continues to about step 900. Right, Validation Loss: LoRA falls from about 0.529 to 0.4856 by step 900; Full FT falls from about 0.509 to 0.4700 by step 450. A note states the runs used different learning rates and epochs, and lower loss does not imply better downstream performance." src="../../../media/import/d13c3d_9769eac1baf145039739125c69ed6639.webp" /></p>
+<p><em>Figure 2: Recreated from APMIC Trackio records. The faint training curves show raw values; the solid curves are 25-step moving averages. Validation points are not smoothed. The learning rates and epoch counts differ, and each setting was trained once.</em></p>
+<p>Full FT has lower validation loss in Figure 2, but Figure 1 shows that this did not translate into better unseen-question or tool-calling performance. Evaluating data and fine-tuning therefore requires both the training curve and task results; loss alone is not enough.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>LoRA (2 epochs)</strong></td>
+<td><strong>Full FT (1 epoch)</strong></td>
+</tr>
+<tr>
+<td>Validation loss at 1 epoch</td>
+<td>0.494</td>
+<td><strong>0.470</strong></td>
+</tr>
+<tr>
+<td>Finance benchmark OFF: Unseen</td>
+<td><strong>74.9</strong></td>
+<td>73.9</td>
+</tr>
+<tr>
+<td>Finance benchmark ON: Unseen</td>
+<td>74.9</td>
+<td>74.9</td>
+</tr>
+<tr>
+<td>Finance benchmark ON: Seen during training</td>
+<td>76.3</td>
+<td><strong>80.1</strong></td>
+</tr>
+<tr>
+<td>BFCL OFF / ON</td>
+<td><strong>79.2 / 79.3</strong></td>
+<td>65.6 / 23.9</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Full FT learned this dataset's answer style faster</strong>: at the same 1-epoch comparison point, its validation loss was lower and its score on training-overlap questions was higher. This closer fit is called overfitting when it does not generalize.</li>
+<li><strong>The better fit did not improve unseen-question performance</strong>: Full FT was about one point below LoRA in Thinking OFF and tied it in Thinking ON. This is consistent with the model relying more on the training data, although small differences are not necessarily statistically significant (Note 2).</li>
+<li><strong>The tool-calling gap was large</strong>: LoRA fell by only 2–3 points, while Full FT degraded substantially and became worse with more training. At half an epoch, Thinking ON had already fallen from 82.4 to 35.3. The model might say “I will look up the exchange rate” without actually calling a tool, and instead invent a number. This loss of an existing ability is often called catastrophic forgetting.</li>
+</ul>
+<p>With this dataset and these settings, LoRA used about one quarter to one fifth as much VRAM, had similar per-step training time, and retained more tool-calling performance. That makes it a useful fast iteration starting point. Whether Full FT with general-purpose and tool-calling data can reduce forgetting and produce better overall results still requires further experiments. The methods used different learning rates and epoch counts, and each was trained only once, so these results do not establish that LoRA is always better than Full FT.</p>
+<h2>Actual Inference Time</h2>
+<p>“Inference” is the process of generating a response after receiving an input. “Reasoning” describes the model's problem-solving output in this article. To understand the timing results, separate the number of tokens the model can generate per second from the total number of tokens needed to finish a question.</p>
+<p>This section compares the time required to complete the benchmark questions. All speed values are relative. Service-level stress-test results are in “Technical Appendix 5: Baseline Inference Performance.”</p>
+<p>After LoRA is merged, and after Full FT is applied, the models have the same architecture and size as the base model. With reasoning enabled, the main difference is that <strong>fewer output tokens are needed to finish a question</strong>; the actual MTP speedup may still change after fine-tuning (Note 4).</p>
+<p>The evaluation used the same service settings (DP=2 × TP=4, MTP enabled, and fixed concurrency). ON and OFF each use the base model in the same mode as 1.0, so the two relative columns should not be compared directly. The reasoning-mode finance evaluation contained 1,346 questions, repeated three times for 4,038 responses in total. Batch time was 90.98 minutes for the base model, 14.70 minutes for LoRA, and 15.11 minutes for Full FT. The per-question figures are converted from the batch workload and are not per-request user latency (Note 5).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td><strong>Mode</strong></td>
+<td><strong>Average output tokens / question</strong></td>
+<td><strong>Average time (base = 1.0)</strong></td>
+<td><strong>Accuracy (all questions)</strong></td>
+</tr>
+<tr>
+<td>Base model</td>
+<td>Thinking ON</td>
+<td>3,352</td>
+<td>1.0</td>
+<td>78.4</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Thinking ON</td>
+<td>986</td>
+<td><strong>0.16 (about 6× faster)</strong></td>
+<td>75.2</td>
+</tr>
+<tr>
+<td>Full FT</td>
+<td>Thinking ON</td>
+<td>1,018</td>
+<td>0.17 (about 6× faster)</td>
+<td>76.0</td>
+</tr>
+<tr>
+<td>Base model</td>
+<td>Thinking OFF</td>
+<td>41</td>
+<td>1.0</td>
+<td>71.6</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Thinking OFF</td>
+<td>475</td>
+<td><strong>2.2 (about 2× slower)</strong></td>
+<td>75.4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Less output and time, with a close score</strong>: LoRA reduced average output from 3,352 to 986 tokens, about 71%, and reduced batch evaluation time from 90.98 to 14.70 minutes, or 1/6.19 of the base model's time. Accuracy fell from 78.4 to 75.2, so the efficiency gain came with a 3.2-point score decrease.</li>
+<li><strong>Turning reasoning off made LoRA slower</strong>: the base model usually produced only the answer in Thinking OFF (41 tokens on average), while LoRA wrote an explanation before answering (about 475 tokens). Accuracy increased by 3.8 points, but evaluation time increased by about 2.2×.</li>
+<li><strong>A few very long answers can slow the entire batch</strong>: the evaluator waits at the file level. Once most requests finish, a few long responses can leave some processing slots idle. More consistent response lengths helped LoRA reach about 1.8× the base model's overall output throughput at the same concurrency.</li>
+<li><strong>Finance-benchmark speed does not carry over directly to tool calling</strong>: in reasoning mode, LoRA's BFCL evaluation took about 1.9× as long as the base model and Full FT took about 3× as long. Full FT often answered in text instead of calling a tool, increasing average output from 313 to about 1,000 tokens.</li>
+</ul>
+<h2>In-Depth Analysis: How Fine-Tuning Changed the Reasoning Style</h2>
+<p>The results show that the fine-tuned model can finish questions with less output and shorter batch evaluation time, but with some loss in accuracy. To find ways to keep the efficiency while improving answers, we compared the reasoning content produced by the base and fine-tuned models: how much text they used, whether they rechecked their judgments, and how closely the style matched the training data.</p>
+<p>The analysis covers generated text, not the model's internal thoughts. Language and self-checking rates were estimated with character and keyword rules. p90 means the 90th percentile and is used to show the long-answer tail.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Base model</strong></td>
+<td><strong>Fine-tuned (LoRA / Full FT)</strong></td>
+</tr>
+<tr>
+<td>Output tokens, median / p90 (including answer)</td>
+<td><strong>1,357 / 8,672</strong></td>
+<td>about 960–1,000 / about 1,300</td>
+</tr>
+<tr>
+<td>Does reasoning length adapt to difficulty?</td>
+<td><strong>Yes</strong>: wrong answers had reasoning about 3.5× longer than correct answers</td>
+<td><strong>No</strong>: correct and wrong answers had nearly the same reasoning length</td>
+</tr>
+<tr>
+<td>Includes self-checking (“wait,” “let me confirm,” etc.)</td>
+<td><strong>about 72%</strong></td>
+<td>about 1%</td>
+</tr>
+<tr>
+<td>Reasoning language</td>
+<td>about 70% mainly English, about 18% Simplified Chinese</td>
+<td>almost entirely Traditional Chinese</td>
+</tr>
+</tbody>
+</table>
+<p>The fine-tuned reasoning closely resembles the SFT data: it usually begins with “Let me think about this,” has a median reasoning length of about 450 characters (close to the training data's 509), and tends to make direct assertions with little self-checking.</p>
+<p>Another important difference is that the base model tends to reason longer on difficult or incorrect questions. After fine-tuning, reasoning length is much more consistent across correct and incorrect answers. Shorter output is useful for efficiency, but length alone does not tell us whether the reasoning is correct.</p>
+<p>To compare difficulty, we grouped questions using the base model's reasoning length as an approximate difficulty indicator. This is not an independent difficulty test, but it helps show where performance dropped:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Approximate difficulty (base-model reasoning length)</strong></td>
+<td><strong>Base model</strong></td>
+<td><strong>LoRA</strong></td>
+</tr>
+<tr>
+<td>Easy (&lt; 1.5k characters)</td>
+<td>94.2</td>
+<td>93.6</td>
+</tr>
+<tr>
+<td>Medium (1.5k–4k characters)</td>
+<td>89.2</td>
+<td>84.2</td>
+</tr>
+<tr>
+<td>Hard (4k–9k characters)</td>
+<td>73.8</td>
+<td>67.8</td>
+</tr>
+<tr>
+<td>Hardest (&gt; 9k characters)</td>
+<td>53.7</td>
+<td>53.7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The accuracy drop was concentrated in medium and hard questions.</strong> This is consistent with the possibility that shorter reasoning and less self-checking affected some questions; the causal relationship still needs a controlled experiment.</p>
+<p>Consider a question about a regulatory deadline. The base model first acknowledged that it needed to confirm the legal basis, listed several possible rules, paused to reconsider, and eliminated distractors one by one before reaching the correct answer. The fine-tuned model made a short, confident statement that the rule required an announcement within two days of a certain date. It invented that rule and answered incorrectly.</p>
+<p>One possible explanation, based on comparing the training data with model outputs (Note 3), is that the SFT reasoning was rewritten by another model that already knew the answer. That style is useful for explaining a known answer, but may not preserve the process of exploring alternatives, checking errors, and correcting a judgment.</p>
+<p>When a model learns this style, it may reduce its original long-form reasoning and self-checking. A demonstration can be concise and fluent without being a good reasoning example for a stronger model. This is an explanation suggested by the current observations, not a proven direct cause.</p>
+<p>This analysis extends data-quality review beyond whether an answer is correct: <strong>the reasoning style in a demonstration must also fit the target model</strong>. Future checks should compare the data, model outputs, and task-level evaluations together before concluding that a data change worked.</p>
+<h2>Single-Node Cost and End-to-End Workflow</h2>
+<p>The experiment also confirmed that on-premises execution is feasible. One server with eight NVIDIA Blackwell Ultra GPUs held the memory requirements for both LoRA and Full FT, then continued through deployment and evaluation while keeping all data inside the data center.</p>
+<p>With these settings, both methods took about 10 seconds per training step. One epoch took about 1.3–1.4 hours. LoRA peaked at about 50 GiB and Full FT at about 190 GiB. LoRA's main resource advantage is therefore lower memory and checkpoint storage; their per-step training times were similar. Detailed estimates are in “Technical Appendix 3: VRAM Requirements and Training Speed.”</p>
+<h3>End-to-End Workflow</h3>
+<p>A complete experiment starts with data preparation, continues through training and deployment, and ends with evaluation. LoRA and Full FT require different preparation before deployment, then use the same evaluation flow:</p>
+<p><img loading="lazy" alt="Flowchart of the fine-tuning and evaluation pipeline. From top to bottom: SFT data prepared by APMIC → APMIC preprocessing / contamination check → NeMo AutoModel training. Training then splits into two paths: the LoRA path goes to “Merge LoRA weights” and the Full FT path goes to “Restore MTP head.” Both paths merge into NIM deployment → twinkle-eval evaluation → Evaluation report." src="../../../media/import/d13c3d_0cf2fa77c20a415c9ceea1f9f7691efa.webp" /></p>
+<p>Data preparation, preprocessing, and contamination checks are part of the same workflow. Per-question evaluation results then feed back into the data-quality analysis and the next iteration.</p>
+<p>The workflow is scripted and repeatable. Each stage records its duration in APMIC Trackio and produces a consistent evaluation report plus per-question responses that can be synchronized with business-intelligence systems.</p>
+<h2>What This Experiment Tells Us</h2>
+<p>Three practical conclusions stand out:</p>
+<ul>
+<li><strong>A single server can run an on-premises fine-tuning workflow at this scale.</strong> Eight NVIDIA Blackwell Ultra GPUs completed training, deployment, and evaluation on one server in a few hours.</li>
+<li><strong>LoRA is a fast iteration starting point.</strong> With reasoning enabled, it reduced output by about 71% and batch evaluation time from 90.98 to 14.70 minutes, while accuracy fell by 3.2 points and tool-calling scores stayed at 96–98% of the base model. Full FT with expanded general-purpose and tool-calling data has not yet been evaluated, so this does not establish LoRA as the final best choice. If finance-benchmark accuracy is the priority, the base model with reasoning enabled remains stronger; with reasoning disabled, LoRA improves the score but takes longer.</li>
+<li><strong>Data quality must be checked together with model behavior.</strong> Question overlap, formatting, the style of demonstrations, and regression in existing abilities all affect how we interpret fine-tuning. The reasoning-style analysis provides a direction for improvement, but its cause still needs to be verified.</li>
+</ul>
+<h2>Next Steps</h2>
+<p>APMIC will use the per-question evaluations and reasoning analysis to refine data preparation. Because LoRA is suitable for rapid iteration, we will first use it to validate data-quality and reasoning-demonstration directions, then evaluate Full FT and expanded data mixtures. We will also evaluate self-distillation: using the base model's own reasoning to create demonstrations that may be better suited to its learning behavior.</p>
+<p>We will add tool-calling and general-purpose data to test whether existing abilities can be retained, and separate training questions from evaluation questions more strictly. Future experiments will compare domain accuracy, output length, evaluation time, and tool-calling performance, with the goal of preserving concise reasoning and efficiency while improving difficult-question quality.</p>
+<h2>Notes</h2>
+<ol>
+<li><strong>VRAM estimate</strong>: calculated from parameter counts (BF16 uses 2 bytes and fp32 uses 4 bytes). Activations, communication buffers, and memory fragmentation are excluded; the estimate is for scale only.</li>
+<li><strong>Score uncertainty</strong>: each setting was trained once. Differences of roughly 1–2 points (for example, +2.1 or about one point lower in OFF) may not be statistically significant. “Unseen” was determined by literal matching; rewritten similar questions may be missed, so the gain on unseen questions may still be slightly overestimated.</li>
+<li><strong>The cause is a hypothesis</strong>: “SFT reasoning quality was below the base model's and imitation caused the regression” is an explanation based on the observations. A controlled experiment has not yet established causality.</li>
+<li><strong>MTP was not retested</strong>: the MTP head was not updated during fine-tuning, and we did not run inference stress tests on the fine-tuned models. Speculative decoding verifies candidate tokens with the main model; an unchanged MTP head may reduce acceptance rate and therefore the actual speedup.</li>
+<li><strong>Speed under evaluation load</strong>: the reasoning-mode finance benchmark had 1,346 questions, each repeated three times, for 4,038 responses. Batch time was 90.98 minutes for the base model, 14.70 minutes for LoRA, and 15.11 minutes for Full FT. Per-question time is converted from the total evaluation workload under fixed concurrency and is not per-request latency.</li>
+<li><strong>Scope of agent measurement</strong>: this article uses BFCL v3 single-turn AST tool calling as an agent-capability indicator. Multi-turn agent tasks, general knowledge, and multimodal ability were not evaluated. “96–98%” is LoRA's BFCL score divided by the base model's score; Full FT is outside this claim.</li>
+</ol>
+<h2>Acknowledgements</h2>
+<p>Thanks to NVIDIA for the Nemotron™ 3.5 Super VL model, NeMo AutoModel, NIM, and technical support for the NVIDIA DGX™ B300 platform.</p>
+<h2></h2>
+<p><strong>Technical Appendix 1: Environment and Container Preparation</strong></p>
+<p>The environment has a clear division of labor: the NVIDIA DGX™ B300 server provides compute and memory, NeMo AutoModel trains the model, NVIDIA NIM exposes it as a service that applications can call, twinkle-eval runs the evaluations, and Trackio records the experiment.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Item</strong></td>
+<td><strong>Details</strong></td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>One server with 8× NVIDIA Blackwell Ultra GPUs (288 GB HBM3e per GPU, about 268 GiB available), fully connected by NVLink</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>NVIDIA Nemotron 3.5 Super VL 120B-A12B, BF16</td>
+</tr>
+<tr>
+<td>Training framework</td>
+<td>NVIDIA NeMo AutoModel (FSDP2 + Expert Parallel)</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>NVIDIA NIM (vLLM backend), DP=2 × TP=4, MTP enabled</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>twinkle-eval: Taiwan financial certification benchmark and BFCL v3 (single-turn AST tool calling), Thinking OFF / ON</td>
+</tr>
+<tr>
+<td>Experiment tracking</td>
+<td>APMIC Trackio: loss, throughput, and stage durations for every training step</td>
+</tr>
+</tbody>
+</table>
+<p>BF16 is a 16-bit format for storing model values. FSDP2 and Expert Parallel distribute training work across GPUs. DP=2 × TP=4 means two model replicas, with four GPUs working together on each replica.</p>
+<h3>Why Build the Container Ourselves?</h3>
+<p>A container packages the program and its dependencies into one execution environment, reducing differences between machines. We built a custom container to obtain newer model support.</p>
+<p>At the time of the experiment, the official NeMo AutoModel container and the AutoModel GitHub main branch were not released on the same schedule. The Nemotron 3.5 Super VL implementation, weight conversion, and training recipes were changing quickly. We therefore kept the validated CUDA environment from the official container and added the latest AutoModel code from the main branch:</p>
+<p><code></code>dockerfile<br />
+FROM nvcr.io/nvidia/nemo-automodel:26.08</p>
+<h2>Replace the container's AutoModel with the latest main branch</h2>
+<p>COPY Automodel /opt/Automodel</p>
+<h2>Reinstall only AutoModel and upgrade the transformers version it needs</h2>
+<p>RUN cd /opt/Automodel \<br />
+ &amp;&amp; uv pip install --python /opt/venv/bin/python --no-deps -e . \<br />
+ &amp;&amp; uv pip install --python /opt/venv/bin/python "transformers==5.15.1"<br />
+```</p>
+<p>git clone https://github.com/NVIDIA-NeMo/Automodel.git<br />
+docker build -t automodel-n35vl -f Dockerfile .<br />
+```</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Change</strong></td>
+<td><strong>Reason</strong></td>
+</tr>
+<tr>
+<td>Use the official container as the base</td>
+<td>Reuse precompiled CUDA dependencies such as PyTorch, Transformer Engine, DeepEP, and mamba-ssm</td>
+</tr>
+<tr>
+<td>COPY the latest AutoModel</td>
+<td>Obtain the latest Nemotron 3.5 Super VL implementation, state-dict adapter, and recipe</td>
+</tr>
+<tr>
+<td>--no-deps</td>
+<td>Reinstall only AutoModel and avoid upgrading CUDA packages already validated in the container</td>
+</tr>
+<tr>
+<td>Upgrade transformers</td>
+<td>The newer AutoModel requires a newer version to load the processor and model correctly</td>
+</tr>
+<tr>
+<td>Exclude Automodel/.git in .dockerignore</td>
+<td>Reduce the build context</td>
+</tr>
+</tbody>
+</table>
+<p>If the build environment cannot reach the network through Docker's default bridge network, for example because of special host firewall rules, add --network host to docker build.</p>
+<p><strong>Technical Appendix 2: Complete Training Configuration</strong></p>
+<p>We used NVIDIA's official Nemotron 3.5 Super VL recipe for NeMo AutoModel as the starting point and compared two fine-tuning methods.</p>
+<p>lr is the learning rate, which controls the size of each parameter update. An epoch is one pass through the training data. LoRA's rank and alpha affect the size and update strength of the added module.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Method</strong></td>
+<td><strong>Configuration</strong></td>
+</tr>
+<tr>
+<td><strong>LoRA</strong></td>
+<td>rank 64 / alpha 128, applied to linear layers in Mamba, attention, MoE latent projections, and shared experts; lr 2e-4, 2 epochs</td>
+</tr>
+<tr>
+<td><strong>Full FT</strong></td>
+<td>all language-model parameters trainable (120.7B), vision tower frozen; lr 1e-5, 1 epoch</td>
+</tr>
+</tbody>
+</table>
+<p>Both methods used global batch size 32, Expert Parallel = 8, and activation checkpointing. Activation checkpointing saves memory by recomputing some intermediate values. MTP was disabled during training. The collate function did not pad all samples to a fixed length (max_length: null), avoiding unnecessary work on short samples.</p>
+<p><strong>Technical Appendix 3: VRAM Requirements and Training Speed</strong></p>
+<p>During large-model training, GPU memory must hold model weights, parameter-update state, and intermediate activations. For this 120B-class model, <strong>memory capacity determines whether Full FT fits on one machine</strong>.</p>
+<p>We estimated VRAM from the parameter count and compared the estimate with measurements (Note 1). Values use GiB; each NVIDIA Blackwell Ultra GPU provides about 268 GiB. Measurements are PyTorch's configured-memory peaks, while actual GPU use is slightly higher.</p>
+<h3>Full Fine-Tuning</h3>
+<p>The model has 121.5B total parameters, of which 120.7B are trainable because the vision encoder is frozen. The table below shows the working state needed during training: weights are the current parameters, gradients provide update directions, and master weights plus Adam moments support the update.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Item</strong></td>
+<td><strong>VRAM (GiB)</strong></td>
+</tr>
+<tr>
+<td>BF16 model weights</td>
+<td>226</td>
+</tr>
+<tr>
+<td>BF16 gradients</td>
+<td>224</td>
+</tr>
+<tr>
+<td>fp32 master weights (store_param_remainders)</td>
+<td>224</td>
+</tr>
+<tr>
+<td>Adam first / second moments (bf16)</td>
+<td>450</td>
+</tr>
+<tr>
+<td><strong>Total (excluding activations)</strong></td>
+<td><strong>about 1,125</strong></td>
+</tr>
+<tr>
+<td><strong>Average per GPU (8 GPUs)</strong></td>
+<td><strong>about 141</strong></td>
+</tr>
+<tr>
+<td>Measured per GPU (normal step / peak)</td>
+<td><strong>174 / 190</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The memory-saving optimizer configuration matters</strong>: storing Adam moments in bf16 and fp32 master weights as 16-bit remainders allows the training state for 120.7B parameters to fit across eight NVIDIA Blackwell Ultra GPUs.</li>
+<li><strong>One node is enough</strong>: NVIDIA's official Full FT example uses four nodes and 32 NVIDIA H100 GPUs. NVIDIA Blackwell Ultra GPUs allow this experiment to run on one node, avoiding cross-node networking and shared-storage setup.</li>
+</ul>
+<h3>LoRA</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Item</strong></td>
+<td><strong>VRAM</strong></td>
+</tr>
+<tr>
+<td>Frozen BF16 weights</td>
+<td>226 GiB total (about 28 GiB per GPU)</td>
+</tr>
+<tr>
+<td>LoRA parameters and optimizer state (177M parameters)</td>
+<td>about 3 GB, negligible</td>
+</tr>
+<tr>
+<td>Measured per GPU</td>
+<td>about 36 GiB normally; about 50 GiB at the longest 12,000-token sample</td>
+</tr>
+</tbody>
+</table>
+<p>LoRA does not require NVIDIA Blackwell Ultra GPUs: NVIDIA's official example runs on one node with 8× NVIDIA H100 GPUs (about 36–39 GiB per GPU). NVIDIA Blackwell Ultra GPUs give more headroom, allowing the longest sequences to remain untruncated and leaving room for a larger batch later.</p>
+<h3>LoRA vs. Full FT: Where Does the VRAM Go?</h3>
+<p>Both methods load the same BF16 model weights. The major difference is <strong>which parameters need update state</strong>. Full FT stores gradients and optimizer state for 120.7B parameters; LoRA updates only 177M adapter parameters, so the frozen base weights need none of that additional state.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Per-GPU VRAM (GiB, 8 GPUs)</strong></td>
+<td><strong>LoRA</strong></td>
+<td><strong>Full FT</strong></td>
+<td><strong>Difference</strong></td>
+</tr>
+<tr>
+<td>BF16 model weights</td>
+<td>28</td>
+<td>28</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Gradients</td>
+<td>≈ 0 (adapter only)</td>
+<td>28</td>
+<td></td>
+</tr>
+<tr>
+<td>fp32 master weights</td>
+<td>≈ 0</td>
+<td>28</td>
+<td></td>
+</tr>
+<tr>
+<td>Adam first / second moments</td>
+<td>≈ 0</td>
+<td>56</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Training-state subtotal</strong></td>
+<td><strong>about 28</strong></td>
+<td><strong>about 141</strong></td>
+<td><strong>about 5×</strong></td>
+</tr>
+<tr>
+<td>Measured: normal step</td>
+<td>about 36</td>
+<td>about 174</td>
+<td>about 4.8×</td>
+</tr>
+<tr>
+<td>Measured: peak (longest sequence)</td>
+<td>about 50</td>
+<td>about 190</td>
+<td>about 3.8×</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>LoRA</strong></td>
+<td><strong>Full FT</strong></td>
+</tr>
+<tr>
+<td>Hardware reference (NVIDIA example)</td>
+<td>One node, 8× H100</td>
+<td>Four nodes, 32× H100; this experiment used one node, 8× NVIDIA Blackwell Ultra GPUs</td>
+</tr>
+<tr>
+<td>Each checkpoint</td>
+<td>355 MB adapter</td>
+<td>About 450 GB for model weights only</td>
+</tr>
+<tr>
+<td>Pre-deployment step</td>
+<td>Merge adapter (about 3 minutes)</td>
+<td>Restore the MTP head omitted during training</td>
+</tr>
+</tbody>
+</table>
+<p>A checkpoint is a saved model state that can be loaded for evaluation or later use. In this experiment, Full FT required about 4–5× the VRAM, and its complete-model checkpoint used hundreds of times more storage than a LoRA adapter.</p>
+<p><img loading="lazy" alt="Line chart titled “GPU Memory Record: Resource Requirements of Full-Parameter Fine-Tuning,” showing allocated GPU memory (GiB) per training step. Full FT (1 epoch) holds steady around 175 GiB with a peak of 189.6 GiB over about 450 steps. LoRA (2 epochs) holds around 36 GiB with a peak of 50.6 GiB over about 900 steps, roughly 3.7 times less memory. A note states values are the main process’s peak PyTorch allocated memory, not the total or average across 8 GPUs." src="../../../media/import/d13c3d_bb77d395d4c34e4d9eaf8c12bb0cc74e.webp" /></p>
+<p><em>Figure 3: Recreated from APMIC Trackio. Peak memory was about 50.6 GiB for LoRA and 189.6 GiB for Full FT. These are PyTorch configured-memory peaks recorded by the main process, not the sum or per-GPU average across eight cards, and they exclude some GPU-memory overhead.</em></p>
+<h3>Why the NVIDIA DGX™ B300 Server?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>8× 80 GB-class GPUs</strong></td>
+<td><strong>8× NVIDIA Blackwell Ultra GPUs</strong></td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Possible</td>
+<td>Possible, with more headroom for long sequences and larger batches</td>
+</tr>
+<tr>
+<td>Full FT</td>
+<td>Requires multiple nodes (four in the official example)</td>
+<td><strong>One node</strong></td>
+</tr>
+<tr>
+<td>Training, deployment, and evaluation on one machine</td>
+<td>Not for Full FT</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>One experiment (training + deployment + evaluation)</td>
+<td>Requires cross-node coordination</td>
+<td><strong>A few hours</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The NVIDIA DGX™ B300 server's main value here is that the memory needed for Full FT fits on one server. Training speed is a separate question. In the table below, a step is one parameter update and throughput is the number of tokens processed per second.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>LoRA</strong></td>
+<td><strong>Full FT</strong></td>
+</tr>
+<tr>
+<td>Trainable parameters</td>
+<td>177M (0.15%)</td>
+<td>120.7B (99.3%)</td>
+</tr>
+<tr>
+<td>Peak memory per GPU</td>
+<td>about 50 GiB</td>
+<td>about 190 GiB</td>
+</tr>
+<tr>
+<td>Time per step (GBS 32)</td>
+<td>about 10 s</td>
+<td>about 10 s</td>
+</tr>
+<tr>
+<td>Throughput per GPU (tokens/s, median)</td>
+<td>564</td>
+<td>634</td>
+</tr>
+<tr>
+<td>1 epoch (454 steps, 18.9M tokens)</td>
+<td>about 1.3 h (converted from 2 epochs)</td>
+<td>about 1.4 h (including two saves)</td>
+</tr>
+<tr>
+<td>Each checkpoint save</td>
+<td>seconds</td>
+<td>about 3.5–4 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>With this NVIDIA DGX™ B300 server and these settings, <strong>Full FT and LoRA had similar per-step training times</strong>. LoRA's main resource benefits were lower memory and storage requirements, not faster training. Full FT's clear extra cost was saving checkpoints.</p>
+<p><strong>Technical Appendix 4: Problems Solved During Implementation</strong></p>
+<p>Running the experiment required more than choosing hardware and a training method. We also had to handle data formatting, weight conversion, and checkpoint storage:</p>
+<ol>
+<li><strong>Container version</strong>: used the official container as a base and replaced AutoModel with the latest main-branch version (see Technical Appendix 1).</li>
+<li><strong>Padding waste</strong>: setting max_length in the multimodal collate function pads every sample to that length. The data averaged about 1,300 tokens, with a maximum of about 12,000. Setting max_length: null avoided unnecessary padding computation.</li>
+<li><strong>Labels in multi-turn conversations</strong>: the chat template removed reasoning from earlier turns, causing label misalignment. We fixed this in preprocessing and used the collate function to verify the loss mask for all 14,792 examples, confirming which text contributed to the training loss.</li>
+<li><strong>Merging LoRA back into HF weights</strong>: the adapter exported by AutoModel used Transformers v5 names that differed from the original checkpoint. We wrote an offline merge tool that applied W + (α/r)·BA shard by shard, preserved the vision tower and MTP head, and produced weights deployable by NIM in about three minutes.</li>
+<li><strong>Putting Full FT weights online</strong>: NIM normally uses the MTP head for speculative decoding, but the official recipe disabled it during training, so exported weights did not contain the MTP layer. We restored the MTP and vision-tower buffers from the original weights so Full FT could use the same deployment settings as the base model. The restored MTP head was not updated during fine-tuning, so the candidate-token acceptance rate and speedup may be lower (Note 4).</li>
+<li><strong>Disk space</strong>: Full FT checkpoints containing optimizer state are very large. Evaluation only required model weights, so we saved model-only checkpoints of about 450 GB each.</li>
+</ol>
+<p><strong>Technical Appendix 5: Baseline Inference Performance</strong></p>
+<p>On the same NVIDIA DGX™ B300 server, we deployed the base model with NIM (DP=2 × TP=4) and used vllm bench serve for a stress test with ShareGPT conversations and reasoning enabled.</p>
+<p>Here, <strong>throughput</strong> means total tokens generated per second, while <strong>per-token latency</strong> describes the waiting time as text continues to be generated. Serving more requests at once can increase total throughput while making each individual request wait longer.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Item</strong></td>
+<td><strong>Relative result</strong></td>
+</tr>
+<tr>
+<td>MTP (speculative decoding) on vs. off</td>
+<td>Output throughput increased <strong>1.5–2.1×</strong>; per-token latency fell to about <strong>0.5–0.65×</strong>; about 3 tokens were accepted per step on average</td>
+</tr>
+<tr>
+<td>300 simultaneous requests vs. one request</td>
+<td>Total output throughput increased about <strong>18×</strong>, while per-request token latency increased about 15×</td>
+</tr>
+<tr>
+<td>TP=2 (2 GPUs) vs. DP=2 × TP=4 (8 GPUs)</td>
+<td>Per-GPU throughput was about <strong>3.6×</strong> higher; the 8-GPU deployment was better for single-request latency and total throughput</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MTP produced a clear speedup in this test</strong>: it proposes several candidate tokens and lets the main model verify them, reducing the need to generate every token one at a time. The effect was strongest at low concurrency (about 2×).</li>
+<li>
+<p><strong>Deployment should match the workload</strong>: smaller TP had better per-GPU throughput in this test; if single-request response time matters more, more GPUs can work together on one model replica.</p>
+</li>
+<li>
+<p><a href="../../../jp/resources/categories/article/">Blog</a></p>
+</li>
+</ul></div>
+    <div class="article-foot">
+      <div class="chips"></div>
+      <div class="share">Share：
+        <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.apmic.ai/jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//www.apmic.ai/jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling" target="_blank" rel="noopener">Facebook</a>
+        <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A//www.apmic.ai/jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+    <div class="inline-cta">
+      <div><h3>Want to see how APMIC can help?</h3><p>On-prem deployment, fine-tuning & distillation, sovereign models.</p></div>
+      <a class="btn btn-primary" href="../../../jp/contact-us/">Contact sales <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>Keep reading</h2></div>
+    <div class="grid cols-3">
+<a class="post-card reveal" href="../../../jp/post/nvidia-nemo-qwen2-5-32b-s1/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_6dd77b38ffd445498d0fafba6780f4b2.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2026-02-04">Feb 4, 2026</time></div>
+    <h3>Multi-Node Instruction Tuning with NVIDIA NeMo: Scaling Qwen2.5-32B and Reviving s1</h3>
+    <p>Outline 1. Preface 2. Enhancing s1 with High-Quality Data and NeMo 3. Technical Advantages of NVIDIA NeMo for Multi-Node Fine-Tuning with Torchrun 4. …</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/understanding-chatbots-the-basics-of-ai-adoption/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_bc36585a156548b6a278fbbd4c97f140.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2025-06-05">Jun 5, 2025</time></div>
+    <h3>Understanding Chatbots: The Basics of AI Adoption</h3>
+    <p>Chatbots are taking over the world with their incredible capability. You can easily see its presence in your daily life and everyday tasks, like when …</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/9-significant-ai-chatbot-applications-across-industries/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_f4bbbbc5ed194e14ab06f8d47804ab3c.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2025-06-05">Jun 5, 2025</time></div>
+    <h3>8 Significant AI Chatbot Applications Across Industries</h3>
+    <p>Artificial intelligence (AI) undoubtedly has altered the way we all work in recent years, and one of its most prominent advancements is the developmen…</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../../jp/terms-of-use/">利用規約</a>
+        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

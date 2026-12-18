@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Models | Enterprise models that understand Taiwan｜APMIC</title>
+<meta name="description" content="APMIC&#x27;s sovereign model catalogue: Traditional Chinese language, speech, vision, safety and banking models you can run privately.">
+<link rel="canonical" href="https://www.apmic.ai/en/sovereignty-model">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/sovereignty-model">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/sovereignty-model">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/sovereignty-model">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/sovereignty-model">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/sovereignty-model">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sovereign Models | Enterprise models that understand Taiwan">
+<meta property="og:description" content="APMIC&#x27;s sovereign model catalogue: Traditional Chinese language, speech, vision, safety and banking models you can run privately.">
+<meta property="og:url" content="https://www.apmic.ai/jp/sovereignty-model">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_ba7591ec76d94275af9931396ad1e04f.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../jp/" aria-label="APMIC ホーム">
+      <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">MODEL CATALOGUE</span>
+    <h1>Sovereign Models</h1>
+    <div class="lead"><p>APMIC believes small models can get the job done with less energy. We have invested over NT$100 million in pre-training to develop more than 15 sovereign small language models (SLMs) and 25 open-weight releases, with over ten million interactions — spanning speech, language, vision, safety and banking, with data sovereignty, compliance and performance in balance.</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">Ask about licensing <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="https://huggingface.co/APMIC" target="_blank" rel="noopener">Hugging Face</a>
+</div>
+
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+    
+    <nav class="model-nav" aria-label="モデルの種類"><a class="chip" href="#models-llm">Traditional Chinese LLMs</a><a class="chip" href="#models-speech">Speech Models</a><a class="chip" href="#models-vision">Vision Models</a><a class="chip" href="#models-safety">Safety Models</a><a class="chip" href="#models-banking">Banking Models</a><a class="chip" href="#models-medical">Healthcare Models</a><a class="chip" href="#models-joint">Co-developed Models</a><a class="chip" href="#models-open">Open Weights</a></nav>
+    
+    
+    <div class="model-group" id="models-llm">
+      <h3>Traditional Chinese LLMs</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_b75cfbcc17234965981112bd2f329ea3.webp" alt="ACE-3" loading="lazy"></div>
+          <div>
+            <span class="card-tag">AIEC #1 worldwide</span>
+            <h4><a href="../../jp/models/ace-3/">ACE-3</a></h4>
+            <div class="model-spec">26B | 256K context | MoE | built on Gemma 4</div>
+            <p>A MoE model built on Gemma 4 with a 256K context, trained with public MODA corpora. Scores 100% on AIEC's Taiwan values and GSAT Chinese, 94.6% on social studies — #1 of all tested models.</p>
+            <a class="text-link" href="../../jp/models/ace-3/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_ed02303998564cc18aaac53b1baedd37.webp" alt="ACE-2 27B" loading="lazy"></div>
+          <div>
+            <span class="card-tag">First 27B for zh-TW</span>
+            <h4><a href="../../jp/models/ace-2-27b/">ACE-2 27B</a></h4>
+            <div class="model-spec">27B | 128K context | FP4 quantised</div>
+            <p>Built on Gemma-3-27B with PrivModel and optimised for speed: high accuracy without deep-reasoning mode, ideal for low-latency use.</p>
+            <a class="text-link" href="../../jp/models/ace-2-27b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_6432123b273d4d19822564588bdc97c9.webp" alt="ACE-1 24B" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Top open model on AIEC</span>
+            <h4><a href="../../jp/models/ace-1-24b/">ACE-1 24B</a></h4>
+            <div class="model-spec">24B | 65K context | NVFP4</div>
+            <p>Based on Mistral 24B with in-house reasoning technology: chain-of-thought, 65K context and NVFP4 quantisation.</p>
+            <a class="text-link" href="../../jp/models/ace-1-24b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_be47346297654ba1a9161fff745dd517.webp" alt="APMIC Nemotron 3 Nano 30B A3B" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Commercial use</span>
+            <h4><a href="../../jp/models/nemotron-3-nano-30b-a3b/">APMIC Nemotron 3 Nano 30B A3B</a></h4>
+            <div class="model-spec">30B (3.5B active) | hybrid MoE</div>
+            <p>NVIDIA's model fine-tuned by APMIC — #22 on AIEC and #3 among open models, with switchable reasoning traces.</p>
+            <a class="text-link" href="../../jp/models/nemotron-3-nano-30b-a3b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/models/ace-1-3b.webp" alt="ACE-1 3B" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Runs on phones</span>
+            <h4><a href="../../jp/models/ace-1-3b/">ACE-1 3B</a></h4>
+            <div class="model-spec">3B | MCP support</div>
+            <p>Taiwan's first 3B Traditional Chinese model for phones (formerly Formosa-1, co-developed with the Twinkle AI community), with MCP support for natural-language control of systems and devices.</p>
+            <a class="text-link" href="../../jp/models/ace-1-3b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-speech">
+      <h3>Speech Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_a41f98d9dbff43ed8052c5fc0c115781.webp" alt="APMIC Gemma 4 E4B Translate" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Edge-ready</span>
+            <h4><a href="../../jp/models/gemma-4-e4b-translate/">APMIC Gemma 4 E4B Translate</a></h4>
+            <div class="model-spec">E4B | translation-specialised</div>
+            <p>A Gemma 4-based model specialised for authentic Taiwanese Traditional Chinese translation on mobile and edge devices.</p>
+            <a class="text-link" href="../../jp/models/gemma-4-e4b-translate/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_57e18baafb0d4fdf898de4ae7b913426.webp" alt="ACE Moshi" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Custom fine-tuning</span>
+            <h4><a href="../../jp/models/ace-moshi/">ACE Moshi</a></h4>
+            <div class="model-spec">End-to-end full-duplex speech</div>
+            <p>An in-house speech model on the Moshi architecture for ultra-low-latency, full-duplex voice interaction — tunable to your brand voice.</p>
+            <a class="text-link" href="../../jp/models/ace-moshi/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-vision">
+      <h3>Vision Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_c1ab2c3dfaf3421fa2b70399e1b11185.webp" alt="ACE OCR" loading="lazy"></div>
+          <div>
+            
+            <h4><a href="../../jp/models/ace-ocr/">ACE OCR</a></h4>
+            <div class="model-spec">Multilingual document parsing</div>
+            <p>A full-featured OCR and document-parsing engine tuned for Traditional Chinese and mixed enterprise documents.</p>
+            <a class="text-link" href="../../jp/models/ace-ocr/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-safety">
+      <h3>Safety Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_d955d77ff69f47aeadd8ada84dbcc10d.webp" alt="ACE-Privacy-Filter" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Built for Taiwan PII</span>
+            <h4>ACE-Privacy-Filter</h4>
+            <div class="model-spec">50M active | 19 Taiwan PII types | runs on CPU</div>
+            <p>A Taiwan-specific PII detector extending openai/privacy-filter with national ID, NHI card, business number, LINE ID and more.</p>
+            <a class="text-link" href="../../jp/sovereignty-model/privacy-filter-tw/">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-banking">
+      <h3>Banking Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_3de1a66ad58b40719e74f8cbbd205115.webp" alt="ACE-Bank（ACE-F 26B A4B）" loading="lazy"></div>
+          <div>
+            <span class="card-tag">AIEC finance #1</span>
+            <h4><a href="../../jp/models/ace-bank/">ACE-Bank（ACE-F 26B A4B）</a></h4>
+            <div class="model-spec">26B (4B active) | 256K context | MoE</div>
+            <p>Built for Taiwanese wealth advisory: passes 13 TABF licence exams. Gemma 4 26B-A4B MoE activates ~4B parameters per inference.</p>
+            <a class="text-link" href="../../jp/models/ace-bank/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/models/ace-3-bank-credit.webp" alt="ACE-3-Bank-Credit" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Credit</span>
+            <h4><a href="../../jp/models/ace-3-bank-credit/">ACE-3-Bank-Credit</a></h4>
+            <div class="model-spec">Credit-domain language model</div>
+            <p>A credit-domain model whose accuracy rose from 60% to 78% on a fixed evaluation set after fine-tuning.</p>
+            <a class="text-link" href="../../jp/models/ace-3-bank-credit/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-medical">
+      <h3>Healthcare Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/models/ace-med-ent.webp" alt="ACE-Med-ENT 30B" loading="lazy"></div>
+          <div>
+            
+            <h4><a href="../../jp/models/ace-med-ent-30b/">ACE-Med-ENT 30B</a></h4>
+            <div class="model-spec">30B</div>
+            <p>Otolaryngology (ENT) model.</p>
+            <a class="text-link" href="../../jp/models/ace-med-ent-30b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/models/ace-med-nur.webp" alt="ACE-Med-NUR 30B" loading="lazy"></div>
+          <div>
+            
+            <h4><a href="../../jp/models/ace-med-nur-30b/">ACE-Med-NUR 30B</a></h4>
+            <div class="model-spec">30B</div>
+            <p>Nursing model.</p>
+            <a class="text-link" href="../../jp/models/ace-med-nur-30b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/models/ace-med-reh.webp" alt="ACE-Med-REH 30B" loading="lazy"></div>
+          <div>
+            
+            <h4><a href="../../jp/models/ace-med-reh-30b/">ACE-Med-REH 30B</a></h4>
+            <div class="model-spec">30B</div>
+            <p>Rehabilitation model.</p>
+            <a class="text-link" href="../../jp/models/ace-med-reh-30b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-joint">
+      <h3>Co-developed Models</h3>
+      <div class="grid cols-2">
+        
+        <div class="card model-card reveal">
+          <div class="model-card-img"><img src="../../media/import/d13c3d_81a9dc63496e48448cf12b64212ed494.webp" alt="ACE-SiliconMind-4B" loading="lazy"></div>
+          <div>
+            <span class="card-tag">Chip design</span>
+            <h4><a href="../../jp/models/ace-siliconmind-4b/">ACE-SiliconMind-4B</a></h4>
+            <div class="model-spec">4B | Verilog generation</div>
+            <p>Scores 70+ on RTLLM-v2 and VerilogEval-v2; Blackwell-optimised with up to 98% lower token cost for Verilog generation.</p>
+            <a class="text-link" href="../../jp/models/ace-siliconmind-4b/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="model-group" id="models-open">
+      <h3>Open Weights</h3>
+      <div class="grid cols-3">
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>APMIC-OCR-Parse</h4>
+            <div class="model-spec">2026 | document-parsing OCR</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/APMIC-OCR-Parse" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>ACE-3-E4B-Preview</h4>
+            <div class="model-spec">2026 | E4B | multimodal | preview</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/ACE-3-E4B-Preview" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>ACE-3-26B-A4B-Preview</h4>
+            <div class="model-spec">2026 | 26B (4B active) | MoE | preview</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/ACE-3-26B-A4B-Preview" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>ACE-3-F-26B-A4B</h4>
+            <div class="model-spec">2026 | 26B (4B active) | finance</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/ACE-3-F-26B-A4B" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>ACE-1-24B-NVFP4</h4>
+            <div class="model-spec">2026 | 24B | NVFP4</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/ACE-1-24B-NVFP4" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4><a href="../../jp/models/ace-gemma-3-12b-it-nvfp4/">ACE-gemma-3-12b-it-nvfp4</a></h4>
+            <div class="model-spec">2026 | 12B | NVFP4</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="../../jp/models/ace-gemma-3-12b-it-nvfp4/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4><a href="../../jp/models/ace-gemma-3-12b-it-fp8/">ACE-gemma-3-12b-it-fp8</a></h4>
+            <div class="model-spec">2026 | 12B | FP8</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="../../jp/models/ace-gemma-3-12b-it-fp8/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4><a href="../../jp/models/ace-gemma-3-4b-it-fp8/">ACE-gemma-3-4b-it-fp8</a></h4>
+            <div class="model-spec">2026 | 4B | FP8</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="../../jp/models/ace-gemma-3-4b-it-fp8/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4><a href="../../jp/models/ace-gemma-3-4b-it-nvfp4/">ACE-gemma-3-4b-it-nvfp4</a></h4>
+            <div class="model-spec">2026 | 4B | NVFP4</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="../../jp/models/ace-gemma-3-4b-it-nvfp4/">モデルカードを見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>Llama-Primus-Nemotron-70B-Instruct-nvfp4</h4>
+            <div class="model-spec">2026 | 70B | NVFP4 | security</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/Llama-Primus-Nemotron-70B-Instruct-nvfp4" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>kenmec-instruct</h4>
+            <div class="model-spec">2024 | instruction-tuned</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/kenmec-instruct" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-model-70B-taiwan</h4>
+            <div class="model-spec">2024 | 70B | Traditional Chinese</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-model-70B-taiwan" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-model-72B-KGI</h4>
+            <div class="model-spec">2024 | 72B</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-model-72B-KGI" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-model-70BX2-v1</h4>
+            <div class="model-spec">2024 | 70B×2</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-model-70BX2-v1" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-model-34BX2-v2</h4>
+            <div class="model-spec">2024 | 34B×2</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-model-34BX2-v2" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-lora-model-34B-v2</h4>
+            <div class="model-spec">2023 | 34B | LoRA</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-lora-model-34B-v2" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-lora-model-34B-v3</h4>
+            <div class="model-spec">2023 | 34B | LoRA</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-lora-model-34B-v3" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>caigun-lora-model-33B</h4>
+            <div class="model-spec">2023 | 33B | LoRA</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/caigun-lora-model-33B" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>CaiGun35b</h4>
+            <div class="model-spec">2023 | 35B</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/CaiGun35b" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>DistilGPT-2-TPU-Fine-tune</h4>
+            <div class="model-spec">2023 | DistilGPT-2 fine-tune</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/DistilGPT-2-TPU-Fine-tune" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>megatron_gpt_prompt_tune</h4>
+            <div class="model-spec">2023 | Megatron-GPT | prompt tuning</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/megatron_gpt_prompt_tune" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>gpt2_DRCD</h4>
+            <div class="model-spec">2023 | GPT-2 | DRCD Traditional Chinese QA</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/gpt2_DRCD" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>bert_DRCD</h4>
+            <div class="model-spec">2023 | BERT | DRCD Traditional Chinese QA</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/bert_DRCD" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>trocr-printed-model</h4>
+            <div class="model-spec">2023 | TrOCR | printed-text recognition</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/trocr-printed-model" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+        <div class="card model-card reveal no-img">
+          
+          <div>
+            
+            <h4>GPT2-wikitext2</h4>
+            <div class="model-spec">2023 | GPT-2</div>
+            <p>An open-weights model released by APMIC, available on Hugging Face.</p>
+            <a class="text-link" href="https://huggingface.co/APMIC/GPT2-wikitext2" target="_blank" rel="noopener">Hugging Face <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    
+  </div>
+</section>
+<section class="cta">
+  <div class="container reveal">
+    
+    <h2>Own your models, your knowledge and your AI</h2>
+    <div class="lead"><p>Tell us about your use case and constraints, and see how APMIC sovereign models helps you build controllable, trustworthy AI that you own.</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">Talk to sales <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="../../jp/customers/">Customer stories</a>
+</div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../jp/privtuner/">PrivTuner</a></li><li><a href="../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../jp/customers/">導入事例</a></li><li><a href="../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../jp/about-us/">会社概要</a></li><li><a href="../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../jp/terms-of-use/">利用規約</a>
+        <a href="../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

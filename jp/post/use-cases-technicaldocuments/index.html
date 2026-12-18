@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 技術文書ガイド」を構築――分厚いマニュアルをめくらずに、Q&amp;A で製造工程の課題をすばやく解決｜APMIC</title>
+<meta name="description" content="製造工程のマニュアルを AI に学習させ、Q&amp;A で手順をすぐに確認できる「AI 技術文書ガイド」の構築方法を、CaiGunn と PrivAI の両面からご紹介します。">
+<link rel="canonical" href="https://www.apmic.ai/jp/post/use-cases-technicaldocuments">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/post/use-cases-technicaldocuments">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/post/use-cases-technicaldocuments">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/post/use-cases-technicaldocuments">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「AI 技術文書ガイド」を構築――分厚いマニュアルをめくらずに、Q&amp;A で製造工程の課題をすばやく解決">
+<meta property="og:description" content="製造工程のマニュアルを AI に学習させ、Q&amp;A で手順をすぐに確認できる「AI 技術文書ガイド」の構築方法を、CaiGunn と PrivAI の両面からご紹介します。">
+<meta property="og:url" content="https://www.apmic.ai/jp/post/use-cases-technicaldocuments">
+<meta property="og:image" content="https://www.apmic.ai/media/import/11062b_68684546683843bc9dd026c63768d725.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "「AI 技術文書ガイド」を構築――分厚いマニュアルをめくらずに、Q&A で製造工程の課題をすばやく解決", "description": "製造工程のマニュアルを AI に学習させ、Q&A で手順をすぐに確認できる「AI 技術文書ガイド」の構築方法を、CaiGunn と PrivAI の両面からご紹介します。", "datePublished": "2025-02-17", "inLanguage": "ja", "image": "https://www.apmic.ai/media/import/11062b_68684546683843bc9dd026c63768d725.webp", "author": {"@type": "Organization", "name": "APMIC"}, "publisher": {"@type": "Organization", "name": "APMIC"}}</script>
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
+      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+  <header class="article-head">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href="../../../jp/aiinmanufacturing/">製造業</a> / <a href="../../../jp/resources/categories/usecases/">活用例</a>
+      </nav>
+      <h1>「AI 技術文書ガイド」を構築――分厚いマニュアルをめくらずに、Q&amp;A で製造工程の課題をすばやく解決</h1>
+      <div class="post-meta">
+        <span class="cat">活用例</span>
+        <time datetime="2025-02-17">2025年2月17日</time>
+        <span>約 5 分で読めます</span>
+        <span>APMIC 研究部門</span>
+      </div>
+    </div>
+  </header>
+  <div class="container container-narrow article-cover"><img src="../../../media/import/11062b_68684546683843bc9dd026c63768d725.webp" alt="「AI 技術文書ガイド」を構築――分厚いマニュアルをめくらずに、Q&amp;A で製造工程の課題をすばやく解決"></div>
+  <div class="container container-narrow article-body">
+    <div class="prose"><h3>こんな課題はありませんか</h3>
+<ul>
+<li>製造工程が複雑すぎて、技術者が重要な手順をすぐに思い出せず、何度もマニュアルを確認する必要があり、作業効率が落ちている。</li>
+<li>知識不足によって操作ミスのリスクが高まり、生産の安定性や歩留まりに影響している。</li>
+</ul>
+<h3>APMIC の「AI 技術文書ガイド」で解決できること</h3>
+<ul>
+<li><strong>工程手順をリアルタイムで案内</strong>：AI が重要な手順を提示するため、マニュアルを調べる時間を減らし、作業効率を高められます。</li>
+<li><strong>ナレッジベースのスマート検索</strong>：技術的な問題をすばやく解決して正確な操作を徹底し、ミスのリスクを抑えて生産の安定性を高めます。</li>
+</ul>
+<h3>APMIC が選ばれる理由</h3>
+<ul>
+<li>オンプレミスとクラウドの両方に対応｜ニーズと予算に合わせて柔軟に構成し、自社専用の AI をすばやく構築できます。</li>
+<li>NVIDIA の認定パートナー｜1,000 以上の企業・公共部門のお客様に AI を導入。COMPUTEX でのジェンスン・フアン CEO の基調講演で、3 年連続でパートナーとして紹介されました。</li>
+<li>国際的なセキュリティ認証｜ISO/IEC 42001・27001・27701 の認証を取得し、SOC 2 Type II の報告書を受領しています。</li>
+<li>受賞歴｜COMPUTEX の InnoVEX で BSSC Award を受賞しました。</li>
+</ul>
+<h2>AI 技術文書ガイド（内容は半導体の基礎工程）</h2>
+<p><img loading="lazy" alt="AI 技術文書ガイド（内容は半導体の基礎工程）" src="../../../media/import/d13c3d_c1e070ac20f048b6ac6385c997b73608.webp" /></p>
+<p>ナレッジ管理画面</p>
+<h2>多彩な製品ラインナップ｜ニーズと予算に合わせて最適な AI 導入プランを構築</h2>
+<p>APMIC は、企業ごとに異なる導入ニーズに応える複数の AI 製品ラインを提供しています。CaiGunn は技術的な知識がなくても使えるプラットフォームで、クラウド版の CaiGunn Cloud とオンプレミス版の CaiGunn Dock があり、社内向けの AI アシスタントをすばやく構築するのに適しています。ERP やナレッジシステムとさらに連携したい場合は、多様な API 連携に対応した開発者向けの PrivAI をお選びいただけます。すぐに稼働させたい場合は、CaiGunn Dock と PrivAI を搭載したハードウェア一体型のアプライアンス PrivStation をお選びいただくことで、複数部門・複数の活用例・複数のボットにわたる企業利用を実現できます。</p>
+<h2>技術的な知識がなくても大丈夫！CaiGunn で AI 生産管理ナレッジベースをつくる 5 つのステップ</h2>
+<h3>ChatGPT との違いは？</h3>
+<ul>
+<li>指定したドキュメントを自分でアップロードでき、生成 AI に特定の分野や知識に関する質問への回答に集中させられます。</li>
+<li>直感的な操作で RAG の学習を簡単かつ効率的に行えるほか、リンクを貼り付けるだけで Web サイトのデータを企業の AI 頭脳に自動で取り込めます。</li>
+<li>学習が完了したらすぐに AI チャットボットを公開し、リアルタイムでニーズに対応できます。</li>
+<li>ChatGPT、Claude、Gemini など複数の大規模言語モデルを搭載しており、用途に応じて自由に選べます。</li>
+</ul>
+<h3>1. 「プロンプト」でどんな AI アシスタントをつくるかを考える</h3>
+<p>CaiGunn には豊富な「プロンプトテンプレート」が用意されており、AI に任せたいさまざまな業務をそこから検討できます。あらゆる業界で活用できます。</p>
+<p><img loading="lazy" alt="ロールテンプレートを用意し、AI アシスタントの性格や振る舞いをすばやく設定" src="../../../media/import/d13c3d_4619bd472c2c4c3787865a6ca891c733.webp" /><br />
+<img loading="lazy" alt="プロンプトを自動で最適化。方向性を自分で入力するか、システムが自動で書き換え" src="../../../media/import/d13c3d_1d96dbbabe0c46b2a1ec140c6bca8ee8.webp" />  </p>
+<p>「プロンプトテンプレート」に目的の用途がない場合は、自分でプロンプトを書くこともできます。「プロンプト最適化」を実行すれば、システムがプロンプトを自動で書き換え、AI とのやり取りをサポートします。</p>
+<h3>2. モデルを学習させる</h3>
+<p>学習に使う言語モデルの選択は、このアシスタントにどのような「魂」を吹き込むかを決めることだと考えてください。CaiGunn Cloud では ChatGPT、Claude、さらに Gemini まで、複数の大規模言語モデルを利用できます。CaiGunn Dock では、選択したオンプレミスのモデルによって異なります。各大規模言語モデルの違いについては、下の図をご参照ください。</p>
+<p><img loading="lazy" alt="活用例に応じて最適なモデルを選び、回答の精度を高める" src="../../../media/import/d13c3d_97bd5a3d6ef0497b8dda60d1e45119dd.webp" />  </p>
+<h3>3. データを取り込む</h3>
+<p>目的が定まったら、まず押さえておきたい考え方があります。AI ツールは<strong>入社したばかりの新人や、まだ何も知らないアシスタントのようなもの</strong>です。資料を見せてはじめて、その資料に基づいて期待どおりの行動ができるようになります。そのため「データの取り込み」は最も重要なステップであり、ボットが正しく回答できるかどうかを左右します。</p>
+<p>まずは取り込むデータを用意します。CaiGunn に取り込めるデータには、「画像」、「テキストファイル」（pdf、doc、txt ファイル）、「Web クローラー」（単一の Web ページ）、「Q&amp;A 集」などがあります。</p>
+<p><img loading="lazy" alt="AI は「ドキュメント」「動画・音声」「Web クローラー」を通じて知識を学習" src="../../../media/import/d13c3d_f0d78e35c03547e1be05a5ee6f276f07.webp" />  </p>
+<p>「AI 製造工程説明アシスタント」をつくるため、今回は製造工程のマニュアルなどを用意しました。</p>
+<p><img loading="lazy" alt="AI が知識を自動抽出して FAQ を生成し、ボットの回答精度を向上" src="../../../media/import/d13c3d_714fab0588a348c181dd209e01aa5c03.webp" />  </p>
+<h3>4. その場でテストして調整する</h3>
+<p>データを取り込んだら、学習を通じて結果が正しいかどうかを確認します。データを更新した場合は、再度取り込むことで AI アシスタントの頭脳を更新できます。</p>
+<p><img loading="lazy" alt="AI の回答をテストし、回答根拠の分析を表示してナレッジベースの改善を支援" src="../../../media/import/d13c3d_f5c93794b0074254beeb85e5aba551a5.webp" />  </p>
+<h3>5. 学習が終わったら、みんなと共有できます！</h3>
+<p>CaiGunn では「公開と共有」からチャットボットを公開し、リンクを同僚や新人、知人に共有して使ってもらえます。</p>
+<p><img loading="lazy" alt="埋め込み型 WebChat、独立したチャットページ、SNS との連携" src="../../../media/import/d13c3d_624580f490e44a6bbb751ec2209a0440.webp" /><br />
+<img loading="lazy" alt="ナレッジ管理のフロントエンド画面" src="../../../media/import/d13c3d_b0c2d21f3c674f45bcd2086300b1a9bd.webp" />  </p>
+<p><a href="../../../jp/contact-us/">無料トライアルを申し込む</a>  </p>
+<h2>技術チームにおすすめ：PrivAI で自社専用のエンタープライズ向け AI 技術文書ガイドを構築</h2>
+<h3>PrivAI を選ぶ理由</h3>
+<p>社内の IT 部門や開発チームにとって、<strong>PrivAI</strong> は柔軟性の高いモジュール型のアーキテクチャを備えており、企業のニーズに合わせて学習・デプロイ・連携をカスタマイズできます。オンプレミスで導入すれば、データの安全性と処理性能をしっかり確保できます。</p>
+<p>次のような方法で社内向けの AI を構築できます。</p>
+<ul>
+<li>API モジュールで社内システム（ERP、MES、ナレッジベースなど）と連携</li>
+<li>マルチモーダルなデータ（ドキュメント、画像、表）を統合し、AI ナレッジベースをスムーズに構築</li>
+<li>モデルの学習バージョン、アクセス権限、リソース配分を自社で管理</li>
+<li>プライベート環境にデプロイし、データの外部流出を防ぎ、モデルを管理・保守可能な状態に保持</li>
+<li>OpenAI Compatible API 形式に対応し、質問や長い対話をリアルタイムで処理して、業務ツールや社内システムとの統合を加速</li>
+<li>Q&amp;A ペア（QA-pair）の自動生成機能を備え、ドキュメントから重要な箇所を抽出して、学習用の問題集やナレッジデータをすばやく作成</li>
+<li>NVIDIA NeMo プラットフォームとの統合：Meta Llama 3.2 ベースのセマンティック埋め込み技術により、データ検索の精度を向上<br />
+<img loading="lazy" alt="PrivAI をオンプレミスに導入し、社内向けの AI 技術文書ガイドを構築" src="../../../media/import/d13c3d_442a41dc005f4cee9e9a808c017092d0.webp" />  </li>
+</ul>
+<h3>PrivAI でシステム連携を行うには</h3>
+<p>1. API モジュールで社内のナレッジシステムに接続</p>
+<p>2. テキスト文書のデータファイルをアップロード </p>
+<p>3. Fileset を作成し、ファイルとナレッジソースをひも付け </p>
+<p>4. ベクトル化タスクとリアルタイムのデータストリーミング処理を登録</p>
+<p>5. チャット API を統合し、ハイブリッド検索の結果を提供</p>
+<p><a href="../../../jp/contact-us/">担当者に問い合わせる</a></p></div>
+    <div class="article-foot">
+      <div class="chips"><a class="chip" href="../../../jp/resources/tags/PrivAI/">#PrivAI</a><a class="chip" href="../../../jp/aiinmanufacturing/">#製造業</a></div>
+      <div class="share">共有：
+        <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.apmic.ai/jp/post/use-cases-technicaldocuments" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//www.apmic.ai/jp/post/use-cases-technicaldocuments" target="_blank" rel="noopener">Facebook</a>
+        <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A//www.apmic.ai/jp/post/use-cases-technicaldocuments" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+    <div class="inline-cta">
+      <div><h3>製造現場への AI 導入をご検討ですか？</h3><p>オンプレミスでの導入、モデルのファインチューニング、既存システムとの連携までご相談ください。</p></div>
+      <a class="btn btn-primary" href="../../../jp/contact-us/">お問い合わせ <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>製造業の活用例</h2></div>
+    <div class="grid cols-3">
+<a class="post-card reveal" href="../../../jp/post/manufacturingsop/">
+  <div class="post-card-img"><img src="../../../media/import/11062b_208560c502c6415b966e65c5091ace3d.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">活用例</span><time datetime="2025-07-24">2025年7月24日</time></div>
+    <h3>設備の図面まで確認できる！製造業向け「AI 生産ライン SOP ガイドアシスタント／設備ドキュメント検索」で生産現場のさまざまな課題を解決</h3>
+    <p>散在する SOP や埋もれたノウハウ・データを AI ナレッジベースに集約し、生産現場の課題を解決。CaiGunn での 5 ステップ構築手順と、PrivAI による社内システム連携を紹介します。</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/predictivemaintenance/">
+  <div class="post-card-img"><img src="../../../media/import/11062b_d91bbe52abf44280b0b06084b1df4207.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">活用例</span><time datetime="2025-07-24">2025年7月24日</time></div>
+    <h3>「AI 保守ナレッジ管理アシスタント／設備保全予測アシスタント」を構築し、設備の異常にすばやく対応！</h3>
+    <p>保守マニュアルや異常事例、稼働データを AI に学習させ、エラーコードから保守手順を即座に提示。CaiGunn と PrivAI で設備保全予測ナレッジベースを構築する手順を紹介します。</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/rddataanalysis/">
+  <div class="post-card-img"><img src="../../../media/import/11062b_80e8f53d436f4d2289f16711cde7db9d.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">活用例</span><time datetime="2025-07-24">2025年7月24日</time></div>
+    <h3>研究開発の効率と意思決定の質を高める！「AI 研究開発データ分析アシスタント」で製品イノベーションを加速</h3>
+    <p>散在する研究開発データを統合し、分析・特許調査・ノウハウ継承を支援する「AI 研究開発データ分析アシスタント」。CaiGunn と PrivAI での構築方法を紹介します。</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../../jp/terms-of-use/">利用規約</a>
+        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

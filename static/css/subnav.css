@@ -1,0 +1,21 @@
+/* 兩層頁首：第二排列出目前分類底下的頁面（僅中文版頁面載入） */
+:root{--subnav-h:46px;--header-h:calc(68px + var(--subnav-h))}
+.site-header .header-inner{height:68px;position:relative;z-index:2}
+.nav-item.is-current>.nav-link{color:#fff;background:rgba(255,255,255,.1)}
+.sub-nav{border-top:1px solid rgba(255,255,255,.08);background:rgba(4,13,27,.35)}
+.sub-nav .container{height:var(--subnav-h);display:flex;align-items:stretch}
+.sub-nav-list{display:flex;align-items:stretch;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sub-nav-list::-webkit-scrollbar{display:none}
+.sub-nav-list li{display:flex}
+.sub-nav-list a{position:relative;display:flex;align-items:center;padding:0 12px;white-space:nowrap;color:#a9bbd4;font-size:14px;font-weight:500;text-decoration:none}
+.sub-nav-list a:hover{color:#fff;text-decoration:none}
+.sub-nav-list a[aria-current="page"]{color:#fff;font-weight:700}
+.sub-nav-list a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--cyan)}
+@media (max-width:1100px){
+  :root{--subnav-h:42px}
+  .sub-nav .container{padding-left:12px;padding-right:12px}
+  .sub-nav-list a{padding:0 10px;font-size:13.5px}
+  .sub-nav-list a[aria-current="page"]::after{left:10px;right:10px}
+  .nav-item.is-current>.nav-link{background:none}
+}
+@media print{.sub-nav{display:none}}

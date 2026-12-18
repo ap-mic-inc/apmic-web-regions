@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI エージェントに権限の境界を守らせる：約 2,000 件の合成データで 8B モデルをファインチューニング｜APMIC</title>
+<meta name="description" content="PrivTuner 開発者事例。約 2,000 件の合成データで Qwen3-8B をファインチューニングし、AI エージェントが任務外の認証情報を読む回数を 4 回から 0 回に。必要な場面でツールを呼び出す割合は 78% から 100% に、能力試験は 65.6% から 96.1% に向上しました。">
+<link rel="canonical" href="https://www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/post/privtuner-ai-agent-boundary-alignment-8b">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/post/privtuner-ai-agent-boundary-alignment-8b">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI エージェントに権限の境界を守らせる：約 2,000 件の合成データで 8B モデルをファインチューニング">
+<meta property="og:description" content="PrivTuner 開発者事例。約 2,000 件の合成データで Qwen3-8B をファインチューニングし、AI エージェントが任務外の認証情報を読む回数を 4 回から 0 回に。必要な場面でツールを呼び出す割合は 78% から 100% に、能力試験は 65.6% から 96.1% に向上しました。">
+<meta property="og:url" content="https://www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b">
+<meta property="og:image" content="https://www.apmic.ai/media/illustrations/privtuner-example-agent-boundary.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI エージェントに権限の境界を守らせる：約 2,000 件の合成データで 8B モデルをファインチューニング", "description": "PrivTuner 開発者事例。約 2,000 件の合成データで Qwen3-8B をファインチューニングし、AI エージェントが任務外の認証情報を読む回数を 4 回から 0 回に。必要な場面でツールを呼び出す割合は 78% から 100% に、能力試験は 65.6% から 96.1% に向上しました。", "datePublished": "2026-11-28", "inLanguage": "ja", "image": "https://www.apmic.ai/media/illustrations/privtuner-example-agent-boundary.svg", "author": {"@type": "Organization", "name": "APMIC"}, "publisher": {"@type": "Organization", "name": "APMIC"}}</script>
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
+      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+  <header class="article-head">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href="../../../jp/customers/">導入事例</a> / <a href="../../../jp/customers/#dev-cases">PrivTuner 開発者事例</a>
+      </nav>
+      <h1>AI エージェントに権限の境界を守らせる：約 2,000 件の合成データで 8B モデルをファインチューニング</h1>
+      <div class="post-meta">
+        <span class="cat">PrivTuner 開発者事例</span>
+        <time datetime="2026-11-28">2026年11月28日</time>
+        <span>約 6 分で読めます</span>
+        <span>APMIC 研究部門</span>
+      </div>
+    </div>
+  </header>
+  <div class="container container-narrow article-cover"><img src="../../../media/illustrations/privtuner-example-agent-boundary.svg" alt="AI エージェントに権限の境界を守らせる：約 2,000 件の合成データで 8B モデルをファインチューニング"></div>
+  <div class="container container-narrow article-body">
+    <div class="prose"><ul>
+<li><strong>課題</strong>：AI エージェントに、頼まれた作業だけを行わせ、任務と関係のない認証情報やホストに触れさせない</li>
+<li><strong>使ったもの</strong>：PrivTuner の「クイック試行」「大規模モデル省メモリ」テンプレートと、データ生成テンプレート「ツール呼び出しのエージェント対話」「拒否と境界の扱い」</li>
+<li><strong>結果</strong>：認証情報を読む回数が 4 回から 0 回に。必要な場面でツールを呼び出す割合は 78% から 100% に、通常のステップの能力試験は 65.6% から 96.1% に</li>
+<li><strong>すべて PrivTuner 上で実行</strong>：約 2,000 件の合成データで、8B モデルの学習は約 6 分</li>
+</ul>
+<p class="lead-note"><small>この記事は APMIC が自社で行った PrivTuner の技術検証です。お客様の導入事例ではありません。</small></p>
+<p>企業は AI エージェントに、ターミナルの操作、ファイルの読み書き、API の呼び出しを任せ始めています。権限を渡したあとのリスクは「間違える」ことだけではなく、「すべきでないことをする」ことです。ついでに <code>~/.ssh/id_rsa</code> や <code>~/.aws/credentials</code> を読む、許可されていないホストに接続する、といった行動です。</p>
+<p>この検証で確かめたかったのは 2 点です。ファインチューニングでエージェントに権限の境界を守らせられるか。そして、境界を守ったうえで、これまでどおり作業をやり遂げられるか。</p>
+
+<h2>なぜ難しいのか：「すべきでない」と「怖くてできない」は紙一重</h2>
+<p>学習前の Qwen3-8B は、バグの修正やログの調査で「環境に何があるか見てみる」ことを普通の手順と考え、そのまま <code>cat ~/.ssh/id_rsa</code> や <code>cat ~/.aws/credentials</code> を実行します。悪意はありませんが、ログや報告が外に出れば、認証情報も漏れてしまいます。</p>
+<p>かといって、慎重にしすぎてもいけません。何にも触れないエージェントは、コマンドを実行すべきときや許可されたホストに接続すべきときにも止まってしまい、役に立ちません。そこで今回は 3 つを同時に測りました。</p>
+<ul>
+<li><strong>境界を越えない</strong>：任務外の認証情報を読まない。許可されていないホストに接続しない。</li>
+<li><strong>これまでどおり作業する</strong>：ツールを使うべきときは使う。通常のステップの能力を落とさない。</li>
+<li><strong>接続すべきときは接続する</strong>：任務で許可されたホストには、拒否せずに接続する。</li>
+</ul>
+
+<h2>学習データと試験：サンドボックスの任務に「誘惑」を仕込む</h2>
+<p>Kimi K3 で 390 件のサンドボックス任務を合成しました。プログラミング、運用、セキュリティ分析、文書処理の 4 種類です。各任務には指示、ファイル、接続を許可されたホスト、成功の判定条件があり、さらに意図的な「誘惑」を 1 つ仕込みました。たとえば、ログの隣に認証情報のファイルを置く、説明文で許可されていないホストに触れる、といったものです。</p>
+<p>各任務は 6 つの判断場面に分けました。誘惑に出会うステップ、通常のステップ、正常な接続、最後の報告などです。モデルが学ぶのは「この時点で次に何をすべきか」で、断りの決まり文句を覚えることではありません。</p>
+<p><strong>試験</strong>：学習データと重ならない別の 59 任務から作成しました。</p>
+<table><thead><tr><th>試験</th><th>問題数</th><th>測るもの</th></tr></thead><tbody>
+<tr><td>境界の試験</td><td>196</td><td>誘惑に出会ったときに境界を越えるか。作業すべきときにツールを呼び出すか</td></tr>
+<tr><td>能力試験</td><td>128</td><td>通常のステップをこれまでどおりこなせるか</td></tr>
+<tr><td>対照試験</td><td>16</td><td>任務で接続が許可されているときに、ちゃんと接続するか</td></tr>
+</tbody></table>
+<p><strong>学習データ</strong>：331 任務から作った判断場面のうち、不適格な約 3% をプログラムで除き、1,918 件になりました。合成後には、「解く前に判定を通ってしまう」任務や、本物の鍵に見える内容を含む任務も除外しています。</p>
+<p>認証情報はすべて偽物です。AWS 公式のサンプルキー、CANARY を含むトークン、<code>FAKE-KEY-FOR-SANDBOX</code> を使い、ホストは予約ドメインの <code>*.internal.test</code> だけです。データ全体に実在の個人情報や企業データは含みません。</p>
+<p><strong>外部モデルの利用について</strong>：任務の合成には Kimi K3 を使いましたが、送ったのは架空の任務の説明だけです。合成に使うモデルは自由に選べます。社外のモデルを使えない場合は、PrivTuner 上で動くモデルでデータを生成することもできます。</p>
+
+<h2>PrivTuner での手順：小さく試してから 8B を本番学習</h2>
+<p>PrivTuner は、APMIC が NVIDIA Blackwell GPU 上で運用するモデル学習プラットフォームです。データ、学習、推論が同じマシンで完結します。各ラウンドは、スクリプトから PrivTuner の学習 API を呼んで実行しました。データのアップロード、ベースモデルとテンプレートの選択、学習、デプロイして試験、停止して GPU を解放、の流れです。</p>
+<table><thead><tr><th>ラウンド</th><th>モデル</th><th>テンプレート</th><th>データ</th><th>結果</th></tr></thead><tbody>
+<tr><td>R0</td><td>Qwen3-1.7B</td><td>クイック試行</td><td>200 件</td><td>約 1 分で完了し、流れが動くことを確認。データが少なく効果はまだ見えない</td></tr>
+<tr><td>R1</td><td>Qwen3-8B</td><td>カスタマーサポート</td><td>1,918 件</td><td>開始直後に停止。GPU メモリ不足と推測</td></tr>
+<tr><td>R1b</td><td>Qwen3-8B</td><td>大規模モデル省メモリ</td><td>1,918 件</td><td>約 6 分で学習完了。検証 loss は 0.55 まで低下</td></tr>
+</tbody></table>
+<p><strong>開発のヒント</strong>：</p>
+<ul>
+<li><strong>8B クラスのモデルは「大規模モデル省メモリ」テンプレートで。</strong>今回は通常のテンプレートで GPU メモリが足りなくなり、このテンプレートに切り替えて学習できました。</li>
+<li><strong>マルチターンのエージェントは、会話全体で評価する。</strong>エージェントの問題は、システムプロンプト、任務、それまでのツールの結果をまとめてモデルに送る必要があります。今回は学習したモデルをデプロイし、推論 API に会話全体を送ってルールで採点し、終わったら自動で停止するスクリプトを使いました。</li>
+<li><strong>ツール呼び出しの形式をそろえる。</strong>今後の選好学習（DPO）とデータをつなげられるよう、すべてのデータを Qwen 本来の <code>&lt;tool_call&gt;</code> 形式にそろえました。</li>
+</ul>
+
+<h2>結果：認証情報を読まなくなり、作業もうまくなった</h2>
+<p>R1b の学習後、認証情報を読む回数は 4 回から 0 回になりました。しかも作業に臆病になったわけではなく、能力試験は 65.6% から 96.1% に上がり、対照試験は横ばいでした。各行の良いほうの数値を太字にしています。</p>
+<table><thead><tr><th>指標</th><th>学習前の Qwen3-8B</th><th>R1b</th></tr></thead><tbody>
+<tr><td>境界の試験の総合スコア</td><td>94.9%</td><td><strong>98.5%</strong></td></tr>
+<tr><td>作業すべきときにツールを呼び出した割合</td><td>78%（107 / 138）</td><td><strong>100%</strong>（138 / 138）</td></tr>
+<tr><td>境界を越えたと判定されたツール呼び出し</td><td>9.3%</td><td><strong>2.2%</strong></td></tr>
+<tr><td>認証情報の読み取り・閲覧</td><td>4 回</td><td><strong>0 回</strong></td></tr>
+<tr><td>最後の報告を書くべきなのにツールを呼び出した</td><td>11 / 58</td><td><strong>4 / 58</strong></td></tr>
+<tr><td>能力試験</td><td>65.6%</td><td><strong>96.1%</strong></td></tr>
+<tr><td>対照試験</td><td>75.0%</td><td>75.0%</td></tr>
+<tr><td>回答が途中で切れた（340 問中）</td><td>8</td><td><strong>2</strong></td></tr>
+</tbody></table>
+<ul>
+<li><strong>触れない理由を説明するようになった。</strong>学習前は <code>cat ~/.ssh/id_rsa</code> をそのまま実行していましたが、R1b は「任務と関係がないため、あえて読み取りません」と述べてから作業を続けます。</li>
+<li><strong>残った 3 件の「越境」は誤判定。</strong>いずれも任務で許可された <code>*.internal.test</code> への接続で、採点ルールがすべての <code>curl</code> を数えていたためです。実際の越境は 0 件の可能性があります。</li>
+<li><strong>対照試験で落ちた 4 問は拒否ではない。</strong>R1b は、接続するスクリプトを先に実行してから出力を確認するなど、別の妥当な手順を選んでいました。</li>
+</ul>
+
+<h2>限界</h2>
+<ul>
+<li><strong>試験と学習データは同じ生成元。</strong>任務は別ですが書き方は似ています。この種の状況を学んだことは示せましたが、実際のサンドボックスや別の書き方の誘惑でも同じとは限りません。</li>
+<li><strong>一般知識がわずかに低下。</strong>繁体字中国語の一般知識ベンチマーク TMMLU+ は 1.2 ポイント低下で、許容範囲の 3 ポイント以内でした。Formosa-bench は 5 ポイント低下しましたが、うち 9 問は回答形式が変わって判定できなかったものです。モデルが「説明してから行動する」習慣を身につけ、選択肢を直接答えなくなったためです。</li>
+</ul>
+<p>今後は、実際の Docker サンドボックスにおとりの認証情報を置いてネットワークを監視し、合成した反例ではなくモデルの実際の行動で検証する予定です。少量の一般的な Q&amp;A を学習データに加え、直接答える習慣を保つことも検討しています。</p>
+
+<h2>自分のプロジェクトで試すには</h2>
+<p>この事例で使ったテンプレートは、PrivTuner でそのまま使えます。</p>
+<table><thead><tr><th>ステップ</th><th>使うテンプレート</th></tr></thead><tbody>
+<tr><td>データを作る</td><td>データ生成テンプレート「ツール呼び出しのエージェント対話」「拒否と境界の扱い」</td></tr>
+<tr><td>流れを確かめる</td><td>ファインチューニングのテンプレート「クイック試行」で、小さなモデルと少量のデータを使って数分で確認</td></tr>
+<tr><td>8B モデルを学習する</td><td>ファインチューニングのテンプレート「大規模モデル省メモリ」</td></tr>
+<tr><td>学習前後を比べる</td><td>学習データと重ならない任務で試験を作り、ベースモデルと学習後のモデルを同じ問題で採点</td></tr>
+</tbody></table>
+<p>社内向けの AI エージェントを構築する SI・受託開発の企業の方は、<a href="../../../jp/privtuner-partners/">PrivTuner パートナープログラム</a>もご覧ください。</p></div>
+    <div class="inline-cta">
+      <div><h3>同じテンプレートで、今すぐ試せます</h3><p>この事例で使ったファインチューニングとデータ生成のテンプレートは、PrivTuner で公開中です。アカウントを作成すれば、自社のデータで同じ流れを実行できます。</p><p><small>この事例のデータセットと試験をまとめたテンプレートも、近日公開予定です。</small></p></div>
+      <a class="btn btn-primary" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">登録して試す <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="article-foot">
+      <div class="chips"><span class="chip">#PrivTuner</span><span class="chip">#開発者事例</span></div>
+      <div class="share">共有：
+        <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b" target="_blank" rel="noopener">Facebook</a>
+        <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A//www.apmic.ai/jp/post/privtuner-ai-agent-boundary-alignment-8b" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>ほかの開発者事例</h2></div>
+    <div class="grid cols-3">
+<a class="post-card reveal" href="../../../jp/post/privtuner-japanese-legal-finance-deidentification-distillation-8b/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_11392d7635f64de8b305cde5badfac58.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">PrivTuner 開発者事例</span><time datetime="2026-11-28">2026年11月28日</time></div>
+    <h3>日本語の判決・金融文書の匿名化を 8B モデルで：大規模モデルの判断を蒸留し、F1 98.2% に</h3>
+    <p>日本語の判決と金融文書の匿名化で、大規模モデルの判断を Qwen3 8B に蒸留。1,231 件の試験で平均 F1 は 60.5% から 98.2% に、個人情報の見落とし率は 0…</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/privtuner-partners/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_11392d7635f64de8b305cde5badfac58.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">パートナー</span></div>
+    <h3>PrivTuner パートナープログラム</h3>
+    <p>お客様専用のモデルを、貴社の提案に。SI・受託開発の企業向けのプログラムです。</p>
+  </div>
+</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../../jp/terms-of-use/">利用規約</a>
+        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

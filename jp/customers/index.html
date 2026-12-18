@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>導入事例｜本番環境で稼働するソブリン AI｜APMIC</title>
+<meta name="description" content="公的機関や企業が、APMIC のモデルとプラットフォームを使い、自組織のインフラ上で AI を業務に活用している事例をご紹介します。">
+<link rel="canonical" href="https://www.apmic.ai/jp/customers">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/customers">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/customers">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/customers">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/customers">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/customers">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="導入事例｜本番環境で稼働するソブリン AI">
+<meta property="og:description" content="公的機関や企業が、APMIC のモデルとプラットフォームを使い、自組織のインフラ上で AI を業務に活用している事例をご紹介します。">
+<meta property="og:url" content="https://www.apmic.ai/jp/customers">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_107d5ba2bc1946ac8b6694107fc38f18.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../jp/" aria-label="APMIC ホーム">
+      <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">導入事例</span>
+    <h1>本番稼働の成果を<em>実測値</em>で</h1>
+    <div class="lead"><p>公的機関や企業が、データを自組織のインフラの外に出すことなく、日々の業務で AI を活用している事例をご紹介します。</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">営業に相談する <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  
+</div>
+
+  </div>
+</section>
+<section class="section section-light">
+  <div class="container">
+    
+    <div class="stats grid cols-4">
+      
+      <div class="stat reveal">
+        <div class="stat-value">1,000+</div>
+        <div class="stat-label">企業・公共部門のお客様</div>
+        <div class="stat-note">製造、金融、行政、医療</div>
+      </div>
+      
+      <div class="stat reveal">
+        <div class="stat-value">500+</div>
+        <div class="stat-label">AI が事前審査した申請</div>
+        <div class="stat-note">台北市大地工程処、試行期間</div>
+      </div>
+      
+      <div class="stat reveal">
+        <div class="stat-value">~1,000</div>
+        <div class="stat-label">市民からの月間問い合わせ件数</div>
+        <div class="stat-note">建成地政事務所のアシスタント</div>
+      </div>
+      
+      <div class="stat reveal">
+        <div class="stat-value">20</div>
+        <div class="stat-label">APMIC の製品を利用する銀行</div>
+        <div class="stat-note">ほかに公的機関 10 以上</div>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">本番稼働中</span>
+  <h2>導入事例</h2>
+  <div class="lead"><p>各事例では、当初の課題、APMIC の取り組み、その成果をご紹介します。</p></div>
+</div>
+
+    <div class="grid cols-3">
+      
+      <a class="story-card reveal" href="../../jp/post/success-stories-ai-national-land-planning-chatbot/">
+        <div class="story-top">
+          <div class="story-metric">10–25%</div><div class="story-metric-note">CaiGunn RAG による対応時間の短縮</div>
+          
+        </div>
+        <div class="story-body">
+          <span class="story-client">新竹県新湖地政事務所</span>
+          <h3>新竹県新湖地政事務所のスマート土地利用アドバイザー「AI Tienwen」</h3>
+          <span class="text-link">事例を読む <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      
+      <a class="story-card reveal" href="../../jp/post/success-stories-ai-preliminary-review-system/">
+        <div class="story-top">
+          <div class="story-metric">500+</div><div class="story-metric-note">試行期間中に AI が事前審査した申請</div>
+          
+        </div>
+        <div class="story-body">
+          <span class="story-client">台北市政府大地工程処</span>
+          <h3>台北市大地工程処、AI を活用した SCWQP 審査システムを導入</h3>
+          <span class="text-link">事例を読む <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      
+      <a class="story-card reveal" href="../../jp/post/success-stories-inheritanceregistrationlegalconsultation/">
+        <div class="story-top">
+          <div class="story-metric">月 ~1,000 件</div><div class="story-metric-note">市民からの相続登記に関する問い合わせ</div>
+          
+        </div>
+        <div class="story-body">
+          <span class="story-client">台北市建成地政事務所</span>
+          <h3>台北市建成地政事務所、相続に関するあらゆる疑問に答える AI アシスタントを導入</h3>
+          <span class="text-link">事例を読む <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light" id="tuning-cases">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">データは社外に出さない</span>
+  <h2>ファインチューニングとオンプレミス推論：6 つの導入事例</h2>
+  <div class="lead"><p>いずれも同じ流れで進めています。データを準備してファインチューニングし、お客様自身のテストセットで検収します。モデルはお客様のデータセンターで稼働します。各事例は匿名化しており、お客様名や内部データは含みません。</p></div>
+</div>
+
+    <div class="flows">
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融 · 進行中</span><h3>金融特化型の言語モデル</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>教材と法規を Q&amp;A に変換</span></li><li><b>02</b><span>継続事前学習 + 指示チューニング</span></li><li><b>03</b><span>弱点分野を合成データで補強</span></li><li><b>04</b><span>再学習と検収</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>汎用モデルは台湾の金融法規、与信実務、資格試験の内容に対応できず、特に法規の解釈に弱い</dd></div><div><dt>ファインチューニング</dt><dd>数万件の Q&amp;A ペアを銀行の専門スタッフが 1 件ずつ確認。評価、合成、再学習のサイクルで弱点分野を補強</dd></div><div><dt>オンプレミス推論</dt><dd>モデルは銀行専用の計算資源で稼働し、外部クラウドを経由しない</dd></div><div><dt>成果</dt><dd>初版の時点で、資格試験、内部統制、与信のベンチマークでベースモデルを明確に上回り、汎用能力の低下もなし。検収用のテストセットと基準値は銀行が設定</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">司法行政 · 検収中</span><h3>法務言語モデルと法務エージェント</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>法務モデルをファインチューニング</span></li><li><b>02</b><span>エージェントとして法令インデックスに接続</span></li><li><b>03</b><span>機関のデータセンターで推論</span></li><li><b>04</b><span>第三者による検証</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>全職員が利用できる法務 AI を自機関のデータセンターで運用する必要があり、前処理として匿名化、OCR、音声の文字起こしが求められる</dd></div><div><dt>ファインチューニング</dt><dd>ファインチューニングした法務モデルを中核に、法務 MCP と全国の法令インデックスを組み合わせる。評価セットは弁護士チームと共同で作成</dd></div><div><dt>オンプレミス推論</dt><dd>PrivAI の API で提供。検収では、100 人を超える同時利用時の最初のトークンまでの時間と API の応答率を確認</dd></div><div><dt>成果</dt><dd>OCR と匿名化ツールは検収基準を上回る結果。同じ基盤で、会議の文字起こし、要約、ナレッジベースも稼働中</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">司法研究機関</span><h3>司法文書の自動読み取り</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>人手で文書にラベル付け</span></li><li><b>02</b><span>繁体字中国語の司法文書でファインチューニング</span></li><li><b>03</b><span>ワークステーション用 GPU 2 基で量子化推論</span></li><li><b>04</b><span>信頼度の低い結果は人が確認</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>大量の起訴状、不起訴処分書、判決書を構造化された研究データにする必要があるが、使えるのはワークステーション用 GPU 2 基のみで、システムは外部から完全に隔離されている</dd></div><div><dt>ファインチューニング</dt><dd>270 億パラメータのオープンモデルをファインチューニング。事件の種類ごとに専用のモデルを呼び出し、新しい種類は設定を 1 つ追加するだけで対応</dd></div><div><dt>オンプレミス推論</dt><dd>4-bit/8-bit 量子化で GPU 2 基に分散し、すべて内部ネットワーク上で実行</dd></div><div><dt>成果</dt><dd>判決書 1 件の読み取りが数分から数秒に。すべての項目に出典位置と信頼度スコアを付与。契約は 4 年連続で継続し、毎年範囲を拡大</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">法執行機関</span><h3>回答を追跡できるデジタルデータ分析</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>大量の雑多なデータを自動でクレンジング</span></li><li><b>02</b><span>インデックス化</span></li><li><b>03</b><span>専用モデルを機関内で運用</span></li><li><b>04</b><span>すべての回答を追跡可能</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>データは膨大かつ雑多で、捜査員は人物・日時・場所の関連をすばやく見つける必要がある。機密データのため、いかなるクラウドサービスにも出せない</dd></div><div><dt>ファインチューニング</dt><dd>台湾のオープンモデルをベースに、2 つのサイズの専用モデルを構築</dd></div><div><dt>オンプレミス推論</dt><dd>クレンジング、インデックス化、検索、推論はすべて機関内で実行</dd></div><div><dt>成果</dt><dd>すべての回答を元データまでたどれる。構築の検収後、追加の拡張案件を受注</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">中央省庁</span><h3>法規照会・陳情対応モデル</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>陳情への回答、解釈通達、FAQ を整理</span></li><li><b>02</b><span>個人情報をマスキング</span></li><li><b>03</b><span>2 回のファインチューニング</span></li><li><b>04</b><span>第三者モデルによる評価</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>初期のモデルはハルシネーションが多く、近い概念を混同するため、市民への回答には使えなかった</dd></div><div><dt>ファインチューニング</dt><dd>数千件の解釈通達、FAQ、法令を整理し、法的な論理に沿って分割。モデルは省の口調、用語、回答の論理を習得</dd></div><div><dt>オンプレミス推論</dt><dd>複数モデルのパイプラインを 1 つのモデルに集約し、約 5 秒で回答</dd></div><div><dt>成果</dt><dd>回答の正答率は約 40% から約 70% に向上し、公文書の検索ヒット率は約 95%。第三者による評価では、ファインチューニング前のベースモデルや 700 億パラメータのオープンモデルよりも多くの問題で最良と判定</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">保険</span><h3>通話録音のオンプレミス文字起こしと分類</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>音声モデルをお客様のデータセンターに導入</span></li><li><b>02</b><span>文字起こしを作成</span></li><li><b>03</b><span>自動で分類・保存</span></li><li><b>04</b><span>プロジェクト終了時にモデルを撤去</span></li></ol>
+        <dl class="flow-notes"><div><dt>課題</dt><dd>大量に蓄積された通話録音を、検索・監査できる構造化データにする必要がある。録音には個人情報が含まれるため、データセンターの外に出せない</dd></div><div><dt>ファインチューニング</dt><dd>本プロジェクトは主にオンプレミス推論。音声モデルでまず文字起こしを行い、内容に応じて分類</dd></div><div><dt>オンプレミス推論</dt><dd>お客様のデータセンターの GPU で 24 時間稼働</dd></div><div><dt>成果</dt><dd>5 か月で大量の通話を構造化し、検索とコンプライアンス監査を改善。プロジェクト終了後、モデルやデータは一切残さない</dd></div></dl>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft" id="dev-cases">
+  <div class="container">
+<div class="section-head reveal">
+  <span class="eyebrow">PrivTuner 開発者事例</span>
+  <h2>PrivTuner で、ここまでできる</h2>
+  <div class="lead"><p>APMIC が自社で行った PrivTuner の技術検証です（お客様の導入事例ではありません）。データの作り方、使ったテンプレート、学習前後の結果まで公開しています。同じテンプレートは PrivTuner ですぐに使えます。</p></div>
+</div>
+    <div class="grid cols-2">
+<a class="post-card reveal" href="../../jp/post/privtuner-japanese-legal-finance-deidentification-distillation-8b/">
+  <div class="post-card-img"><img src="../../media/import/d13c3d_11392d7635f64de8b305cde5badfac58.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">個人情報マスキング · 知識蒸留</span></div>
+    <h3>日本語の判決・金融文書の個人情報マスキングを 8B モデルで</h3>
+    <p>大規模モデルの判断を Qwen3 8B に蒸留。平均 F1 は 60.5% → 98.2%、漏れ率 0.8% で教師モデルを下回りました。</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../jp/post/privtuner-ai-agent-boundary-alignment-8b/">
+  <div class="post-card-img"><img src="../../media/illustrations/privtuner-example-agent-boundary.svg" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI エージェント · 安全性</span></div>
+    <h3>AI エージェントに権限の境界を守らせる</h3>
+    <p>約 2,000 件の合成データで Qwen3-8B を学習。認証情報の読み取りは 4 回 → 0 回、能力試験は 65.6% → 96.1% に。</p>
+    <span class="post-author">APMIC 研究部門</span>
+  </div>
+</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-soft" id="finance">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">金融</span>
+  <h2>金融向けの 6 つの AI アプリケーション</h2>
+  <div class="lead"><p>各アプリケーションは、共通の基盤の上で複数の専門エージェントが順に処理し、人による確認を流れの中に残します。これらはソリューションの設計例であり、実際の機能は対象範囲と検証によって異なります。</p></div>
+</div>
+
+    <div class="flows">
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>インテリジェント与信：法人案件の資料を読み取り、照合</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>法人案件の財務・与信データ</span></li><li><b>02</b><span>法人財務分析エージェント</span></li><li><b>03</b><span>与信審査エージェント</span></li><li><b>04</b><span>一次審査、追加確認、人による承認</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>一次審査の要約と不足書類の一覧</dd></div><div><dt>入力</dt><dd>財務諸表と融資の目的</dd></div><div><dt>データソース</dt><dd>CRM、信用情報機関のデータ、文書ライブラリ</dd></div><div><dt>ツール</dt><dd>出典管理、文書間の比較、比率とキャッシュフローの計算、与信方針の参照、返済テストとストレステスト</dd></div><div><dt>連携システム</dt><dd>CRM、勘定系、与信システム、信用情報システム</dd></div><div><dt>人による管理</dt><dd>追加確認、提出、承認。新しい書類が届くと分析を再実行し、上限に達すると停止または担当者に引き継ぎ</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>財務・投資分析：決算の質からバリュエーションまで</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>調査対象と期間</span></li><li><b>02</b><span>法人財務分析エージェント</span></li><li><b>03</b><span>投資分析エージェント</span></li><li><b>04</b><span>前提条件と感応度を含む分析レポート</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>財務諸表の質、バリュエーション、シナリオ比較をまとめた投資分析レポート</dd></div><div><dt>入力</dt><dd>企業、期間、バリュエーションの前提条件</dd></div><div><dt>データソース</dt><dd>公開財務諸表、市場データ、業界データベース</dd></div><div><dt>ツール</dt><dd>財務諸表の抽出、期間をまたぐ照合、比率とキャッシュフローの計算、業界・サプライチェーンの参照、バリュエーションと感応度の計算</dd></div><div><dt>連携システム</dt><dd>財務諸表データベース、市場・リサーチデータのシステム</dd></div><div><dt>人による管理</dt><dd>必要に応じてリサーチの確認または投資の承認。データの検証後や前提条件の変更時に再計算</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>ファイナンシャルプランニング：家計の状況から検討に値する選択肢へ</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>顧客の目標とデータ</span></li><li><b>02</b><span>家計分析エージェント</span></li><li><b>03</b><span>ファイナンシャルプランニングエージェントとコンプライアンスエージェント</span></li><li><b>04</b><span>前提条件と提案内容を担当者が確認</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>家計のキャッシュフロー、目標とのギャップ、選択肢の比較をまとめたプラン提案書</dd></div><div><dt>入力</dt><dd>収入と支出、資産、リスク特性</dd></div><div><dt>データソース</dt><dd>CRM、面談記録、商品データベース</dd></div><div><dt>ツール</dt><dd>面談内容の記録、データ比較、収支と資産負債の計算、目標ギャップと配分の計算、商品・KYC・規則の参照</dd></div><div><dt>連携システム</dt><dd>CRM、KYC、勘定系、商品システム</dd></div><div><dt>人による管理</dt><dd>顧客の確認、審査、提出。収入、支出、目標が変わると再計算</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>コンプライアンス審査：文書、社内規程、商品</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>審査する文書または商品と、その目的</span></li><li><b>02</b><span>コンプライアンスエージェントが適切なスキルを選択</span></li><li><b>03</b><span>指摘事項と修正案を、それぞれの根拠とともに提示</span></li><li><b>04</b><span>監査証跡を残して人が確認</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>広告文や契約書に対する指摘事項、その根拠、修正案</dd></div><div><dt>入力</dt><dd>文案の版と商品の種類。通知文、社内規程、商品資料が対象</dd></div><div><dt>データソース</dt><dd>審査対象の文書、法規、社内規程</dd></div><div><dt>ツール</dt><dd>版管理された法規・社内規程の検索、商品説明と事例の参照、段落・版の比較、規則・数値・引用のチェック</dd></div><div><dt>連携システム</dt><dd>法規・社内規程ライブラリ、文書管理、商品システム</dd></div><div><dt>人による管理</dt><dd>確認、差し戻し、承認。修正後に再チェック</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>高齢化と退職：共通の分析に退職向けスキルを追加</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>退職後と介護のニーズ、資産</span></li><li><b>02</b><span>家計分析エージェント</span></li><li><b>03</b><span>ファイナンシャルプランニングエージェントとコンプライアンスエージェント</span></li><li><b>04</b><span>退職プランと専門担当者への紹介</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>退職後のキャッシュフロー、介護資金のギャップ、信託の紹介をまとめた退職プランレポート</dd></div><div><dt>入力</dt><dd>年齢、支出、退職後の目標</dd></div><div><dt>データソース</dt><dd>面談記録、資産、信託データベース</dd></div><div><dt>ツール</dt><dd>収入・資産・負債の参照、使える資金とキャッシュフローの計算、退職・インフレ・介護の試算、信託商品と規則の参照</dd></div><div><dt>連携システム</dt><dd>CRM、KYC、口座、信託業務システム</dd></div><div><dt>人による管理</dt><dd>確認、紹介、審査。退職後や介護のニーズが変わると再計算</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">金融</span><h3>インテリジェント研修：出題、演習、フィードバック</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>テーマを選んで解答</span></li><li><b>02</b><span>コーチングエージェントが指導とフィードバック</span></li><li><b>03</b><span>再挑戦と評価、必要に応じて専門エージェントが検証</span></li><li><b>04</b><span>学習レポートを学習システムに書き戻し</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>資格試験の演習、シナリオ別のコーチング、学習フィードバックをスコアと助言付きで提供</dd></div><div><dt>入力</dt><dd>コース、役割、レベル</dd></div><div><dt>データソース</dt><dd>研修資料、問題バンク、社内規程</dd></div><div><dt>ツール</dt><dd>問題バンクと資料の検索、計算チェック、採点記録。与信・投資・プランニングの解答は専門エージェントを呼び出して検証</dd></div><div><dt>連携システム</dt><dd>LMS、問題バンク、PrivAI の研修資料</dd></div><div><dt>アクセス制御</dt><dd>スコアは権限に応じて書き戻し。受講者は解答後に再挑戦でき、合格または完了で終了</dd></div></dl>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light" id="government">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">行政</span>
+  <h2>行政・公共部門：本番稼働中のシステム</h2>
+  <div class="lead"><p>セキュリティ監査や水土保持の事前審査から契約書のチェックまで、APMIC が納入したシステムです。画像をクリックすると拡大表示されます。</p></div>
+</div>
+
+    <div class="cases cases-shots">
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-37.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-37.jpg" alt="台湾のデジタル発展部資通安全署 — 監査テキスト分析" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">公共部門</span>
+          <h3>台湾のデジタル発展部資通安全署 — 監査テキスト分析</h3>
+          <p>データ検索、機関単位の権限管理、利用履歴、外部連携、データの自動更新を備え、複数の形式でのインポートとエクスポートに対応した総合プラットフォームです。潜在的なセキュリティリスクの発見を支援し、各機関のサイバーセキュリティ対策の審査を強化します。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-38.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-38.jpg" alt="台北市大地工程処 — マルチモーダル認識" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">公共部門</span>
+          <h3>台北市大地工程処 — マルチモーダル認識</h3>
+          <p>構造に合わせてファインチューニングした自然言語モデルを、マルチモーダルモデルや OCR と組み合わせて構造化された文書を理解し、水土保持に関する申請をインテリジェントに事前審査します。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-39.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-39.jpg" alt="台北市政府地政局 — Hi Landy アシスタント" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">公共部門</span>
+          <h3>台北市政府地政局 — Hi Landy アシスタント</h3>
+          <p>前処理したデータと Q&amp;A セットで学習した生成モデルを、パソコン、スマートフォン、タブレットから使えるウェブサービスとして提供しています。</p><p>市民は契約について何でも質問でき、写真をアップロードするだけでモデルによる分析を受けられます。アシスタントは 24 時間利用できます。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-40.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-40.jpg" alt="台北市政府地政局 — 契約書審査プラットフォーム" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">公共部門</span>
+          <h3>台北市政府地政局 — 契約書審査プラットフォーム</h3>
+          <p>契約書や写真をアップロードするだけで、24 時間いつでもモデルによる事前審査を受けられます。</p><p>仕組み：利用者が契約書、画像、質問をアップロードすると、AI が定型化契約の規定と照らし合わせて確認し、初期判定を返します。市民はすぐに回答を得て売り手と相談でき、事業者は契約書を修正するための審査上の提案を得られます。</p><p>注：AI によるチェックは契約書に関する初期的な助言であり、承認や却下の根拠となるものではありません。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-42.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-42.jpg" alt="工業技術研究院 — 人材ナレッジ・分析システム" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">研究機関</span>
+          <h3>工業技術研究院 — 人材ナレッジ・分析システム</h3>
+          <p>セマンティックマイニングとトレンド予測モデルにより定性データと定量データを組み合わせ、産業界の人材ニーズを意思決定の根拠に変える、人材情報のナレッジ管理・分析システムです。</p><p>UI と UX を改善した TARAI プラットフォームで、コース設計とコンピテンシー開発のためのインテリジェントな分析を提供します。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-43.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-43.jpg" alt="行政機関 — AI による公文書の起案" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">公共部門</span>
+          <h3>行政機関 — AI による公文書の起案</h3>
+          <p>公文書を理解するようにファインチューニングしたモデルと RAG を組み合わせ、必要な内容を説明するだけで文書を起案します。</p><p>ほかの AI ツールは法規を検索するだけですが、APMIC のモデルは、通常の病気休暇と過去のワクチン接種休暇の区別といった複雑な状況を解釈し、どの規定が適用されるかを判断します。</p>
+          
+        </div>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft" id="manufacturing-cases">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">事例紹介</span>
+  <h2>製造業での導入事例</h2>
+  <div class="lead"><p>製造業のお客様の環境で構築した 2 つのプロジェクトです。各事例は抽象化しており、お客様の数値や内部データは含みません。</p></div>
+</div>
+
+    <div class="flows">
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">電池製造</span><h3>文書ナレッジベースと製品型番カード</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>既存の BPM から文書を毎日同期</span></li><li><b>02</b><span>文書カテゴリと権限で絞り込み</span></li><li><b>03</b><span>AI アシスタントと型番カードが回答</span></li><li><b>04</b><span>出典を添付し、原本の文書を正とする</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>製品の型番を入力すると、仕様、工程管理のポイント、変更履歴、文書の整備状況を 1 ページで確認できる。自然言語で質問することも可能</dd></div><div><dt>データソース</dt><dd>BPM 内の有効な文書：工程標準、設備保全計画、ISO 品質マニュアルと手順書、改善提案</dd></div><div><dt>権限</dt><dd>BPM の文書カテゴリと権限グループをそのまま利用。回答には質問者が閲覧できる文書のみを引用</dd></div><div><dt>連携システム</dt><dd>既存の BPM 文書システム。ナレッジベースは読み取り専用で、原本を変更しない</dd></div><div><dt>管理</dt><dd>同期状況、利用統計、質問履歴をすべて確認可能</dd></div></dl>
+      </article>
+      
+      <article class="flow-card reveal">
+        <header><span class="card-tag">電子機器製造</span><h3>過剰在庫と顧客への請求</h3></header>
+        <ol class="flow-steps"><li><b>01</b><span>在庫総量</span></li><li><b>02</b><span>妥当な需要を差し引く</span></li><li><b>03</b><span>残りの在庫を契約上の責任で区分</span></li><li><b>04</b><span>請求案件を作成して承認</span></li></ol>
+        <dl class="flow-notes"><div><dt>成果物</dt><dd>残りの在庫を「顧客に請求可能」「交渉対象」「確認待ち」「自社負担」に区分。すべての数値は計算式と根拠を展開して確認可能</dd></div><div><dt>データソース</dt><dd>在庫、受注と予測、キャンセル記録、各顧客の契約条件</dd></div><div><dt>計算エンジン</dt><dd>画面、エクスポート、エージェントのすべてが 1 つの MCP 計算エンジンから数値を取得。正式なルールを変えずに責任比率をシミュレーション可能</dd></div><div><dt>エージェントアシスタント</dt><dd>自然言語で質問すると、計算ツールを呼び出して数値を求め、根拠を説明し、顧客向けの請求書の下書きも作成</dd></div><div><dt>人による管理</dt><dd>契約条件には「確認済み」または「簡略化」を明示。請求案件は段階ごとに承認または差し戻しされ、承認の履歴が残る</dd></div></dl>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light" id="manufacturing">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">製造</span>
+  <h2>製造業：研究開発から生産ラインまでの 5 つのシナリオ</h2>
+  <div class="lead"><p>研究開発、生産、資材、営業、設備のアシスタントとして AI を活用します。画像をクリックすると拡大表示されます。</p></div>
+</div>
+
+    <div class="cases cases-shots">
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-46.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-46.jpg" alt="研究開発データの分析" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">研究開発</span>
+          <h3>研究開発データの分析</h3>
+          <p>研究開発チームは、データが散在してプロジェクトが滞る、勘に頼った意思決定、ベテランのノウハウを継承しにくいといった課題を抱えています。</p><p>AI が研究開発のデータアナリストとして働きます。質問するとナレッジベースから回答し、各回答の出典をたどれるようにしてハルシネーションを抑えます。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-49.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-49.jpg" alt="生産ラインの SOP アシスタント" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">生産</span>
+          <h3>生産ラインの SOP アシスタント</h3>
+          <p>生産チームは、SOP 文書が散在して古くなっている、ノウハウが口頭でしか伝わらない、工程改善に裏付けがないといった課題を抱えています。</p><p>AI が生産ラインの SOP アシスタントとして働きます。新人のオペレーターが機械の操作手順を質問すると、元のマニュアルの図もあわせて確認できます。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-51.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-51.jpg" alt="資材不足への対応" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">計画</span>
+          <h3>資材不足への対応</h3>
+          <p>従来の方法では不足に気づくのが遅れ、手作業の割り当てで資源の配分を誤り、意思決定が勘に頼っていました。</p><p>AI が在庫の再配分や緊急調達といった実行可能な対応策を提案し、各案がコストと納期に与える影響をシミュレーションします。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-53.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-53.jpg" alt="緊急受注への対応" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">営業</span>
+          <h3>緊急受注への対応</h3>
+          <p>緊急受注で生産計画が乱れ、手作業での再計画は時間がかかり、調整も困難です。</p><p>AI がスケジュール案を提案し、納期遵守率、納期、コストへの影響を示したうえで、変更をガントチャート上でシミュレーションします。</p>
+          
+        </div>
+      </article>
+      
+      <article class="case reveal">
+        <div class="case-media"><a href="../../media/shots/shot-55.jpg" target="_blank" rel="noopener"><img src="../../media/shots/shot-55.jpg" alt="設備の故障予測と保全の手配" loading="lazy"></a></div>
+        <div>
+          <span class="card-tag">設備</span>
+          <h3>設備の故障予測と保全の手配</h3>
+          <p>故障の予測が難しく、保全の計画も不十分で、停止時間と修理コストがかさんでいました。</p><p>故障が予測されると、AI が修理を待つか作業指示を別の設備に移すかといった選択肢を提案し、生産量への影響を比較します。</p>
+          
+        </div>
+      </article>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft" id="clients">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">お客様</span>
+  <h2>日本と台湾の金融、製造、セキュリティ、医療、公共部門で信頼されています</h2>
+  <div class="lead"><p>APMIC の製品は、20 の銀行、10 以上の公的機関、そのほかの企業のお客様に利用されています。</p></div>
+</div>
+
+    <div class="client-groups reveal">
+      <div class="client-group">
+        <h3>日本<small>2</small></h3>
+        <div class="client-grid">
+          <figure class="client-cell">
+            <img src="../../media/ecosystem/agent-ntt.png" alt="NTT" loading="lazy">
+            <figcaption>NTT</figcaption>
+          </figure>
+          <figure class="client-cell">
+            <img src="../../media/clients/trendmicro-en.png" alt="トレンドマイクロ" loading="lazy">
+            <figcaption>トレンドマイクロ</figcaption>
+          </figure>
+        </div>
+      </div>
+      
+      <div class="client-group wide">
+        <h3>金融<small>22</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/ctbc.png" alt="中国信託金融控股（幹事）" loading="lazy">
+            <figcaption>中国信託金融控股（幹事）</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/cathay.png" alt="国泰金融控股" loading="lazy">
+            <figcaption>国泰金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/fubon.png" alt="富邦金融控股" loading="lazy">
+            <figcaption>富邦金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/tsholdings.png" alt="TS Holdings" loading="lazy">
+            <figcaption>TS Holdings</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/taichungbank.png" alt="台中銀行" loading="lazy">
+            <figcaption>台中銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/sinopac.png" alt="永豊金融控股" loading="lazy">
+            <figcaption>永豊金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/tcfhc.png" alt="合作金庫金融控股" loading="lazy">
+            <figcaption>合作金庫金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/mega.png" alt="兆豊金融控股" loading="lazy">
+            <figcaption>兆豊金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/firstfhc.png" alt="第一金融控股" loading="lazy">
+            <figcaption>第一金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/yuanta.png" alt="元大金融控股" loading="lazy">
+            <figcaption>元大金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/huanan.png" alt="華南金融控股" loading="lazy">
+            <figcaption>華南金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/kgi.png" alt="凱基金融控股" loading="lazy">
+            <figcaption>凱基金融控股</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/chb.png" alt="彰化銀行" loading="lazy">
+            <figcaption>彰化銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/bot.png" alt="台湾銀行" loading="lazy">
+            <figcaption>台湾銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/esun.png" alt="玉山銀行" loading="lazy">
+            <figcaption>玉山銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/landbank.png" alt="台湾土地銀行" loading="lazy">
+            <figcaption>台湾土地銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/tbb.png" alt="台湾中小企業銀行" loading="lazy">
+            <figcaption>台湾中小企業銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/post.png" alt="中華郵政" loading="lazy">
+            <figcaption>中華郵政</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/nextbank.png" alt="将来銀行" loading="lazy">
+            <figcaption>将来銀行</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/linebank.png" alt="LINE Bank" loading="lazy">
+            <figcaption>LINE Bank</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_8af49b1ab012423bb57ccae2ddcc45b5.webp" alt="BNP Paribas" loading="lazy">
+            <figcaption>BNP Paribas</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_693bcb74ad58414fae91a9c6173e3f7c.webp" alt="台湾金融服務業聯合総会" loading="lazy">
+            <figcaption>台湾金融服務業聯合総会</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group wide">
+        <h3>公共部門<small>10</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/moj.png" alt="台湾の法務部" loading="lazy">
+            <figcaption>台湾の法務部</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/acs.png" alt="台湾のデジタル発展部資通安全署" loading="lazy">
+            <figcaption>台湾のデジタル発展部資通安全署</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/taipei.png" alt="台北市政府" loading="lazy">
+            <figcaption>台北市政府</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_ca95b7d9b4bf4f2b8ea5153ee669a34a.webp" alt="台湾の法務部司法官学院" loading="lazy">
+            <figcaption>台湾の法務部司法官学院</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_ac382b1e07a240cca1ced99098145847.webp" alt="台湾の経済部中小及新創企業署" loading="lazy">
+            <figcaption>台湾の経済部中小及新創企業署</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_3cc2d63f4827419f98d5f4b3d99320d2.webp" alt="台湾の労働部" loading="lazy">
+            <figcaption>台湾の労働部</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_cc8f809eb6ca40868ecb00166d7c7222.webp" alt="台湾の疾病管制署（CDC）" loading="lazy">
+            <figcaption>台湾の疾病管制署（CDC）</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_3b45c15678e24f8bba4238ce6692ab5e.webp" alt="台北市政府地政局" loading="lazy">
+            <figcaption>台北市政府地政局</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_17d3d902df604dca94aa51f102c7379b.webp" alt="新竹県新湖地政事務所" loading="lazy">
+            <figcaption>新竹県新湖地政事務所</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_18c3082ccc1547fd80fc508dcbb57222.webp" alt="高雄市政府教育局" loading="lazy">
+            <figcaption>高雄市政府教育局</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group wide">
+        <h3>製造業<small>10</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/yuasa.png" alt="YUASA Battery" loading="lazy">
+            <figcaption>YUASA Battery</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/foxlink.png" alt="Foxlink" loading="lazy">
+            <figcaption>Foxlink</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_5c23a86f94214eb488ccc5ed97da1661.webp" alt="ASUS" loading="lazy">
+            <figcaption>ASUS</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_7165193460154238badbc3b633b31c38.webp" alt="E Ink" loading="lazy">
+            <figcaption>E Ink</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_47d1b126bd6e4e5fa1de3722601a998d.webp" alt="GUC" loading="lazy">
+            <figcaption>GUC</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_716d8aa039d34c24b9ffba48b3f94369.webp" alt="南亜プラスチック" loading="lazy">
+            <figcaption>南亜プラスチック</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_4571f95f5029477197b03abdca748446.webp" alt="NEC" loading="lazy">
+            <figcaption>NEC</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_95e2bd7a5df74f21ab32011f7541f6ab.webp" alt="Panasonic" loading="lazy">
+            <figcaption>Panasonic</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_13481f4128e24012ac51c1bb3bd0b40d.webp" alt="裕隆" loading="lazy">
+            <figcaption>裕隆</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_f469a28e79d445509a5f95b524210fe5.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group wide">
+        <h3>テクノロジー・通信<small>13</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_6c3210102ae24e0488294ff4096caf91.webp" alt="AgilePoint" loading="lazy">
+            <figcaption>AgilePoint</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_6c35c69160884e52ab01bb9e715f6c3b.webp" alt="中華電信" loading="lazy">
+            <figcaption>中華電信</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_acfd8f96aa3f4d3f89f2854b7a2f2f56.webp" alt="Google" loading="lazy">
+            <figcaption>Google</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_d0d9d0c24eda4317a862e6a903ac86f9.webp" alt="Kdan" loading="lazy">
+            <figcaption>Kdan</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_3363187bd1694e61843f6cde31dea2e7.webp" alt="NTT" loading="lazy">
+            <figcaption>NTT</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_bfcf960bc8f14fd29fd0a41bb8dc27ee.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_3a2797d2a23e4089b01d89e3ac5cf0eb.webp" alt="MDBS" loading="lazy">
+            <figcaption>MDBS</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_6403be7e38f44bcd9d1a071f3d75550a.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_f9430976f59042d489ac9af226645308.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_a8b81a2ff5be4cdd975e484752d5cb93.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_1a3853e8941b49458e497e9f17390ba1.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_4a590aa4b0f24e3faf8d6d1cbccea33e.webp" alt="Truley AI" loading="lazy">
+            <figcaption>Truley AI</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_eff08d1e9fbc4efa9d1d131e773a5fa0.webp" alt="EMS5" loading="lazy">
+            <figcaption>EMS5</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group wide">
+        <h3>大学・研究機関<small>8</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_9fa295ae0b6e4a588ba06197dbd612e0.webp" alt="工業技術研究院（ITRI）" loading="lazy">
+            <figcaption>工業技術研究院（ITRI）</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_967ccd54637441908c1484cd52d7f0a4.webp" alt="台湾経済研究院" loading="lazy">
+            <figcaption>台湾経済研究院</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_7b963cafbcfa420d89f0c575a947572c.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_7b4313193b4d473b995a0d6203376e28.webp" alt="台湾人工智慧学校" loading="lazy">
+            <figcaption>台湾人工智慧学校</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_ae7088597cfd4a9288fda0cd4e81528f.webp" alt="淡江大学" loading="lazy">
+            <figcaption>淡江大学</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_257ac17b4094488db4e0af26fc6bcef8.webp" alt="国立東華大学" loading="lazy">
+            <figcaption>国立東華大学</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_1fd515415b7b46efa9f774704918c08b.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_ca2007f0bc0749aa99e1d494b0ea77b6.webp" alt="NiEA" loading="lazy">
+            <figcaption>NiEA</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group">
+        <h3>医療<small>5</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/ntuh.png" alt="国立台湾大学病院" loading="lazy">
+            <figcaption>国立台湾大学病院</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/sgbio.png" alt="SG Biomedical" loading="lazy">
+            <figcaption>SG Biomedical</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_47d701f1dc8d49d9b79df8e14aed05a7.webp" alt="台塑生医" loading="lazy">
+            <figcaption>台塑生医</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_cb84b0946fdb490181c4ebcaed32df00.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_e75e3f33d3d448bbb0391124aa5b0b10.webp" alt="TherapiAI" loading="lazy">
+            <figcaption>TherapiAI</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group">
+        <h3>セキュリティ<small>2</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/trendmicro-en.png" alt="トレンドマイクロ" loading="lazy">
+            <figcaption>トレンドマイクロ</figcaption>
+          </figure>
+          
+          <figure class="client-cell">
+            <img src="../../media/clients/jjnet.png" alt="JJNET" loading="lazy">
+            <figcaption>JJNET</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+      <div class="client-group">
+        <h3>建設<small>1</small></h3>
+        <div class="client-grid">
+          
+          <figure class="client-cell">
+            <img src="../../media/import/d13c3d_bd4c4158c9ea469ebb697ea02c18024b.webp" alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+          
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">業界別ソリューション</span>
+  <h2>規制の厳しい業界のために</h2>
+  <div class="lead"><p>プライバシーと正確性に厳しい要件を持つ組織向けに設計しています。</p></div>
+</div>
+
+    <div class="grid cols-4">
+      
+      <a class="card reveal" href="../../jp/aiforgovernment/">
+        <div class="card-img"><img src="../../media/import/11062b_0d053ebf8c484a82b8c2fdb22a5aa1e6.webp" alt="" loading="lazy"></div>
+        
+        <h3>行政</h3>
+        <p>法規検索、公文書の起案、事前審査。台湾の共同供給契約を通じて調達できます。</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinfinance/">
+        <div class="card-img"><img src="../../media/import/11062b_7019847b82d44a0e87ec51bd7f598338.webp" alt="" loading="lazy"></div>
+        
+        <h3>金融サービス</h3>
+        <p>銀行のナレッジ管理、アドバイザー向けコパイロット、パーソナライズされた提案。台湾の金融監督管理委員会（FSC）の AI ガイドラインに準拠しています。</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinmanufacturing/">
+        <div class="card-img"><img src="../../media/import/11062b_71d061c7b6d64f7ab4b6ee413f08c514.webp" alt="" loading="lazy"></div>
+        
+        <h3>製造業</h3>
+        <p>ERP/MES と連携し、SOP コパイロット、予知保全、8D レポートの自動作成を実現します。</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinhealthcare/">
+        <div class="card-img"><img src="../../media/illustrations/industry-healthcare.svg" alt="" loading="lazy"></div>
+        
+        <h3>医療</h3>
+        <p>耳鼻咽喉科、リハビリテーション、看護向けの専門モデルを院内で運用・ファインチューニングします。記録が外部に出ることはありません。</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+    </div>
+    
+  </div>
+</section>
+<section class="cta">
+  <div class="container reveal">
+    
+    <h2>次の導入事例になりませんか？</h2>
+    <div class="lead"><p>ユースケースと制約条件をお聞かせください。導入に関するアドバイス、規模の見積り、トライアルの選択肢をご提案します。</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">営業に相談する <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="../../jp/benchmarks/">ベンチマークを見る</a>
+</div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../jp/privtuner/">PrivTuner</a></li><li><a href="../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../jp/customers/">導入事例</a></li><li><a href="../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../jp/about-us/">会社概要</a></li><li><a href="../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../jp/terms-of-use/">利用規約</a>
+        <a href="../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

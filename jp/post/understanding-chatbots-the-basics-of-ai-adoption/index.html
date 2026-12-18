@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Chatbots: The Basics of AI Adoption｜APMIC</title>
+<meta name="description" content="Chatbots are taking over the world with their incredible capability. You can easily see its presence in your daily life and everyday tasks, like when …">
+<link rel="canonical" href="https://www.apmic.ai/en/post/understanding-chatbots-the-basics-of-ai-adoption">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/post/understanding-chatbots-the-basics-of-ai-adoption">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/post/understanding-chatbots-the-basics-of-ai-adoption">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/post/understanding-chatbots-the-basics-of-ai-adoption">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/post/understanding-chatbots-the-basics-of-ai-adoption">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/post/understanding-chatbots-the-basics-of-ai-adoption">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Understanding Chatbots: The Basics of AI Adoption">
+<meta property="og:description" content="Chatbots are taking over the world with their incredible capability. You can easily see its presence in your daily life and everyday tasks, like when …">
+<meta property="og:url" content="https://www.apmic.ai/jp/post/understanding-chatbots-the-basics-of-ai-adoption">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_bc36585a156548b6a278fbbd4c97f140.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Understanding Chatbots: The Basics of AI Adoption","datePublished":"2025-06-05T10:00:00+08:00","dateModified":"2026-11-22T09:24:45.850831+08:00","image":"https://www.apmic.ai/media/import/d13c3d_bc36585a156548b6a278fbbd4c97f140.webp","author":{"@type":"Organization","name":"APMIC Research"},"publisher":{"@type":"Organization","name":"APMIC"}}</script>
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
+      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+  <header class="article-head">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href="../../../jp/resources/">Resources</a> / <a href="../../../jp/resources/categories/article/">AI Insights</a>
+      </nav>
+      <h1>Understanding Chatbots: The Basics of AI Adoption</h1>
+      <div class="post-meta">
+        <span class="cat">AI Insights</span>
+        <time datetime="2025-06-05">Jun 5, 2025</time>
+        <span>14 min read</span>
+        <span>APMIC Research</span>
+        
+      </div>
+    </div>
+  </header>
+  <div class="container container-narrow article-cover"><img src="../../../media/import/d13c3d_bc36585a156548b6a278fbbd4c97f140.webp" alt="Understanding Chatbots: The Basics of AI Adoption"></div>
+  <div class="container container-narrow article-body">
+    
+    <div class="prose"><p>Chatbots are taking over the world with their incredible capability. You can easily see its presence in your daily life and everyday tasks, like when checking the weather using Siri, ordering pizza, or even using ChatGPT to build a complex onboarding process for your business.</p>
+<p>Although it can do many things, there is still some confusion about chatbots: commonly interchangeable terms like AI chatbots, conversational AI, and AI agent, the reliability of their source of information, and even if these chatbots can scale up.</p>
+<h2>What Are Chatbots?</h2>
+<p>A chatbot is a computer program developed to mimic human-like dialogues. While not all of them are powered by AI, modern chatbots are increasingly using conversational AI techniques like Natural Language Processing (NLP)/Natural Language Understanding (NLU), to understand human language, interpret it into a programming language, and respond to queries by providing relevant information or completing specific tasks.</p>
+<p>Even more fascinating about these chatbots is that they continuously learn and evolve from every conversation. So, the next time you ask a chatbot about the shipping status of your ordered shoes, it will not only provide the exact information you need but might also recommend shoes in a similar style.</p>
+<p>You can now find chatbots across industries such as customer service, e-commerce, and finance, thanks to their ability to enhance the overall experience and boost operational efficiency.</p>
+<h2>Why You Should Adopt a Chatbot for Your Business</h2>
+<ul>
+<li><strong>24/7 Availability:</strong> Chatbots serve as tireless virtual assistants, offering round-the-clock customer support. This constant availability means that customers can receive assistance at any hour, leading to improved user satisfaction and building a strong sense of reliability and trust.</li>
+<li><strong>Cost Efficiency:</strong> By automating repetitive and time-consuming tasks, chatbots significantly reduce the need for human intervention. This not only lowers operational costs but also allows staff to focus on more complex and value-driven activities, ultimately contributing to a more efficient workflow.</li>
+<li><strong>Scalability:</strong> Chatbots excel in their ability to handle multiple conversations at once, ensuring that businesses can manage high volumes of customer inquiries during peak times without compromising on response quality. This scalability is essential for maintaining high levels of customer service in busy environments.</li>
+<li><strong>Personalization:</strong> Leveraging advanced AI technology, chatbots can analyze user data to tailor their interactions. By offering personalized recommendations and solutions based on individual preferences and behaviors, chatbots create a more engaging and relevant experience for each user.</li>
+<li><strong>Lead Generation:</strong> Chatbots play a crucial role in capturing potential customers by engaging with visitors on a website. By actively qualifying leads through strategic conversations, they help drive conversions, turning casual visitors into loyal customers.</li>
+<li><strong>Employee Support:</strong> The benefits of chatbots are not limited to customer interactions; they can also enhance internal operations. Internal chatbots can assist employees with a variety of tasks, including answering HR questions, providing IT support, and streamlining the onboarding process, thus improving overall workplace productivity.</li>
+<li><strong>Enhanced User Engagement:</strong> By offering immediate, interactive responses to customer inquiries, chatbots foster a higher level of engagement. This instant interaction not only satisfies customer needs more efficiently but also helps build stronger customer relationships, leading to increased loyalty and repeat business.</li>
+</ul>
+<h2>So, How Do These Chatbots Work?</h2>
+<p>Well, how these chatbots work depends on what type of chatbot they are: AI chatbots are not scripted chatbots, and the chatbot landscape has evolved rapidly from scripted flows to generated AI-driven conversation.</p>
+<p>Traditional chatbots answer users' queries based on predefined rules or scripts, which means they can only respond to what they have been explicitly taught. When a user types in a specific keyword, it will trigger the corresponding answer. In other cases, they can show menu options and will navigate users through a conversation step-by-step. While they're great for straightforward tasks like answering FAQs or handling simple requests, they're not built to understand complex or open-ended questions. You can think of them as helpful assistants for predictable, routine interactions. This is when AI-powered chatbots come into play.</p>
+<p>At the core, AI chatbots are programmed to use Natural Language Processing or Natural Language Understanding to make conversation. They go beyond detecting keywords like scripted chatbots since they can understand the intent of a user's message, his or her tone of voice, and sentiment, and then attempt to deliver the best possible answers to the queries. AI chatbots continuously learn from past conversations to make the talk more human-like.   </p>
+<p>To achieve all of this, AI chatbots need to be fed with tons of data. Whether it’s a casual conversation between two friends or an official announcement from Starbucks, all of it must be fed to AI chatbots. The end is to expose these chatbots to human-generated language patterns in various contexts, helping them identify patterns, correlations, and common phrases to provide accurate yet natural responses to user inquiries.</p>
+<p>However, simply feeding data to chatbots isn’t enough—they also need to learn how to comprehend the input, which means they must make sense of it. This is where machine learning comes in: chatbots analyze the data, detecting patterns and correlations between words and sentences. The more data they process, the better they become at understanding the nuances and complexities of human language.</p>
+<p>That sounds like a lot of work, right? But you don't have to build everything from scratch, opt for pre-trained AI chatbots that include some grasp of your industry or<a href="https://blogs.nvidia.com/blog/what-is-a-pretrained-ai-model/">pre-trained models</a> and<a href="https://platform.openai.com/docs/guides/fine-tuning">fine-tune</a> them for your specific requirements. A general chatbot may not be out of the box, so you should budget for the time it will take to train your bot.</p>
+<h2>Types of Chatbots</h2>
+<p>Technically, the term "chatbot" serves as a catch-all for all types of software designed to simulate human conversations, whether they are traditional decision tree-style menus or powered by advanced technologies like NLP/NLU. In this section, we will divide the commonly known chatbots into two big groups: traditional chatbots and AI-powered chatbots. Check the commonly encountered chatbots below:</p>
+<h3>Traditional Chatbots</h3>
+<p><strong>a) Rule-Based Chatbots</strong></p>
+<p>Rule-based chatbots or scripted chatbots, as we've mentioned, operate on predefined scripts or decision trees. Their whole functionality relies on a structured flow that is designed to lead users to certain responses or outcomes. You often encounter these chatbots when you're asking frequently asked questions, booking appointments, or processing simple requests.</p>
+<p>For example, a travel company can have a rule-based chatbot to enable users to select their destination, travel dates, and preferences faster through a series of prompts. The chatbot follows a linear flow, ensuring users receive accurate results if their input matches the expected commands.</p>
+<p>But keep in mind that scripted chatbots are limited in their ability to handle unexpected or open-ended questions as they cannot understand the context or adapt to user behavior, making them less suitable for complex or dynamic interactions. Despite these limitations, they are cost-effective, reliable, and simple to implement, making them a staple for many small businesses with specific and repetitive tasks.</p>
+<p><strong>b) Menu or Button-Based Chatbots</strong></p>
+<p>Menu or button-based chatbots are another common type of chatbot that you'll likely run into. They guide users through interactions by showing a series of clickable options. These bots are straightforward and intuitive, especially for users who are unfamiliar with conversational AI. Users select predefined choices rather than typing free-text queries, reducing the chance of errors or confusion.</p>
+<p>You'll see this type of chatbot when entering an e-commerce website. These menu-based chatbots will help you browse products, filter search results, or navigate customer support options. The interface ensures users reach their desired outcomes quickly without requiring complex programming.  </p>
+<p>However, like rule-based chatbots, menu-based bots lack flexibility and cannot handle unstructured inputs. Their strength lies in structured, goal-oriented tasks, such as product selection or providing a step-by-step troubleshooting guide.</p>
+<h3>AI Chatbots</h3>
+<p><strong>a) Conversational AI Chatbots</strong></p>
+<p>If rule-based chatbots follow a predefined set of rules, Conversational AI chatbots don't need to as they can understand user intent, adapt to new information, learn from interactions to improve over time, and maintain the flow of conversation to mimic human conversation. This type of chatbot uses machine learning (ML) and natural language processing (NLP) to deliver context-aware and dynamic responses.</p>
+<p>For example, a virtual assistant like Siri or Alexa exemplifies a conversational AI chatbot. These bots can handle follow-up questions and engage in multi-turn conversations seamlessly.</p>
+<p>These chatbots excel in environments with varied user inquiries, as their learning capabilities allow them to handle complex scenarios. Their ability to integrate context into responses makes them ideal for customer service, healthcare consultations, and virtual assistance. However, they require extensive data and development resources, making them a better fit for enterprises with high customer interaction volumes.</p>
+<p><strong>b) Generative AI Chatbots</strong></p>
+<p>Generative AI (GenAI) chatbots are quite similar to AI-powered chatbots, they serve two different purposes, while chatbots's main goal is to simulate human-like conversation, GenAI chatbots are used to generate content. This capability makes them ideal for tasks requiring creativity, personalized communication, or detailed explanations.</p>
+<p>GenAI is powered by language language models (LLMs) like GPT, meaning that they are trained on vast datasets to learn language patterns to create new content. AI-powered chatbots on the other hand are trained on human dialogues so that they can understand language and response.</p>
+<p>For example, a marketing team might use a generative AI chatbot to draft email campaigns, create content, or interact with customers in a conversational tone. These bots excel in situations where responses need to be dynamic and context-sensitive, such as brainstorming ideas or providing educational insights.</p>
+<p>While generative AI chatbots are highly versatile, they require robust model training and ongoing refinement to ensure accuracy and relevance, especially in business-critical applications.  </p>
+<p><strong>c) Support Chatbots</strong></p>
+<p>Support chatbots are specialized AI bots designed to assist with troubleshooting, resolving common issues, and answering questions. They often function as the first point of contact in customer service or IT help desks, reducing the need for human intervention in repetitive queries.</p>
+<p>For example, a support chatbot for an IT department might assist employees with resetting passwords, diagnosing connectivity issues, or submitting service requests. These bots are highly efficient, improving response times and freeing up human agents for complex cases.  </p>
+<p>Support chatbots can be integrated with knowledge bases and internal systems, enabling them to retrieve relevant information quickly. Their specialization ensures higher accuracy for targeted use cases but limits their applicability outside specific domains.</p>
+<h2>Which Kind of Chatbot Is Best for Your Company?</h2>
+<p>When deciding which chatbot you should adopt, think about the end-users and their goals and expectations when engaging with this chatbot: would a simple selection of buttons solve their issues or do they need to engage in open-ended dialogue for more sophisticated questions? You can also think about if adopting this technology makes sense for your business, in terms of resources.</p>
+<p>For example, for medium to large businesses that are often immersed in huge amounts of user data from which a chatbot may self-learn, an AI chatbot can deliver thorough answers to customers and improve the overall experience. For example, healthcare centers can adopt support AI chatbots to assist with patients scheduling visits and managing prescription collection.</p>
+<h4>Want to train your own AI chatbot?<strong> <a href="https://caigunn.ap-mic.com/login"><strong>Try CaiGunn</strong></a></strong>, our AI training platform, and join the AI revolution!</h4></div>
+    <div class="article-foot">
+      <div class="chips"><a class="chip" href="../../../jp/resources/tags/CaiGunn/">#CaiGunn</a></div>
+      <div class="share">Share：
+        <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.apmic.ai/jp/post/understanding-chatbots-the-basics-of-ai-adoption" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//www.apmic.ai/jp/post/understanding-chatbots-the-basics-of-ai-adoption" target="_blank" rel="noopener">Facebook</a>
+        <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A//www.apmic.ai/jp/post/understanding-chatbots-the-basics-of-ai-adoption" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+    <div class="inline-cta">
+      <div><h3>Want to see how APMIC can help?</h3><p>On-prem deployment, fine-tuning & distillation, sovereign models.</p></div>
+      <a class="btn btn-primary" href="../../../jp/contact-us/">Contact sales <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>Keep reading</h2></div>
+    <div class="grid cols-3">
+<a class="post-card reveal" href="../../../jp/post/taiwan-finance-model-8x-b300-6x-faster-inference-tool-calling/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_26e26033ed9249f197ea79c1a2319cf1.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2026-10-22">Oct 22, 2026</time></div>
+    <h3>Building a Taiwan Finance Model on a Single NVIDIA DGX™ B300 Server: About 6× Faster Inference Evaluation with Tool Calling Preserved</h3>
+    <p>Companies that want AI to understand their professional domain must manage more than model selection. They also need to manage data, training cost, an…</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/nvidia-nemo-qwen2-5-32b-s1/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_6dd77b38ffd445498d0fafba6780f4b2.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2026-02-04">Feb 4, 2026</time></div>
+    <h3>Multi-Node Instruction Tuning with NVIDIA NeMo: Scaling Qwen2.5-32B and Reviving s1</h3>
+    <p>Outline 1. Preface 2. Enhancing s1 with High-Quality Data and NeMo 3. Technical Advantages of NVIDIA NeMo for Multi-Node Fine-Tuning with Torchrun 4. …</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/post/9-significant-ai-chatbot-applications-across-industries/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_f4bbbbc5ed194e14ab06f8d47804ab3c.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><span class="cat">AI Insights</span><time datetime="2025-06-05">Jun 5, 2025</time></div>
+    <h3>8 Significant AI Chatbot Applications Across Industries</h3>
+    <p>Artificial intelligence (AI) undoubtedly has altered the way we all work in recent years, and one of its most prominent advancements is the developmen…</p>
+    <span class="post-author">APMIC Research</span>
+  </div>
+</a></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../../jp/terms-of-use/">利用規約</a>
+        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

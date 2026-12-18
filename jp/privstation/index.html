@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrivStation 2 | The controllable, trustworthy enterprise AI brain｜APMIC</title>
+<meta name="description" content="PrivStation 2 is APMIC&#x27;s platform for enterprise-owned AI: precise fine-tuning, on-prem and hybrid deployment and deep system integration build a controllable, trustworthy AI brain, so you hold your own models, knowledge and AI execution.">
+<link rel="canonical" href="https://www.apmic.ai/en/privstation">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/privstation">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/privstation">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/privstation">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/privstation">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/privstation">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PrivStation 2 | The controllable, trustworthy enterprise AI brain">
+<meta property="og:description" content="PrivStation 2 is APMIC&#x27;s platform for enterprise-owned AI: precise fine-tuning, on-prem and hybrid deployment and deep system integration build a controllable, trustworthy AI brain, so you hold your own models, knowledge and AI execution.">
+<meta property="og:url" content="https://www.apmic.ai/jp/privstation">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_0a3e2ebbb13141cba9ae33f33df729a6.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+
+
+
+<meta name="robots" content="noindex">
+<style>.step.step-ps{border-color:#22c8f0;background:linear-gradient(180deg,#eefaff,#fff);box-shadow:0 6px 20px rgba(34,200,240,.12)}.step-tag{display:inline-block;font-size:12px;font-weight:700;color:#0b6bcb;background:#e3f3ff;padding:3px 10px;border-radius:999px;margin-bottom:10px}@media (max-width:760px){.step-tag{grid-column:2;justify-self:start;margin-bottom:6px}}.grid-center{display:flex;flex-wrap:wrap;justify-content:center}.grid-center>*{flex:0 0 calc((100% - 44px)/3)}@media (max-width:860px){.grid-center>*{flex-basis:calc((100% - 22px)/2)}}@media (max-width:600px){.grid-center>*{flex-basis:100%}}.sub-head{text-align:center;font-size:22px;margin:64px 0 8px}.sub-lead{text-align:center;color:var(--ink-2);max-width:680px;margin:0 auto 28px}.sub-head+.logos,.sub-head+.grid{margin-top:24px}@media (max-width:600px){.sub-head{font-size:19px;margin-top:44px}}</style>
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../jp/" aria-label="APMIC ホーム">
+      <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Enterprise Sovereign AI Platform</span>
+      <h1>PrivStation 2 <em>the controllable, trustworthy enterprise AI brain</em></h1>
+      <div class="lead"><p>One platform that puts your models, your knowledge and your AI execution in your hands. On-prem or hybrid, with data in your own environment, fixed compute cost and workflows you can see and audit.</p></div>
+      
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">Request a trial <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="../../jp/aiforgovernment/#procurement">Government procurement</a>
+</div>
+
+      
+      <ul class="hero-points">
+        <li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> Data never leaves your site</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> Deployed in 30 days</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> ISO/IEC 42001・27001</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> SOC 2 Type II</li>
+      </ul>
+      
+    </div>
+    
+    <div class="hero-media"><img src="../../media/import/d13c3d_0a3e2ebbb13141cba9ae33f33df729a6.webp" alt="" fetchpriority="high"></div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">THE PROBLEM</span>
+  <h2>Five things that stall enterprise AI</h2>
+  
+</div>
+
+    <div class="grid cols-3 grid-center">
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.700 2.700 3 6 3M3 12v5c0 1.700 2.700 3 6 3s6-1.300 6-3"/><ellipse cx="15" cy="13" rx="6" ry="3" /><path d="M21 13v4c0 1.300-1.600 2.400-3.900 2.800"/></svg></div>
+        
+        <h3>Unknown cost</h3>
+        <p>Reasoning has no visible ceiling: the tokens a model spends thinking are billed too, and are hard to estimate in advance.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
+        
+        <h3>Runaway cost</h3>
+        <p>AI agents run multi-step tasks on their own, multiplying compute and spend.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        
+        <h3>Documents only half read</h3>
+        <p>Naive RAG is limited by length and reads fragments, so it can miss an exception clause later in a contract.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg></div>
+        
+        <h3>Not fine-tuned enough</h3>
+        <p>Without fine-tuning, models call tools poorly and get structured output wrong.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        
+        <h3>Hard to control</h3>
+        <p>Agents move from passive to active inside your workflows, and need layered permissions, monitoring and a human in the loop.</p>
+        
+      </div>
+      
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">FOR DECISION-MAKERS</span>
+  <h2>Four outcomes PrivStation 2 delivers</h2>
+  
+</div>
+
+    <div class="grid cols-4">
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9.5C7.2 20.3 4 16.5 4 12V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        
+        <h3>Data sovereignty</h3>
+        <p>Data, models and applications all stay inside your organisation.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.700 2.700 3 6 3M3 12v5c0 1.700 2.700 3 6 3s6-1.300 6-3"/><ellipse cx="15" cy="13" rx="6" ry="3" /><path d="M21 13v4c0 1.300-1.600 2.400-3.900 2.800"/></svg></div>
+        
+        <h3>Predictable cost</h3>
+        <p>On-prem small models handle vertical tasks on fixed compute, so ROI can be calculated.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3-3c1-5 4-8.500 9.500-9.500C17.500 8 14 11 12 15z"/><path d="M9 12l-4 1-2 4 4-1M12 15l-1 4 4-2 1-4"/><circle cx="14.500" cy="8.500" r="1.300"/></svg></div>
+        
+        <h3>Time to production</h3>
+        <p>Deployed in as little as 30 days, down from five to seven months.</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        
+        <h3>Governable and auditable</h3>
+        <p>Workflows are visible, knowledge is versioned and every answer traces to its source.</p>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">VALUE CHAIN</span>
+  <h2>From compute to outcomes</h2>
+  <div class="lead"><p>PrivStation 2 covers the three critical links in the middle: turning compute into specialist models, and models into specialist agents.</p></div>
+</div>
+
+    <div class="steps cols-5 grid">
+      
+      <div class="step reveal"><h3>Electricity</h3><p>Where it all starts.</p></div>
+      
+      <div class="step step-ps reveal"><span class="step-tag">PrivStation 2</span><h3>Compute</h3><p>NVIDIA Blackwell and Vera Rubin.</p></div>
+      
+      <div class="step step-ps reveal"><span class="step-tag">PrivStation 2</span><h3>Sovereign AI model</h3><p>Fine-tuned specialist models.</p></div>
+      
+      <div class="step step-ps reveal"><span class="step-tag">PrivStation 2</span><h3>Agent and workflow</h3><p>Specialist agents inside your processes.</p></div>
+      
+      <div class="step reveal"><h3>Outcome</h3><p>The result you actually want.</p></div>
+      
+    </div>
+    
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">ARCHITECTURE</span>
+  <h2>How PrivStation 2 works</h2>
+  <div class="lead"><p>PrivStation 2 is built around Context-Aware Fine-Tuning and integrates NVIDIA Blackwell NVFP4 precision with Google ADK and Gemma — bringing agents, applications and 37 ecosystem partners into your workflows.</p></div>
+</div>
+
+    <div class="arch reveal" role="img" aria-label="PrivStation architecture: no-data and API/MCP inputs feed ACE and PrivTuner, producing an enterprise sovereign model that connects through the PrivAI Agent Framework to agents built by certified integrators">
+      <div class="arch-ps">
+        <span class="arch-label">PrivStation 2 <i>from APMIC</i></span>
+        <div class="arch-flow">
+          <div class="arch-node arch-in" style="grid-area:in1"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6"/><path d="M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/></svg><b>データは非公開</b><small>社内データ（外部に出しません）</small></div>
+          <span class="arch-arrow" style="grid-area:a1">→</span>
+          <a class="arch-node" style="grid-area:ace" href="../../jp/ace/"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>ACE</b><small>自社開発モデル</small></a>
+          <span class="arch-arrow arch-down" style="grid-area:d1">↓</span>
+          <a class="arch-node arch-in" style="grid-area:in2" href="../../jp/privai/#privmcp"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><b>PrivMCP</b><small>企業システムとツールの連携</small></a>
+          <span class="arch-arrow" style="grid-area:a2">→</span>
+          <a class="arch-node" style="grid-area:tuner" href="../../jp/privtuner/"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V7a3 3 0 00-3-3z"/><path d="M15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0"/><path d="M12 10h2.500M12 14h-2.500"/></svg><b>PrivTuner</b><small>モデルのファインチューニングと強化</small></a>
+          <span class="arch-arrow arch-down" style="grid-area:d2">↓</span>
+          <a class="arch-node arch-core" style="grid-area:esm" href="../../jp/sovereignty-model/"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>企業専用モデル</b><small>自社専用、安全で管理可能</small></a>
+          <span class="arch-arrow arch-turn" style="grid-area:a3"><i>→</i><u>↓</u></span>
+          <a class="arch-node" style="grid-area:privai" href="../../jp/privai/"><svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.500"/><rect x="15" y="15" width="6" height="6" rx="1.500"/><rect x="15" y="3" width="6" height="6" rx="1.500"/><path d="M9 6h6M18 9v6M6 9v7a2 2 0 002 2h7"/></svg><b>PrivAI</b><small>Agent Framework</small></a>
+        </div>
+      </div>
+      <span class="arch-link"><i>↔</i><u>↕</u></span>
+      <div class="arch-agents">
+        <a class="arch-label" href="../../jp/partners/#certified">APMIC 認定インテグレーターが開発</a>
+        <a class="arch-node" href="../../jp/partners/#certified"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.900 2.100 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 010 6.400M18.500 14.800c1.700.800 2.700 2.500 3 5.200"/></svg><b>Your Agent 1</b><small>領域特化エージェント</small></a>
+        <a class="arch-node" href="../../jp/partners/#certified"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.900 2.100 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 010 6.400M18.500 14.800c1.700.800 2.700 2.500 3 5.200"/></svg><b>Your Agent 2</b><small>タスク特化エージェント</small></a>
+        <a class="arch-node" href="../../jp/partners/#certified"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.900 2.100 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 010 6.400M18.500 14.800c1.700.800 2.700 2.500 3 5.200"/></svg><b>Your Agent 3</b><small>業務特化エージェント</small></a>
+      </div>
+    </div>
+    
+    <div class="grid cols-3 arch-notes">
+      
+      <div class="card reveal">
+        <span class="card-tag">STEP 1</span>
+        <h3>Internal data stays inside, connected to your systems</h3>
+        <ul class="arch-list"><li>Your internal data is never exposed</li><li>Start from APMIC&#x27;s own ACE Traditional Chinese models, tuned and strengthened with PrivTuner</li><li>Integrate enterprise services and tools through PrivMCP</li></ul>
+      </div>
+      
+      <div class="card reveal">
+        <span class="card-tag">STEP 2</span>
+        <h3>Get an enterprise sovereign model</h3>
+        <ul class="arch-list"><li>The model belongs to you</li><li>Deployed in your own data center or private cloud</li><li>Data stays inside; auditable and governable</li></ul>
+      </div>
+      
+      <div class="card reveal">
+        <span class="card-tag">STEP 3</span>
+        <h3>Certified partners build your agents</h3>
+        <ul class="arch-list"><li>Built on the PrivAI Agent Framework</li><li>Connected to ERP, CRM, document and core systems</li><li>Rolled out and operated locally by APMIC-certified integrators</li></ul>
+      </div>
+      
+    </div>
+    
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">CAPABILITIES</span>
+  <h2>What PrivStation 2 can do</h2>
+</div>
+
+    <div class="grid cols-3">
+
+      <a class="card reveal" href="../../jp/trust/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg></div>
+        
+        <h3>Compliant and security certified</h3>
+        <p>Certified to ISO/IEC 42001, 27001 and 27701, with SOC 2 Type I and Type II reports; ACE models validated by Taiwan&#x27;s AIEC.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="../../jp/privtuner/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></svg></div>
+        
+        <h3>Context-aware fine-tuning</h3>
+        <p>More than a tool: a framework for reaching the goal, built on NVIDIA NeMo data and training tooling.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="../../jp/sovereignty-model/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V7a3 3 0 00-3-3z"/><path d="M15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0"/><path d="M12 10h2.500M12 14h-2.500"/></svg></div>
+        
+        <h3>Sovereign models</h3>
+        <p>More than 16 ACE vertical models to choose from: language, speech, vision, security, banking, manufacturing and healthcare. Add PrivModel fine-tuning or plug in your own models.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="../../jp/privai/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.500"/><rect x="15" y="15" width="6" height="6" rx="1.500"/><rect x="15" y="3" width="6" height="6" rx="1.500"/><path d="M9 6h6M18 9v6M6 9v7a2 2 0 002 2h7"/></svg></div>
+        
+        <h3>Safe orchestration</h3>
+        <p>1,200+ workflow and integration actions and 120+ connectors, composable into 720,000 workflow variations. Visual workflows with CoT, powered by Google ADK 2.0.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="../../jp/privai/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+        
+        <h3>Multimodal document understanding</h3>
+        <p>VLM plus multimodal RAG parses Word, PDF, Excel, diagrams and tables.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="../../jp/privai/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 114 0v2h4v4h2a2 2 0 110 4h-2v5h-5v-2a2 2 0 10-4 0v2H4v-5h2a2 2 0 100-4H4V6h6V4z"/></svg></div>
+        
+        <h3>No-code to deep integration</h3>
+        <p>CaiGunn's no-code UI plus PrivAI APIs serve business users and developers alike.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+    </div>
+    <h3 class="sub-head reveal">Knowledge management and generation you can trust</h3>
+    <p class="sub-lead reveal">Everything you expect from an enterprise assistant: grounded answers, auditable knowledge and fast rollout.</p>
+    <div class="grid cols-3 grid-center">
+
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        
+        <h3>Source view with paragraph highlight</h3>
+        <p>Every answer shows the exact source paragraphs it relied on, one click away.</p>
+        
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
+        
+        <h3>Knowledge version control</h3>
+        <p>Each training run is saved as a version you can compare and roll back — fully auditable.</p>
+        
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1h-7l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
+        
+        <h3>Auto-generated Q&amp;A sets</h3>
+        <p>AI extracts high-quality FAQs and reference answers from your knowledge base.</p>
+        
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800L11 3z"/><path d="M18.500 15l.800 2.200 2.200.800-2.200.800-.800 2.200-.800-2.200-2.200-.800 2.200-.800.800-2.200z"/></svg></div>
+        
+        <h3>Smart prompt generation</h3>
+        <p>Describe what you need and get a structured prompt, plus ready-made role templates.</p>
+        
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></div>
+        
+        <h3>Multi-turn memory</h3>
+        <p>Keeps context across turns for diagnostics, SOP guidance and more.</p>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">TIME TO PRODUCTION</span>
+  <h2>Plug-and-play, as always</h2>
+  <div class="lead"><p>Building on-prem AI yourself means handling everything from GPUs to security. PrivStation 2 arrives with it all integrated.</p></div>
+</div>
+
+    <div class="grid cols-2">
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
+        
+        <h3>Build it yourself, layer by layer</h3>
+        <p>GPU procurement and racking</p><p>Operating system, networking, storage, cluster and K8S</p><p>Python, CUDA, PyTorch, vLLM and models</p><p>LangChain, vector database and dev environment</p><p>Agent development and security</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3-3c1-5 4-8.500 9.500-9.500C17.500 8 14 11 12 15z"/><path d="M9 12l-4 1-2 4 4-1M12 15l-1 4 4-2 1-4"/><circle cx="14.500" cy="8.500" r="1.300"/></svg></div>
+        
+        <h3>With PrivStation 2, all at once</h3>
+        <p>APMIC PrivStation plus GPUs</p><p>ACE model family</p><p>PrivAI Agent Framework</p><p>No-code tools</p><p>Deployed in as little as 30 days</p>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">INDUSTRIES</span>
+  <h2>Built for regulated industries</h2>
+  <div class="lead"><p>Designed for organisations with strict privacy and accuracy requirements.</p></div>
+</div>
+
+    <div class="grid cols-4">
+      
+      <a class="card reveal" href="../../jp/aiforgovernment/">
+        <div class="card-img"><img src="../../media/import/11062b_0d053ebf8c484a82b8c2fdb22a5aa1e6.webp" alt="" loading="lazy"></div>
+        
+        <h3>Government</h3>
+        <p>Regulation search, official-document drafting and pre-review. Available via Taiwan's inter-entity supply contract.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinfinance/">
+        <div class="card-img"><img src="../../media/import/11062b_7019847b82d44a0e87ec51bd7f598338.webp" alt="" loading="lazy"></div>
+        
+        <h3>Financial services</h3>
+        <p>Bank knowledge management, advisor copilots and personalised recommendations, aligned with FSC AI guidelines.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinmanufacturing/">
+        <div class="card-img"><img src="../../media/import/11062b_71d061c7b6d64f7ab4b6ee413f08c514.webp" alt="" loading="lazy"></div>
+        
+        <h3>Manufacturing</h3>
+        <p>Connect ERP/MES for SOP copilots, predictive maintenance and automated 8D reports.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+      <a class="card reveal" href="../../jp/aiinhealthcare/">
+        <div class="card-img"><img src="../../media/illustrations/industry-healthcare.svg" alt="" loading="lazy"></div>
+        
+        <h3>Healthcare</h3>
+        <p>Specialty models for ENT, rehabilitation and nursing that run and are fine-tuned on site — records never leave.</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft" id="ecosystem">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">PRIVSTATION ECOSYSTEM</span>
+  <h2>PrivStation ecosystem partners</h2>
+  <div class="lead"><p>Delivered together with technology and industry partners: leading compute and cloud infrastructure underneath, and agent partners extending what your AI can do.</p></div>
+</div>
+    <h3 class="sub-head reveal">Compute and infrastructure ecosystem</h3>
+    <div class="logos logos-eco reveal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      
+      <div class="logo-cell" title="AWS">
+        <img src="../../media/ecosystem/compute-aws.png" alt="AWS" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="ASUS">
+        <img src="../../media/ecosystem/compute-asus.png" alt="ASUS" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="ARDGE">
+        <img src="../../media/ecosystem/compute-ardge.png" alt="ARDGE" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="">
+        <img src="../../media/ecosystem/compute-chengyu.png" alt="" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Avalanche Computing">
+        <img src="../../media/ecosystem/compute-avalanche.png" alt="Avalanche Computing" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="GMI Cloud">
+        <img src="../../media/ecosystem/compute-gmi.png" alt="GMI Cloud" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="GIGABYTE">
+        <img src="../../media/ecosystem/compute-gigabyte.png" alt="GIGABYTE" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="CKmates">
+        <img src="../../media/ecosystem/compute-ckmates.png" alt="CKmates" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="wiAdvance">
+        <img src="../../media/ecosystem/compute-wiadvance.png" alt="wiAdvance" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Glows.ai">
+        <img src="../../media/ecosystem/compute-glows.png" alt="Glows.ai" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Dell">
+        <img src="../../media/ecosystem/compute-dell.png" alt="Dell" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Ubilink">
+        <img src="../../media/ecosystem/compute-ubilink.png" alt="Ubilink" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="NVIDIA">
+        <img src="../../media/ecosystem/compute-nvidia.png" alt="NVIDIA" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Supermicro">
+        <img src="../../media/ecosystem/compute-supermicro.png" alt="Supermicro" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Microsoft Azure">
+        <img src="../../media/ecosystem/compute-azure.png" alt="Microsoft Azure" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Google Cloud">
+        <img src="../../media/ecosystem/compute-googlecloud.png" alt="Google Cloud" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Hewlett Packard Enterprise">
+        <img src="../../media/ecosystem/compute-hpe.png" alt="Hewlett Packard Enterprise" loading="lazy">
+        
+      </div>
+      
+    </div>
+    <h3 class="sub-head reveal">Agent ecosystem partners</h3>
+    <div class="logos logos-eco reveal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      
+      <div class="logo-cell" title="Chimes AI">
+        <img src="../../media/ecosystem/agent-chimes.png" alt="Chimes AI" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Intumit">
+        <img src="../../media/ecosystem/agent-intumit.png" alt="Intumit" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="MaiAgent">
+        <img src="../../media/ecosystem/agent-maiagent.png" alt="MaiAgent" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Super 8 Studio">
+        <img src="../../media/ecosystem/agent-super8.png" alt="Super 8 Studio" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="truley.AI">
+        <img src="../../media/ecosystem/agent-truley.png" alt="truley.AI" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="IQT">
+        <img src="../../media/ecosystem/agent-iqt.png" alt="IQT" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="therapiAI">
+        <img src="../../media/ecosystem/agent-therapiai.png" alt="therapiAI" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="MAGNA">
+        <img src="../../media/ecosystem/agent-magna.png" alt="MAGNA" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="CyCraft">
+        <img src="../../media/ecosystem/agent-cycraft.png" alt="CyCraft" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="Trend Micro">
+        <img src="../../media/clients/trendmicro-en.png" alt="Trend Micro" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="JJNET">
+        <img src="../../media/ecosystem/agent-jjnet.png" alt="JJNET" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="SYSTEX">
+        <img src="../../media/ecosystem/agent-systex.png" alt="SYSTEX" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="NTT">
+        <img src="../../media/ecosystem/agent-ntt.png" alt="NTT" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="dsp.im">
+        <img src="../../media/ecosystem/agent-dspim.png" alt="dsp.im" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="AgilePoint">
+        <img src="../../media/ecosystem/agent-agilepoint.png" alt="AgilePoint" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="">
+        <img src="../../media/ecosystem/agent-duoqi.png" alt="" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="MDBS">
+        <img src="../../media/ecosystem/agent-mdbs.png" alt="MDBS" loading="lazy">
+        
+      </div>
+      
+      <div class="logo-cell" title="cacaFly">
+        <img src="../../media/ecosystem/agent-cacafly.png" alt="cacaFly" loading="lazy">
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">HARDWARE</span>
+  <h2>Recommended hardware</h2>
+  <div class="lead"><p>Supports NVIDIA Blackwell and Vera Rubin. Final sizing is provided by our sales team for your workload.</p></div>
+</div>
+
+    <div class="grid cols-3">
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <span class="card-tag">INFERENCE</span>
+        <h3>Minimum</h3>
+        <p>NVIDIA RTX PRO 6000 × 2</p><p>CPU: 48 cores, 2.5GHz+</p><p>RAM: 384 GB DDR5</p><p>Network: 25 Gbps+</p><p>Storage: 2T system + 8T data</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <span class="card-tag">INFERENCE</span>
+        <h3>Recommended</h3>
+        <p>NVIDIA RTX PRO 6000 × 8</p><p>CPU: 112 cores, 2.5GHz+</p><p>RAM: 1536 GB DDR5</p><p>Network: 25 Gbps+</p><p>Storage: 2T system + 16T data</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <span class="card-tag">FINE-TUNING</span>
+        <h3>Fine-tuning</h3>
+        <p>NVIDIA B300 Ultra × 8</p><p>CPU: Intel Xeon 6776P</p><p>RAM: 2048 GB DDR5</p><p>Network: 400 Gb/s+</p><p>Storage: 2T system + 30T data</p>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="split reverse">
+      <div class="split-body reveal">
+        <span class="eyebrow">PERFORMANCE</span>
+        <h2>APMIC inference servers, built for enterprise load</h2>
+        <div class="prose"><p>With NVIDIA B200, a single card reaches <strong>27,218 tokens/sec</strong> — more than 3× an H100 and 4× an L40s — serving up to <strong>1,300 concurrent users</strong>.</p></div>
+        
+        
+      </div>
+      <div class="split-media reveal"><a href="../../media/import/d13c3d_d2c6e1bff69348aeb729df0087503971.webp" target="_blank" rel="noopener"><img src="../../media/import/d13c3d_d2c6e1bff69348aeb729df0087503971.webp" alt="" loading="lazy"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container reveal">
+    
+    <h2>Own your models, your knowledge and your AI</h2>
+    <div class="lead"><p>Tell us about your use case and constraints, and see how PrivStation helps you build controllable, trustworthy AI that you own.</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">Talk to sales <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../jp/privtuner/">PrivTuner</a></li><li><a href="../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../jp/customers/">導入事例</a></li><li><a href="../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../jp/about-us/">会社概要</a></li><li><a href="../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../jp/terms-of-use/">利用規約</a>
+        <a href="../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

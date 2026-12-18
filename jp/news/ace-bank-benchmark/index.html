@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE-Bank Latest Financial Benchmark: A Cost-Efficient, High-Performance Model｜APMIC</title>
+<meta name="description" content="This benchmark demonstrates ACE-Bank&#x27;s high efficiency: achieving near-top-tier accuracy and faster response times while using significantly less comp…">
+<link rel="canonical" href="https://www.apmic.ai/en/news/ace-bank-benchmark">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/news/ace-bank-benchmark">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/news/ace-bank-benchmark">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/news/ace-bank-benchmark">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/news/ace-bank-benchmark">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/news/ace-bank-benchmark">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ACE-Bank Latest Financial Benchmark: A Cost-Efficient, High-Performance Model">
+<meta property="og:description" content="This benchmark demonstrates ACE-Bank&#x27;s high efficiency: achieving near-top-tier accuracy and faster response times while using significantly less comp…">
+<meta property="og:url" content="https://www.apmic.ai/jp/news/ace-bank-benchmark">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_283acd80c2ae4fd38c50583fd2728caf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"ACE\u002DBank Latest Financial Benchmark: A Cost\u002DEfficient, High\u002DPerformance Model","datePublished":"2026-08-19T10:00:00+08:00","dateModified":"2026-11-22T09:24:45.822491+08:00","image":"https://www.apmic.ai/media/import/d13c3d_283acd80c2ae4fd38c50583fd2728caf.webp","author":{"@type":"Organization","name":"APMIC"},"publisher":{"@type":"Organization","name":"APMIC"}}</script>
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
+      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+  <header class="article-head">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href="../../../jp/news/">Newsroom</a>
+      </nav>
+      <h1>ACE-Bank Latest Financial Benchmark: A Cost-Efficient, High-Performance Model</h1>
+      <div class="post-meta">
+        
+        <time datetime="2026-08-19">Aug 19, 2026</time>
+        
+        
+        
+      </div>
+    </div>
+  </header>
+  <div class="container container-narrow article-cover"><img src="../../../media/import/d13c3d_283acd80c2ae4fd38c50583fd2728caf.webp" alt="ACE-Bank Latest Financial Benchmark: A Cost-Efficient, High-Performance Model"></div>
+  <div class="container container-narrow article-body">
+    <p class="article-lead">This benchmark demonstrates ACE-Bank&#x27;s high efficiency: achieving near-top-tier accuracy and faster response times while using significantly less computational cost.</p>
+    <div class="prose"><h3>What is ACE-Bank?</h3>
+<p>ACE-Bank is an AI model developed by APMIC, purpose-built for Taiwan's financial wealth-management advisory scenarios. Built on the latest Gemma-4-26B-A4B architecture, the model has deep knowledge of local financial regulations and market logic, and has <strong>passed 13 categories of financial advisor certification exams</strong> administered by the Taiwan Academy of Banking and Finance, enabling it to provide precise, compliant wealth management advice and business support.</p>
+<p>Technically, ACE-Bank employs an advanced hybrid attention mechanism and long-context optimization technology (p-RoPE), allowing it to process lengthy and complex regulatory texts and financial reports while maintaining the low latency and low memory consumption advantages of a lightweight model.</p>
+<h3>How was this benchmark conducted?</h3>
+<p>This benchmark pitted <strong>6 AI models</strong> against each other: the flagship gemini-3.1-pro, ACE-Bank (ACE-3-Bank), Muse-Glimmer-30B, ACE-Bank's unfine-tuned base model gemma-4-26B-A4B-it, gpt-oss-120b, and gpt-5.6-sol. Answer options for each question were randomly reordered during testing to reduce interference from models memorizing option positions, and scoring was based on parsing model answers in \boxed{option} format. Any response from which an A/B/C/D option could not be parsed was scored as incorrect in the raw scoring.</p>
+<h3>How did ACE-Bank perform?</h3>
+<p><img loading="lazy" alt="Bar chart titled 'ACE-Bank Accuracy by Subject,' with a red horizontal line marking the 70% passing threshold. Bars show accuracy across 13 financial certification exam subjects, ranging from about 72.0% to 94.5%, including Bank Internal Control and Internal Audit Test (Consumer Finance) 84.1%, Financial Technology Competency 94.5%, Advanced Credit Extension 72.0%, Family Trust Planning Advisor Certification 75.9%, Bank Internal Control and Internal Audit Test (General Finance) 85.5%, Junior Credit Officer 76.9%, Basic Risk Management Competency 82.0%, Senior/Elderly Financial Planning Advisor Certification 82.1%, Trust Business Professional Test for Trust Industry Personnel 82.3%, Derivatives 82.3%, Sustainable Development Basic Competency Test 86.4%, Junior Foreign Exchange Officer 83.8%, and Financial Planner 93.5%. APMIC logo in bottom right." src="../../../media/import/d13c3d_de46233669634a63af6cfdc78701a1f7.webp" />  </p>
+<h4>All 13 financial certifications passed</h4>
+<p>First, ACE-Bank's scores across all 13 subjects exceeded the 70% passing threshold, demonstrating comprehensive competency across the financial advisory domain.</p>
+<p><em>The 13 subjects include: Bank Internal Control and Internal Audit Test (Consumer Finance), Financial Technology Competency, Advanced Credit Extension, Family Trust Planning Advisor Certification, Bank Internal Control and Internal Audit Test (General Finance), Junior Credit Officer, Basic Risk Management Competency, Senior/Elderly Financial Planning Advisor Certification, Trust Business Professional Test for Trust Industry Personnel, Derivatives, Sustainable Development Basic Competency Test, Junior Foreign Exchange Officer, and Financial Planner.</em></p>
+<p><img loading="lazy" alt="Table titled 'Accuracy in Each Subject Before and After Fine-Tuning,' comparing gemma-4-26B-A4B-it and the fine-tuned ace-bank-0804 across 13 financial evaluation categories, with a percentage-point difference column. Most subjects show gains, such as Bank Internal Control and Internal Audit Test (Consumer Finance) rising from 66.46% to 84.08% (+17.62%), the General Finance version rising from 67.23% to 85.54% (+18.31%), and Junior Credit Officer rising from 61.92% to 76.92% (+15.00%); only Financial Technology Competency (-1.17%) and Sustainable Development Basic Competency Test (-1.00%) show slight declines. APMIC logo in bottom right." src="../../../media/import/d13c3d_85afa776f2ff4c2797c0f8303155d649.webp" />  </p>
+<h4>Significant fine-tuning gains: 11.34% improvement over base model</h4>
+<p>Compared to the pre-fine-tuned gemma-4-26B-A4B-it, whose accuracy rate was only 74.71%, the fine-tuned model improved to 83.18% — a gain of 11.34 percentage points. This confirms that APMIC's domain-specific fine-tuning for financial advisory scenarios delivers a substantial accuracy improvement.</p>
+<p><img loading="lazy" alt="Bar chart titled 'Accuracy Comparison Between ACE-Bank and Other Models.' Bars show accuracy: ACE-Bank 81.7%, gemini-3.1-pro 92.3%, Muse-Glimmer-30B 72.9%, gemma-4-26B 71.5%, gpt-oss-120b 68.0%, and gpt-5.6-sol 91.2%. APMIC logo in bottom right." src="../../../media/import/d13c3d_11299e399e234f9cb307212b19cdeb86.webp" />  </p>
+<h4>Leading same-tier models, closely trailing flagship models</h4>
+<p>In this benchmark, the accuracy rates of the six models were: gemini-3.1-pro (92.3%), gpt-5.6-sol (91.2%), ACE-Bank (81.7%), Muse-Glimmer-30B (72.9%), base model gemma-4-26B-A4B-it (71.5%), and gpt-oss-120b (68.0%). ACE-Bank ranked third, leading its same-tier lightweight models by roughly 9 to 14 percentage points, while trailing gemini-3.1-pro and gpt-5.6-sol by 9.5 to 10.6 percentage points.</p>
+<p><img loading="lazy" alt="Scatter plot titled 'ACE-Bank leads in output speed while maintaining accuracy.' The x-axis shows speed score (60÷average delay time per problem) and the y-axis shows accuracy. ACE-Bank sits far right with a speed score around 22 and accuracy around 81%, indicating the fastest model; gemini-3.1-pro and gpt-5.6-sol have higher accuracy (around 91–92%) but slower speed; Muse-Glimmer-30B, gpt-oss-120b, and gemma-4-26B-A4B-it show mid-to-low speed and accuracy. APMIC logo in bottom right." src="../../../media/import/d13c3d_e4d43f938e3545488d0ab25b5a13c9dd.webp" />  </p>
+<h4>Lowest response latency, fastest response speed</h4>
+<p>ACE-Bank's average per-question latency is approximately 2.7 seconds, the fastest among the 6 models — outperforming gemma-4-26B-A4B-it (3.8 seconds), gpt-5.6-sol (5.7 seconds), gpt-oss-120b (8.9 seconds), gemini-3.1-pro (14.2 seconds), and Muse-Glimmer-30B (23.6 seconds). At a comparable level of accuracy, ACE-Bank completed all 1,346 questions in 368 seconds, equivalent to approximately 219.5 questions per minute — the fastest of all models tested.</p>
+<p><img loading="lazy" alt="Bar chart titled 'Average Output Tokens,' showing average output token counts by model: ACE-Bank 360, gemini-3.1-pro 1,392, Muse-Glimmer-30B 1,463, gemma-4-26B 501, gpt-oss-120b 494, and gpt-5.6-sol 309, indicating ACE-Bank produces relatively concise output. APMIC logo in bottom right." src="../../../media/import/d13c3d_f827a443a4d44276ab1d969c41641c19.webp" />  </p>
+<h4>Cost advantage: second-lowest average output tokens overall</h4>
+<p>The number of output tokens reflects the computational cost of each call, a key consideration for enterprise-scale deployment. ACE-Bank uses only about 360 tokens on average per question to complete its reasoning and answer — nearly a quarter of the tokens used by gemini-3.1-pro (1,392) and Muse-Glimmer-30B (1,463), and only slightly more than gpt-5.6-sol (309).</p>
+<h3>Summary: ACE-Bank's Competitive Advantages</h3>
+<p>This benchmark demonstrates ACE-Bank's high efficiency and low cost:</p>
+<ul>
+<li><strong>All 13 subjects passed</strong>: All 13 subjects exceeded the 70% passing threshold, with an 11.34 percentage-point improvement over its own base model — showing that the fine-tuning not only improved performance but reached a level capable of passing certification exams.</li>
+<li><strong>Third-place accuracy ranking</strong>: While its accuracy rate trails slightly behind flagship models gemini-3.1-pro and gpt-5.6-sol, it clearly leads the three same-tier lightweight models.</li>
+<li><strong>Fastest response, concise output</strong>: An average per-question latency of 2.7 seconds and an average response length of about 360 tokens allow ACE-Bank to deliver over 80% accuracy at a lower time cost.</li>
+<li><strong>Low computational cost</strong>: The average output tokens per question is the second-lowest among the 6 models — only about a quarter of the response length of gemini-3.1-pro and Muse-Glimmer-30B — representing a significant cost difference at scale.</li>
+</ul>
+<p><strong>ACE-Bank delivers near-top-tier accuracy and faster responses at a lower computational cost.</strong> For financial application scenarios requiring large-scale deployment, real-time performance, and cost sensitivity, ACE-Bank offers practical deployment value that balances efficiency, cost, and accuracy. If you have any needs or questions regarding this model, please feel free to <a href="../../../jp/contact-us/">contact us</a>.</p></div>
+    <div class="article-foot">
+      <div class="chips"></div>
+      <div class="share">Share：
+        <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.apmic.ai/jp/news/ace-bank-benchmark" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//www.apmic.ai/jp/news/ace-bank-benchmark" target="_blank" rel="noopener">Facebook</a>
+        <a class="chip" href="https://social-plugins.line.me/lineit/share?url=https%3A//www.apmic.ai/jp/news/ace-bank-benchmark" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+    <div class="inline-cta">
+      <div><h3>Want to see how APMIC can help?</h3><p>On-prem deployment, fine-tuning & distillation, sovereign models.</p></div>
+      <a class="btn btn-primary" href="../../../jp/contact-us/">Contact sales <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal"><h2>Keep reading</h2></div>
+    <div class="grid cols-3">
+<a class="post-card reveal" href="../../../jp/news/sg-biomedical-ntuh-hsinchu-apmic-medical-llm/">
+  <div class="post-card-img"><img src="../../../media/illustrations/industry-healthcare.svg" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><time datetime="2026-11-18">Nov 18, 2026</time></div>
+    <h3>APMIC, SG Biomedical and NTUH Hsinchu Branch Launch a Specialty Medical AI Partnership to Build a Traditional Chinese Medical LLM</h3>
+    <p>On November 18, SG Biomedical (6623) announced a technology alliance with APMIC, with National Taiwan University Hospital Hsinchu Branch as the collab…</p>
+    
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/news/apmic-ace-3-tops-global-aiec-rankings/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_744df5109ca54d2298423adbbfc421cd.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><time datetime="2026-11-12">Nov 12, 2026</time></div>
+    <h3>APMIC’s ACE-3 Tops Global AIEC Rankings, Raising the Bar for Traditional Chinese Fine-Tuning</h3>
+    <p>APMIC&#x27;s Traditional Chinese language model, ACE-3, has ranked first in the latest evaluation published by the Ministry of Digital Affairs’ AI Product …</p>
+    
+  </div>
+</a>
+<a class="post-card reveal" href="../../../jp/news/apmic-achieves-iso-42001-certification-soc-2-type-ii-report/">
+  <div class="post-card-img"><img src="../../../media/import/d13c3d_9da265784c4946ad9134f915443b8551.webp" alt="" loading="lazy"></div>
+  <div class="post-card-body">
+    <div class="post-meta"><time datetime="2026-10-28">Oct 28, 2026</time></div>
+    <h3>APMIC Achieves ISO/IEC 42001 Certification and SOC 2 Type II Attestation, Strengthening Security and Governance for Enterprise Sovereign AI</h3>
+    <p>APMIC has received ISO/IEC 42001:2023 Artificial Intelligence Management System (AIMS) certification and SOC 2 Type II attestation report. Building on…</p>
+    
+  </div>
+</a></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../../jp/terms-of-use/">利用規約</a>
+        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>

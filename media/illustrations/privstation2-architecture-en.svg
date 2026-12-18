@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-label="PrivStation 2 architecture">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fe"/><stop offset="1" stop-color="#e6f0fc"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset="1" stop-color="#d9e9fc" stop-opacity=".9"/></linearGradient>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22c8f0"/><stop offset=".6" stop-color="#2f7df6"/><stop offset="1" stop-color="#5b6cff"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7df6"/><stop offset="1" stop-color="#1a3d6e"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#2f7df6" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0a1f3c" flood-opacity=".10"/></filter>
+<style>
+.t{font:700 21px Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#061427}
+.s{font:500 14.5px Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#586880}
+.n{font:700 28px Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#061427}
+.d{font:500 18px Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#36455c}
+.w{font:700 20px Inter,sans-serif;fill:#fff}
+.k{font:700 14px Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#2f7df6;letter-spacing:.12em}
+</style>
+</defs>
+<rect width="1000" height="700" rx="28" fill="url(#bg)"/>
+<rect x="232" y="78" width="520" height="590" rx="30" fill="url(#glass)" stroke="#9cc3f3" stroke-width="2" filter="url(#sh)"/>
+<rect x="392" y="56" width="200" height="46" rx="23" fill="url(#g1)"/>
+<text x="492" y="86" text-anchor="middle" class="w">PrivStation 2</text>
+<polygon points="260,190 372,234 372,254 260,210" fill="#dbe9fb" stroke="#b9d3f5" stroke-width="1"/><polygon points="484,190 372,234 372,254 484,210" fill="#c6dcf8" stroke="#b9d3f5" stroke-width="1"/><polygon points="372,146 484,190 372,234 260,190" fill="#ffffff" stroke="#b9d3f5" stroke-width="1"/>
+<polygon points="260,330 372,374 372,394 260,350" fill="#dbe9fb" stroke="#b9d3f5" stroke-width="1"/><polygon points="484,330 372,374 372,394 484,350" fill="#c6dcf8" stroke="#b9d3f5" stroke-width="1"/><polygon points="372,286 484,330 372,374 260,330" fill="#ffffff" stroke="#b9d3f5" stroke-width="1"/>
+<polygon points="260,470 372,514 372,536 260,492" fill="#123463" stroke="#0a1f3c" stroke-width="1"/><polygon points="484,470 372,514 372,536 484,492" fill="#0a1f3c" stroke="#0a1f3c" stroke-width="1"/><polygon points="372,426 484,470 372,514 260,470" fill="url(#core)" stroke="#0a1f3c" stroke-width="1"/>
+<g fill="none" stroke="#2f7df6" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(359,174)"><rect x="2" y="2" width="22" height="28" rx="3"/><path d="M8 10h10M8 16h10M8 22h6"/></g>
+<g transform="translate(354,314)"><path d="M14 4a7 7 0 00-7 7 7 7 0 00-3 10 7 7 0 007 8h3V4z"/><path d="M22 4a7 7 0 017 7 7 7 0 013 10 7 7 0 01-7 8h-3"/></g>
+</g>
+<g transform="translate(354,453)" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="32" height="12" rx="3"/><rect x="2" y="20" width="32" height="12" rx="3"/><path d="M9 8h.01M9 26h.01"/></g>
+<path d="M372 256v26" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M372 396v26" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="512" y="186" class="n">ACE</text><text x="512" y="214" class="d">Our own sovereign models</text>
+<text x="512" y="326" class="n">PrivTuner</text><text x="512" y="354" class="d">Fine-tune and strengthen</text>
+<text x="512" y="448" class="n">Enterprise</text><text x="512" y="480" class="n">Sovereign Model</text><text x="512" y="506" class="d">Secure and controllable</text>
+<polygon points="508,566 600,600 600,616 508,582" fill="#dbe9fb" stroke="#b9d3f5" stroke-width="1"/><polygon points="692,566 600,600 600,616 692,582" fill="#c6dcf8" stroke="#b9d3f5" stroke-width="1"/><polygon points="600,532 692,566 600,600 508,566" fill="#ffffff" stroke="#b9d3f5" stroke-width="1"/>
+<g transform="translate(584,550)" fill="none" stroke="#2f7df6" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="10" height="10" rx="2"/><rect x="20" y="20" width="10" height="10" rx="2"/><rect x="20" y="2" width="10" height="10" rx="2"/><path d="M12 7h8M25 12v8M7 12v11a2 2 0 002 2h11"/></g>
+<text x="600" y="646" text-anchor="middle" class="t">PrivAI <tspan class="d">Agent Framework</tspan></text>
+<path d="M372 538v16a12 12 0 0012 12h112" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="113" y="130" text-anchor="middle" class="k">INPUT</text>
+<rect x="28" y="146" width="170" height="116" rx="16" fill="#fff" stroke="#cfe0f7" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(97.0,164)" fill="none" stroke="#2f7df6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="12" ry="5"/><path d="M4 7v9c0 2.800 5.400 5 12 5s12-2.200 12-5V7"/><path d="M4 16v9c0 2.800 5.400 5 12 5s12-2.200 12-5v-9"/></g><text x="113.0" y="224" text-anchor="middle" class="t">Internal data</text><text x="113.0" y="245" text-anchor="middle" class="s">Never exposed</text>
+<rect x="28" y="286" width="170" height="116" rx="16" fill="#fff" stroke="#cfe0f7" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(97.0,304)" fill="none" stroke="#2f7df6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.500 3.500M22.500 22.500L26 26M6 26l3.500-3.500M22.500 9.500L26 6"/></g><text x="113.0" y="364" text-anchor="middle" class="t">PrivMCP</text><text x="113.0" y="385" text-anchor="middle" class="s">Services and tools</text>
+<path d="M198 204h54" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M198 344h54" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="882" y="130" text-anchor="middle" class="k">YOUR AGENTS</text>
+<rect x="800" y="146" width="164" height="116" rx="16" fill="#fff" stroke="#cfe0f7" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(866.0,164)" fill="none" stroke="#2f7df6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M4 30c1.500-7 6-10 12-10s10.500 3 12 10"/></g><text x="882.0" y="224" text-anchor="middle" class="t">Your Agent 1</text><text x="882.0" y="245" text-anchor="middle" class="s">Domain agent</text>
+<rect x="800" y="286" width="164" height="116" rx="16" fill="#fff" stroke="#cfe0f7" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(866.0,304)" fill="none" stroke="#2f7df6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M4 30c1.500-7 6-10 12-10s10.500 3 12 10"/></g><text x="882.0" y="364" text-anchor="middle" class="t">Your Agent 2</text><text x="882.0" y="385" text-anchor="middle" class="s">Task agent</text>
+<rect x="800" y="426" width="164" height="116" rx="16" fill="#fff" stroke="#cfe0f7" stroke-width="1.5" filter="url(#sh)"/><g transform="translate(866.0,444)" fill="none" stroke="#2f7df6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M4 30c1.500-7 6-10 12-10s10.500 3 12 10"/></g><text x="882.0" y="504" text-anchor="middle" class="t">Your Agent 3</text><text x="882.0" y="525" text-anchor="middle" class="s">Business agent</text>
+<path d="M694 566h74" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M776 566V204" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round"/>
+<path d="M776 204h18" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><path d="M776 344h18" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><path d="M776 484h18" fill="none" stroke="#2f7df6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="882" y="592" text-anchor="middle" class="s">Built by APMIC-certified</text>
+<text x="882" y="612" text-anchor="middle" class="s">system integrators</text>
+</svg>

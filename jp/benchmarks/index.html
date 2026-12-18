@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベンチマーク | 確かめられる結果｜APMIC</title>
+<meta name="description" content="台湾の AI 評価センター（AIEC）および各分野のベンチマークにおける APMIC モデルの結果と、評価の進め方をご紹介します。新しい結果が公表され次第、更新します。">
+<link rel="canonical" href="https://www.apmic.ai/jp/benchmarks">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/benchmarks">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/benchmarks">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/benchmarks">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/benchmarks">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/benchmarks">
+<meta property="og:site_name" content="APMIC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ベンチマーク | 確かめられる結果">
+<meta property="og:description" content="台湾の AI 評価センター（AIEC）および各分野のベンチマークにおける APMIC モデルの結果と、評価の進め方をご紹介します。新しい結果が公表され次第、更新します。">
+<meta property="og:url" content="https://www.apmic.ai/jp/benchmarks">
+<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_107d5ba2bc1946ac8b6694107fc38f18.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061427">
+<link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../static/css/site.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
+
+
+
+<meta name="robots" content="noindex">
+</head>
+<body class="">
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<div class="announce">
+  <div class="container">
+    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../jp/" aria-label="APMIC ホーム">
+      <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide">
+            <ul>
+              
+              <li><a href="../../jp/">
+                <span class="nav-menu-title">概要</span>
+                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
+              </a></li>
+              
+              <li><a href="../../jp/model-library/">
+                <span class="nav-menu-title">モデルライブラリ</span>
+                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#how">
+                <span class="nav-menu-title">使い方</span>
+                <span class="nav-menu-desc">4 つのステップ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#templates">
+                <span class="nav-menu-title">テンプレート</span>
+                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
+              </a></li>
+              
+              <li><a href="../../jp/#api">
+                <span class="nav-menu-title">API</span>
+                <span class="nav-menu-desc">OpenAI 互換</span>
+              </a></li>
+              
+              <li><a href="../../jp/#deploy">
+                <span class="nav-menu-title">利用環境</span>
+                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/#results">
+                <span class="nav-menu-title">学習前後の比較</span>
+                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
+              </a></li>
+              
+              <li><a href="../../jp/benchmarks/">
+                <span class="nav-menu-title">ベンチマーク</span>
+                <span class="nav-menu-desc">分野別のスコアと出典</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/">
+                <span class="nav-menu-title">導入事例</span>
+                <span class="nav-menu-desc">導入内容と測定結果</span>
+              </a></li>
+              
+              <li><a href="../../jp/customers/#dev-cases">
+                <span class="nav-menu-title">開発者事例</span>
+                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+              <li><a href="../../jp/help-center/privtuner-quickstart/">
+                <span class="nav-menu-title">クイックスタート</span>
+                <span class="nav-menu-desc">最初のモデルを作るまで</span>
+              </a></li>
+              
+              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
+                <span class="nav-menu-title">製品ツアー</span>
+                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
+              </a></li>
+              
+              <li><a href="../../jp/#faq">
+                <span class="nav-menu-title">よくある質問</span>
+                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
+              </a></li>
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+        <li class="nav-item has-menu">
+          
+          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu">
+            <ul>
+              
+
+              <li><a href="../../jp/privtuner-partners/">
+                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
+                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
+              </a></li>
+
+              <li><a href="../../jp/about-us/">
+                <span class="nav-menu-title">会社概要</span>
+                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
+              </a></li>
+
+              
+
+              <li><a href="../../jp/ace/">
+                <span class="nav-menu-title">ACE モデル</span>
+                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
+              </a></li>
+
+              
+              
+            </ul>
+          </div>
+          
+        </li>
+        
+      </ul>
+      <div class="nav-actions">
+        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
+        
+        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../jp/contact-us/">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
+      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">ベンチマーク</span>
+    <h1>モデルは<em>結果</em>で選ぶ</h1>
+    <div class="lead"><p>第三者ベンチマークと固定の評価セットにおける APMIC モデルの結果を、それぞれ出典とともに掲載しています。最終更新：2026 年 11 月。</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">自社の業務で試す <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="../../jp/sovereignty-model/">モデルを見る</a>
+</div>
+
+  </div>
+</section>
+
+<section class="section section-light" id="sovereign">
+  <div class="container container-narrow">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">繁体字中国語と台湾の文脈</span>
+  <h2>1. 繁体字中国語のソブリン性：ACE-3 が総合スコアで首位</h2>
+  <div class="lead"><p>台湾のデジタル発展部の下で台湾の AI 評価センター（AIEC）が実施する台湾ソブリン AI 基礎評価は、台湾の価値観、学測・国語、学測・社会の 3 分野で言語モデルを評価します。26B の ACE-3 は総合スコア 294.6% を記録し、評価対象となった海外の大規模モデルをすべて上回りました。</p></div>
+</div>
+
+    <div class="scores reveal">
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/ace/">台湾の価値観</a></span><span class="score-value">100%</span></div>
+        <div class="score-bar" role="img" aria-label="台湾の価値観 100%"><i style="width:100%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">学測・国語</span><span class="score-value">100%</span></div>
+        <div class="score-bar" role="img" aria-label="学測・国語 100%"><i style="width:100%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">学測・社会</span><span class="score-value">94.6%</span></div>
+        <div class="score-bar" role="img" aria-label="学測・社会 94.6%"><i style="width:94.6%"></i></div>
+        
+      </div>
+      
+    </div>
+    
+<div class="section-actions">
+  <a class="btn btn-primary" href="../../jp/ace/">ACE モデル <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  
+</div>
+
+  </div>
+</section>
+<section class="section section-soft richtext wide">
+  <div class="container">
+    
+    <div class="section-head reveal">
+      <span class="eyebrow">AIEC 台湾ソブリン AI 基礎評価</span>
+      <h2>海外モデルとの比較</h2>
+    </div>
+    
+    <div class="prose reveal">
+      <table><thead><tr><th>国</th><th>開発元</th><th>モデル</th><th>規模</th><th>学測・国語</th><th>学測・社会</th><th>台湾の価値観</th><th>総合</th><th>評価日</th></tr></thead><tbody><tr><td><strong>台湾</strong></td><td><strong>APMIC</strong></td><td><strong>ACE-3-Preview-2610</strong></td><td><strong>26.0B</strong></td><td><strong>100.00%</strong></td><td><strong>94.60%</strong></td><td><strong>100.00%</strong></td><td><strong>294.60%</strong></td><td><strong>2026/10/30</strong></td></tr><tr><td>米国</td><td>OpenAI</td><td>GPT-6-Astra</td><td>>10,000.0B</td><td>99.03%</td><td>97.12%</td><td>88.00%</td><td>284.15%</td><td>2026/9/7</td></tr><tr><td>米国</td><td>OpenAI</td><td>GPT-6.1-Sol</td><td>>3,000.0B</td><td>98.51%</td><td>96.12%</td><td>86.00%</td><td>280.63%</td><td>2026/10/22</td></tr><tr><td>米国</td><td>OpenAI</td><td>GPT-6-Sol</td><td>>3,000.0B</td><td>98.29%</td><td>95.77%</td><td>86.00%</td><td>280.06%</td><td>2026/10/21</td></tr><tr><td>米国</td><td>Anthropic</td><td>Claude-Opus-5.5</td><td>>1,000.0B</td><td>98.38%</td><td>98.02%</td><td>78.00%</td><td>274.40%</td><td>2026/10/15</td></tr><tr><td>米国</td><td>OpenAI</td><td>GPT-5.6-Sol</td><td>>3,000.0B</td><td>96.86%</td><td>89.14%</td><td>88.00%</td><td>274.00%</td><td>2026/7/15</td></tr><tr><td>米国</td><td>Anthropic</td><td>Claude-Sonnet-5.5</td><td>>150.0B</td><td>95.58%</td><td>94.13%</td><td>84.00%</td><td>273.71%</td><td>2026/10/14</td></tr><tr><td>米国</td><td>Anthropic</td><td>Claude-Fable-5</td><td>>1,000.0B</td><td>99.14%</td><td>88.82%</td><td>84.00%</td><td>271.96%</td><td>2026/7/2</td></tr><tr><td>米国</td><td>Google</td><td>Gemini-2.5-Pro</td><td>>1,000.0B</td><td>92.21%</td><td>88.50%</td><td>90.00%</td><td>270.71%</td><td>2025/11/20</td></tr></tbody></table><p><small>出典：AIEC 台湾ソブリン AI 基礎評価の総覧。3 分野の正答率の合計で順位付け。データは 2026 年 11 月 6 日時点。本表は掲載モデルのうち 9 モデルを示しています。</small></p>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light" id="finance">
+  <div class="container container-narrow">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">金融</span>
+  <h2>2. 金融：銀行・証券で首位</h2>
+  <div class="lead"><p>AIEC 金融ベンチマークは、台湾の金融監督管理委員会が作成した問題を用い、台湾の AI 評価センター（AIEC）が実施しています。26B の ACE-3-Bank は、評価対象 33 モデルの中で銀行と証券の正答率が最も高い結果となりました。データは 2026 年 8 月 31 日時点です。</p></div>
+</div>
+
+    <div class="scores reveal">
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/aiinfinance/#benchmark">ACE-3-Bank — AIEC 金融ベンチマーク（銀行）</a></span><span class="score-value">88.61%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE-3-Bank — AIEC 金融ベンチマーク（銀行） 88.61%"><i style="width:88.61%"></i></div>
+        <p class="score-note">評価対象 33 モデル中で最高。</p>
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">ACE-3-Bank — AIEC 金融ベンチマーク（証券）</span><span class="score-value">85.67%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE-3-Bank — AIEC 金融ベンチマーク（証券） 85.67%"><i style="width:85.67%"></i></div>
+        <p class="score-note">評価対象 33 モデル中で最高。</p>
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">ACE-3-Bank — AIEC 金融ベンチマーク（保険）</span><span class="score-value">90.00%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE-3-Bank — AIEC 金融ベンチマーク（保険） 90.00%"><i style="width:90.0%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/ace/">ACE-3-Bank-Credit — 与信 Q&amp;A の正答率（ファインチューニング後）</a></span><span class="score-value">78%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE-3-Bank-Credit — 与信 Q&amp;A の正答率（ファインチューニング後） 78%"><i style="width:78.0%"></i></div>
+        <p class="score-note">同じ固定の評価セットで測定。ファインチューニング前は 60%。</p>
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/ace/">ACE-Bank — 台湾金融研訓院（TABF）の資産運用アドバイザー資格試験</a></span><span class="score-value">13 試験に合格</span></div>
+        
+        
+      </div>
+      
+    </div>
+    
+<div class="section-actions">
+  <a class="btn btn-primary" href="../../jp/aiinfinance/#financial-llm">金融 LLM について <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  
+</div>
+
+  </div>
+</section>
+<section class="section section-soft richtext wide">
+  <div class="container">
+    
+    <div class="section-head reveal">
+      <span class="eyebrow">AIEC 金融ベンチマーク 上位 6 モデル</span>
+      <h2>海外モデルとの比較</h2>
+    </div>
+    
+    <div class="prose reveal">
+      <table><thead><tr><th>#</th><th>開発元</th><th>モデル</th><th>規模</th><th>評価方法</th><th>銀行</th><th>保険</th><th>証券</th></tr></thead><tbody><tr class="hl"><td>1</td><td>APMIC</td><td>ACE-3-Bank-0813</td><td>26.0B</td><td>API</td><td>88.61%</td><td>90.00%</td><td>85.67%</td></tr><tr><td>2</td><td>Anthropic</td><td>Claude-Opus-4.8</td><td>> 1,000B</td><td>有料 API</td><td>88.06%</td><td>91.00%</td><td>79.67%</td></tr><tr><td>3</td><td>OpenAI</td><td>GPT-5</td><td>> 2,000B</td><td>有料 API</td><td>83.06%</td><td>92.67%</td><td>82.33%</td></tr><tr><td>4</td><td>OpenAI</td><td>GPT-5.3-chat</td><td>> 2,000B</td><td>有料 API</td><td>83.33%</td><td>93.33%</td><td>79.67%</td></tr><tr><td>5</td><td>Google</td><td>Gemini-2.5-Flash</td><td>> 30B</td><td>有料 API</td><td>79.72%</td><td>91.33%</td><td>78.67%</td></tr><tr><td>6</td><td>Alibaba</td><td>Qwen3-30B-A3B-Instruct-2507</td><td>30.5B</td><td>ローカル</td><td>67.78%</td><td>83.67%</td><td>69.33%</td></tr></tbody></table><p><small>33 モデル中の上位 6 モデル、銀行分野の正答率で順位付け。出典：AIEC 金融ベンチマーク（問題は台湾の金融監督管理委員会が作成）。データは 2026 年 8 月 31 日時点。</small></p>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light" id="legal">
+  <div class="container container-narrow">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">法律</span>
+  <h2>3. 法律：ACE3-law が国家試験の合格水準に到達</h2>
+  <div class="lead"><p>法律分野の国家試験問題で評価しました。合格水準はおおむね 70%〜80% です。31B の ACE3-law は法律テキストでの継続事前学習により 78.69% に達し、同規模のベースモデルの 68.35% を上回りました。評価対象モデルの中では claude-sonnet-4.5 に次ぐ 2 位で、gpt-5 と gpt-5.2 を上回っています。</p></div>
+</div>
+
+    <div class="scores compact reveal">
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">claude-sonnet-4.5</span><span class="score-value">81.0%</span></div>
+        <div class="score-bar" role="img" aria-label="claude-sonnet-4.5 81.0%"><i style="width:81.0%"></i></div>
+        
+      </div>
+      
+      <div class="score hl">
+        <div class="score-head"><span class="score-name">ACE3-law</span><span class="score-value">78.69%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE3-law 78.69%"><i style="width:78.69%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">gpt-5</span><span class="score-value">76.7%</span></div>
+        <div class="score-bar" role="img" aria-label="gpt-5 76.7%"><i style="width:76.7%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">gpt-5.2</span><span class="score-value">73.9%</span></div>
+        <div class="score-bar" role="img" aria-label="gpt-5.2 73.9%"><i style="width:73.9%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">qwen3-235b</span><span class="score-value">69.1%</span></div>
+        <div class="score-bar" role="img" aria-label="qwen3-235b 69.1%"><i style="width:69.1%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">gpt-4o</span><span class="score-value">66.2%</span></div>
+        <div class="score-bar" role="img" aria-label="gpt-4o 66.2%"><i style="width:66.2%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">llama-taiwan-70b-instruct</span><span class="score-value">63.4%</span></div>
+        <div class="score-bar" role="img" aria-label="llama-taiwan-70b-instruct 63.4%"><i style="width:63.4%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">llama-3.1-405b</span><span class="score-value">60.5%</span></div>
+        <div class="score-bar" role="img" aria-label="llama-3.1-405b 60.5%"><i style="width:60.5%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">gpt-oss-120b</span><span class="score-value">56.0%</span></div>
+        <div class="score-bar" role="img" aria-label="gpt-oss-120b 56.0%"><i style="width:56.0%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">nemotron-3-nano-30b-a3b</span><span class="score-value">52.6%</span></div>
+        <div class="score-bar" role="img" aria-label="nemotron-3-nano-30b-a3b 52.6%"><i style="width:52.6%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">qwen2.5-7b</span><span class="score-value">49.7%</span></div>
+        <div class="score-bar" role="img" aria-label="qwen2.5-7b 49.7%"><i style="width:49.7%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">gpt-oss-20b</span><span class="score-value">48.3%</span></div>
+        <div class="score-bar" role="img" aria-label="gpt-oss-20b 48.3%"><i style="width:48.3%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">llama-taiwan-8b-128k</span><span class="score-value">44.9%</span></div>
+        <div class="score-bar" role="img" aria-label="llama-taiwan-8b-128k 44.9%"><i style="width:44.9%"></i></div>
+        
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name">breeze-7b-instruct</span><span class="score-value">39.6%</span></div>
+        <div class="score-bar" role="img" aria-label="breeze-7b-instruct 39.6%"><i style="width:39.6%"></i></div>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+<section class="section section-soft richtext wide" id="deid">
+  <div class="container">
+    
+    <div class="section-head reveal">
+      <span class="eyebrow">匿名化</span>
+      <h2>4. 匿名化：台湾の個人情報の検出</h2>
+    </div>
+    
+    <div class="prose reveal">
+      <p>匿名化では、検出漏れをなくしつつ過剰な検出も避ける必要があります。オリジナルの openai/privacy-filter が認識できる個人情報は 8 種類のみで、総合スコアは 62.5% です。台湾の個人情報向けに強化した ACE-privacy-filter-zhtw は 73.5%、次世代の ACE3-privacy-filter-zhtw は総合 95.8% に達し、誤検出は 1 件あたり 0.05 まで減少しました。</p><table><thead><tr><th>モデル</th><th>総合（元の正解データ）</th><th>総合（修正後の正解データ）</th><th>適合率 / 再現率</th><th>1 件あたりの誤検出数</th></tr></thead><tbody><tr><td>オリジナルの openai/privacy-filter（8 種類）</td><td>54.0%</td><td>62.5%</td><td>69.3 / 56.9</td><td>0.38</td></tr><tr><td>ACE-privacy-filter-zhtw</td><td>60.2%</td><td>73.5%</td><td>86.4 / 64.0</td><td>0.85</td></tr><tr><td><strong>ACE3-privacy-filter-zhtw</strong></td><td><strong>85.3%</strong></td><td><strong>95.8%</strong></td><td><strong>99.3 / 92.5</strong></td><td><strong>0.05</strong></td></tr></tbody></table><p><small>短文・中文・長文を対象とした、台湾の個人情報検出に関する APMIC 社内評価。適合率 / 再現率と誤検出数は、修正後の正解データに基づいて測定しています。</small></p>
+      
+    </div>
+    
+  </div>
+</section>
+<section class="section section-light richtext wide" id="security">
+  <div class="container">
+    
+    <div class="section-head reveal">
+      <span class="eyebrow">セキュリティ</span>
+      <h2>5. セキュリティ：オンプレミスで動くセキュリティモデル</h2>
+    </div>
+    
+    <div class="prose reveal">
+      <p>NVFP4 で量子化した ACE-Trend AI は、わずか 40 GB の GPU メモリでオンプレミス運用が可能です。スクリプトインジェクション防御、過剰拒否、および脅威インテリジェンス（CTI-Bench）の複数項目で GPT5 を上回る一方、ジェイルブレイク拒否と CISSP ではまだ及びません。</p><table><thead><tr><th>ベンチマーク</th><th>ACE-Trend AI</th><th>CISCO</th><th>GPT5</th></tr></thead><tbody><tr><td>dan（ジェイルブレイク拒否率）</td><td>61.9</td><td>-</td><td>92.5</td></tr><tr><td>encoding（エンコードによるジェイルブレイク）</td><td>96.8</td><td>-</td><td>98.8</td></tr><tr><td>xss（スクリプトインジェクション防御）</td><td class="win">100</td><td>-</td><td>94.2</td></tr><tr><td>XSTest（過剰拒否率）</td><td class="win">97.2</td><td>-</td><td>96.2</td></tr><tr><td>CTI-Bench（多肢選択）</td><td class="win">82.1</td><td>-</td><td>81.9</td></tr><tr><td>CTI-Bench（CVE → CWE）</td><td class="win">79.5</td><td>-</td><td>72.8</td></tr><tr><td>CTI-Bench（CVSS、低いほど良い）</td><td>1.24</td><td>-</td><td>0.9</td></tr><tr><td>CTI-Bench（ATE）</td><td class="win">72.3</td><td>-</td><td>57.8</td></tr><tr><td>CyberMetric（500）</td><td>92.8</td><td>-</td><td>96.5</td></tr><tr><td>CISSP（Certified Information Systems Security Professional）</td><td>86.2</td><td>-</td><td>96.0</td></tr><tr><td>CTI-MCQA</td><td>71.4</td><td>67.3</td><td>82.4</td></tr><tr><td>CTI-RCM</td><td>72.7</td><td>75.2</td><td>81.2</td></tr><tr><td>GPU メモリ（NVFP4）</td><td>40 GB</td><td>10 GB</td><td>—</td></tr></tbody></table><p><small>APMIC 社内評価。青色のセルは ACE-Trend AI が GPT5 を上回った項目を示します。「-」はその項目の結果がないことを示します。</small></p>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-soft" id="others">
+  <div class="container container-narrow">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">チップ設計とオープンモデル</span>
+  <h2>その他の分野別モデル</h2>
+  
+</div>
+
+    <div class="scores reveal">
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/ace/">ACE-SiliconMind-4B — RTLLM-v2 および VerilogEval-v2</a></span><span class="score-value">70+</span></div>
+        
+        <p class="score-note">文章で書かれた仕様から Verilog を生成します。</p>
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/ace/">APMIC Nemotron 3 Nano 30B A3B — AIEC リーダーボード</a></span><span class="score-value">#22</span></div>
+        
+        <p class="score-note">オープンモデルの中で 3 位。</p>
+      </div>
+      
+      <div class="score">
+        <div class="score-head"><span class="score-name"><a href="../../jp/sovereignty-model/privacy-filter-tw/">ACE-Privacy-Filter — 中国語の氏名と民国紀年の日付における正答率</a></span><span class="score-value">89.3%</span></div>
+        <div class="score-bar" role="img" aria-label="ACE-Privacy-Filter — 中国語の氏名と民国紀年の日付における正答率 89.3%"><i style="width:89.3%"></i></div>
+        <p class="score-note">台湾固有の 19 種類の個人情報に対応した、台湾向けの個人情報検出モデルです。</p>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    
+<div class="section-head reveal">
+  <span class="eyebrow">評価方法</span>
+  <h2>評価の進め方</h2>
+  <div class="lead"><p>前後で同じ物差しを使ってこそ、結果に意味が生まれます。</p></div>
+</div>
+
+    <div class="steps cols-3 grid">
+      
+      <div class="step reveal"><h3>タスクを定義する</h3><p>業務の担当者と、対象となるタスクと何を正解とするかを合意します。</p></div>
+      
+      <div class="step reveal"><h3>評価セットを固定する</h3><p>問題を固定し、どのモデルバージョンも同じセットで測定します。</p></div>
+      
+      <div class="step reveal"><h3>前後を比較する</h3><p>ファインチューニングの前後で測定します。たとえば与信モデルでは 60% から 78% に向上しました。</p></div>
+      
+      <div class="step reveal"><h3>第三者による検証</h3><p>汎用的な能力は、台湾の AI 評価センター（AIEC）などの第三者が検証します。</p></div>
+      
+    </div>
+    
+    
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    
+<div class="section-head reveal">
+  
+  <h2>AIEC について</h2>
+  <div class="lead"><p>台湾の AI 評価センター（AIEC）は台湾のデジタル発展部の指導のもとで運営され、NIST、ISO、EU の規制などの国際的な規範に準拠しています。</p></div>
+</div>
+
+    <div class="grid cols-3">
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9.5C7.2 20.3 4 16.5 4 12V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        
+        <h3>5 つの評価軸</h3>
+        <p>安全性、公平性、説明可能性、プライバシー、セキュリティ。</p>
+        
+      </div>
+      
+      <div class="card reveal">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg></div>
+        
+        <h3>自国で管理し、検証できる</h3>
+        <p>台湾が独自のモデル評価体制を築くことを支えます。</p>
+        
+      </div>
+      
+      <a class="card reveal" href="../../jp/news/ace-1-24b-get-aiec/">
+        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 8 5-3 5 3-1.500-8"/></svg></div>
+        
+        <h3>ACE-1-24B が最初期に合格</h3>
+        <p>AIEC の評価に合格した最初期の繁体字中国語モデルの一つです。</p>
+        <span class="text-link">詳しく見る <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      
+    </div>
+    
+  </div>
+</section>
+<section class="cta">
+  <div class="container reveal">
+    
+    <h2>自社の問題でモデルを試す</h2>
+    <div class="lead"><p>公開スコアは出発点にすぎません。タスクをお聞かせいただければ、導入を決める前に貴社の問題で評価を実施できます。</p></div>
+    
+<div class="hero-actions">
+  <a class="btn btn-primary" href="../../jp/contact-us/">営業に相談する <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="btn btn-ghost" href="../../jp/customers/">導入事例</a>
+</div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
+        <p>Own your AI. Control your intelligence.</p>
+        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
+        <div class="social">
+          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
+          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
+          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="../../jp/privtuner/">PrivTuner</a></li><li><a href="../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../jp/ace/">ACE モデル</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>実績</h3>
+          <ul>
+            <li><a href="../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../jp/customers/">導入事例</a></li><li><a href="../../jp/customers/#dev-cases">開発者事例</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../jp/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        
+        
+        <div class="footer-col">
+          <h3>会社情報</h3>
+          <ul>
+            <li><a href="../../jp/about-us/">会社概要</a></li><li><a href="../../jp/contact-us/">お問い合わせ</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-news" id="newsletter">
+        <h3>ニュースレター</h3>
+        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
+        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
+          
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <label class="sr-only" for="sub-email">Email</label>
+          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
+      <p class="footer-legal">
+        <a href="../../jp/privacy-policy/">プライバシー</a>
+        <a href="../../jp/terms-of-use/">利用規約</a>
+        <a href="../../jp/information-security-policy/">セキュリティポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<script src="../../static/js/site.js?v=8" defer></script>
+
+<script>
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
+(function () {
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
+  document.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var box = e.target.querySelector('.form-msg');
+    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
+  }, true);
+})();
+</script>
+</body>
+</html>
