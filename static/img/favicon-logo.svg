@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<style>.logo{fill:#000}@media (prefers-color-scheme:dark){.logo{fill:#fff}}</style>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<rect width="1000" height="1000" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="367" cy="179" r="51.7"/><circle cx="174.500" cy="460.500" r="51.7"/><circle cx="638" cy="353" r="51.7"/><circle cx="504" cy="643" r="51.7"/><circle cx="312" cy="813" r="51.7"/>
+<path d="M-20 304.500H367V235M175 304.500V405M504 500V353H582M-20 643H448M312 643V757"/>
+<path d="M482 135C585 135 670 170 728 240C786 314 840 412 908 523L798 539V730H618V865"/>
+</g></mask>
+<circle class="logo" cx="500.500" cy="500" r="498" mask="url(#m)"/>
+</svg>
