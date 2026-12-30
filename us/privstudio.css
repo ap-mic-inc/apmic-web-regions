@@ -499,3 +499,7 @@ html[lang="ja"] .u2-kicker,html[lang="ja"] .u2-num,html[lang="ja"] .u2-pc-tag{le
 .u2-contact-lead{margin-top:18px;font-size:17px;line-height:1.6;color:var(--u2-ink2)}
 .u2-offices{margin-top:28px}
 .u2-offices a{color:var(--u2-accent);font-weight:600}
+/* Trust center：認證卡片，寬螢幕 5 欄、平板 3 欄、手機 2 欄 */
+.u2 .u2-certs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:960px){.u2 .u2-certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.u2 .u2-certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
