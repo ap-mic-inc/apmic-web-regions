@@ -503,3 +503,4 @@ html[lang="ja"] .u2-kicker,html[lang="ja"] .u2-num,html[lang="ja"] .u2-pc-tag{le
 .u2 .u2-certs{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:960px){.u2 .u2-certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.u2 .u2-certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.u2-scope .u2-table tbody th{white-space:normal}}
