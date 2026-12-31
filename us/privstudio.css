@@ -226,6 +226,10 @@
 .u2-cta{background:var(--u2-navy);padding:96px 0;text-align:center}
 .u2-cta h2{margin:0;color:#fff;font-size:50px;line-height:1.08;font-weight:700;letter-spacing:-.03em}
 .u2-cta p{margin:16px auto 0;color:#B4C2D6;font-size:17px;max-width:640px}
+.u2-cta-form{text-align:left}
+.u2-cta-form .u2-contact>div>p{margin-left:0;line-height:1.6}
+.u2-cta-form .form-msg{margin:12px 0 0;max-width:none;font-size:14.5px}
+.u2-cta-form .form-msg.ok{color:#047857}.u2-cta-form .form-msg.err{color:#be123c}
 
 /* docs layout (quickstart) */
 .u2-docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start;padding-top:56px;padding-bottom:96px}
@@ -496,7 +500,8 @@ html[lang="ja"] .u2-kicker,html[lang="ja"] .u2-num,html[lang="ja"] .u2-pc-tag{le
 @media (max-width:600px){.u2-proj{flex-wrap:wrap}.u2-pill{white-space:normal}}
 
 /* Contact page: intro, services and offices (left column) */
-.u2-contact-lead{margin-top:18px;font-size:17px;line-height:1.6;color:var(--u2-ink2)}
+.u2-card .u2-office-tel{margin-top:10px}
+.u2-office-tel a{color:var(--u2-accent);white-space:nowrap}
 .u2-offices{margin-top:28px}
 .u2-offices a{color:var(--u2-accent);font-weight:600}
 /* Trust center：認證卡片，寬螢幕 5 欄、平板 3 欄、手機 2 欄 */
