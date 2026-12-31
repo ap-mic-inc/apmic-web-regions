@@ -1,988 +1,462 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.remove("no-js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrivTuner | Build a Dedicated AI Brain for Every Customer｜APMIC</title>
-<meta name="description" content="PrivTuner helps AI startups and system integrators tune a dedicated model on each customer's data, prove it on a before-and-after exam and run it online, in a private cloud or on-prem. No ML team required.">
-<link rel="canonical" href="https://www.apmic.ai/us">
+<title>PrivStudio | Your team knows the task. We handle the machine learning｜APMIC</title>
+<meta name="description" content="PrivStudio turns your team’s examples into a specialized model, tests it on your own cases and runs it online, in your cloud or on-prem. No ML team required.">
+<link rel="canonical" href="https://www.apmic.ai/us/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/">
-<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en">
-<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us">
-<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp">
-<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/us/">
 <meta property="og:site_name" content="APMIC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PrivTuner | Build a Dedicated AI Brain for Every Customer">
-<meta property="og:description" content="PrivTuner helps AI startups and system integrators tune a dedicated model on each customer's data, prove it on a before-and-after exam and run it online, in a private cloud or on-prem. No ML team required.">
-<meta property="og:url" content="https://www.apmic.ai/us">
-<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_11392d7635f64de8b305cde5badfac58.webp">
+<meta property="og:title" content="PrivStudio | Your team knows the task. We handle the machine learning">
+<meta property="og:description" content="PrivStudio turns your team’s examples into a specialized model, tests it on your own cases and runs it online, in your cloud or on-prem. No ML team required.">
+<meta property="og:url" content="https://www.apmic.ai/us/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#061427">
-<link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/img/favicon-logo-black.png" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../static/img/favicon-logo-white.png" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../static/img/favicon-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../static/css/site.css?v=50">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
-
-
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/site.css?v=54">
+<link rel="stylesheet" href="privstudio.css?v=1">
 <meta name="robots" content="noindex">
 </head>
-<body class="">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="announce"> <div class="container"> <a href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">PrivStudio is open for sign-up — fine-tune your first model today <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a> </div> </div>
+<header class="site-header" id="site-header"> <div class="container header-inner"> <a class="brand" href="./" aria-label="PrivStudio home"> <img src="../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30"> </a> <nav class="main-nav" id="main-nav" aria-label="Main menu"> <ul class="nav-list"> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">PrivStudio <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu nav-menu-wide"> <ul> <li><a href="./"> <span class="nav-menu-title">Overview</span> <span class="nav-menu-desc">Fine-tune and run models, from data to API</span> </a></li> <li><a href="model-library/"> <span class="nav-menu-title">Model library</span> <span class="nav-menu-desc">Open models and the ACE family, ready to call</span> </a></li> <li><a href="#how"> <span class="nav-menu-title">How it works</span> <span class="nav-menu-desc">Four steps, guided on your first run</span> </a></li> <li><a href="#templates"> <span class="nav-menu-title">Fine-tuning templates</span> <span class="nav-menu-desc">Extract, de-identify, decide and more</span> </a></li> <li><a href="#api"> <span class="nav-menu-title">API</span> <span class="nav-menu-desc">OpenAI-compatible, with keys and usage</span> </a></li> <li><a href="#deploy"> <span class="nav-menu-title">Where it runs</span> <span class="nav-menu-desc">Online, private cloud or your own machine</span> </a></li> </ul> </div> </li> <li class="nav-item"> <a class="nav-link" href="startups/">Vertical AI startups</a> </li> <li class="nav-item"> <a class="nav-link" href="integrators/">System integrators</a> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">Results <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="#results"> <span class="nav-menu-title">Before and after</span> <span class="nav-menu-desc">Same test set, base model against tuned model</span> </a></li> <li><a href="customers/"> <span class="nav-menu-title">Use cases &amp; results</span> <span class="nav-menu-desc">Real tasks and measured customer results</span> </a></li> </ul> </div> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">Docs <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="help-center/privtuner-quickstart/"> <span class="nav-menu-title">Quickstart</span> <span class="nav-menu-desc">Your first fine-tuned model, step by step</span> </a></li> <li><a href="#faq"> <span class="nav-menu-title">FAQ</span> <span class="nav-menu-desc">Data, cost and the OpenAI SDK</span> </a></li> </ul> </div> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">Company <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="about-us/"> <span class="nav-menu-title">About APMIC</span> <span class="nav-menu-desc">Who we are, milestones and offices</span> </a></li> <li><a href="trust/"> <span class="nav-menu-title">Trust center</span> <span class="nav-menu-desc">Certifications and security</span> </a></li> <li><a href="contact-us/"> <span class="nav-menu-title">Contact us</span> <span class="nav-menu-desc">Talk to our team</span> </a></li> </ul> </div> </li> </ul> <div class="nav-actions"> <details class="lang-menu"><summary class="lang-switch" aria-label="Choose region and language: Global (English)"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"></path></svg> <span>Global (English)</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="./" hreflang="en" lang="en" aria-current="true">Global (English)</a></li><li><a href="../jp/" hreflang="ja" lang="ja">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en">Taiwan (English)</a></li></ul></details> <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up</a> <a class="btn btn-primary btn-sm" href="contact-us/">Contact Sales</a> </div> </nav> <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu"> <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span> </button> </div> </header>
+<main id="main" class="u2">
 
-<div class="announce">
-  <div class="container">
-    <a href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">PrivTuner is open for sign-up — fine-tune your first model today <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    
+<!-- HERO -->
+<section class="u2-hero">
+ <div class="container u2-hero-grid">
+  <div class="u2-hero-copy">
+   <span class="u2-eyebrow"><i></i>PrivStudio · open for sign-up</span>
+   <h1>Your team knows the task.<br><span class="u2-shimmer">We handle the machine learning.</span></h1>
+   <p class="u2-lead">Turn your examples into a specialized model, and test it on your own cases before you scale.</p>
+   <p class="u2-rotate">Train it for <span class="u2-word is-in" id="u2-word">extracting contract fields</span></p>
+   <div class="u2-actions">
+    <a class="u2-btn u2-btn-dark" href="contact-us/">Request a guided trial</a>
+    <a class="u2-link" href="https://privtuner.apmic.ai/tour?lang=en" target="_blank" rel="noopener">Take the 3-minute tour →</a>
+   </div>
   </div>
+  <div class="u2-hero-media">
+ <div class="u2-app" role="img" aria-label="Illustration of the PrivStudio Projects screen with example data">
+  <div class="u2-app-side"><b>APMIC <span>· PrivStudio</span></b><p>WORKSPACE</p><span>Overview</span><span class="on">Projects</span><span>Inference services</span><span>API access</span><span>My usage</span></div>
+  <div class="u2-app-main">
+   <div class="u2-app-top"><b>Projects</b><span class="u2-app-new">+ New project</span></div>
+   <div class="u2-app-tabs"><span class="on">All 3</span><span>Prepare data 1</span><span>Training 1</span><span>Post-test 1</span></div>
+   <div class="u2-proj"><div><b>Support ticket router</b><small>gemma-4-E4B-it · Template: Decision model</small></div><span class="u2-pill u2-pill-blue">Training · run 2</span></div>
+   <div class="u2-proj"><div><b>Contract field extractor</b><small>gemma-4-26B-A4B-it · Template: Summarize and extract</small></div><span class="u2-pill">Data ready</span></div>
+   <div class="u2-proj"><div><b>Record de-identifier</b><small>ACE-3-26B-A4B-preview · Template: PII de-identification</small></div><span class="u2-pill u2-pill-green">Tested on your cases</span></div>
+  </div>
+ </div>
+ <div class="u2-float">● endpoint ready · OpenAI-compatible</div>
+ <p class="u2-caption">Illustrative recreation of the PrivStudio Projects screen, with example data.</p>
 </div>
-
-<header class="site-header" id="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="../us/" aria-label="APMIC Home">
-      <img src="../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
-    </a>
-    <nav class="main-nav" id="main-nav" aria-label="Main menu">
-      <ul class="nav-list">
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu nav-menu-wide">
-            <ul>
-              
-              <li><a href="../us/">
-                <span class="nav-menu-title">Overview</span>
-                <span class="nav-menu-desc">Run and fine-tune models, from data to API</span>
-              </a></li>
-              
-              <li><a href="../us/model-library/">
-                <span class="nav-menu-title">Model library</span>
-                <span class="nav-menu-desc">Open models and the ACE family, ready to call</span>
-              </a></li>
-              
-              <li><a href="../us/#how">
-                <span class="nav-menu-title">How it works</span>
-                <span class="nav-menu-desc">Four steps, guided on your first run</span>
-              </a></li>
-              
-              <li><a href="../us/#templates">
-                <span class="nav-menu-title">Fine-tuning templates</span>
-                <span class="nav-menu-desc">Pick the task, not hyperparameters</span>
-              </a></li>
-              
-              <li><a href="../us/#api">
-                <span class="nav-menu-title">API</span>
-                <span class="nav-menu-desc">OpenAI-compatible, with keys and usage</span>
-              </a></li>
-              
-              <li><a href="../us/#deploy">
-                <span class="nav-menu-title">Where it runs</span>
-                <span class="nav-menu-desc">Online, private cloud or your own machine</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">Solutions <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../us/startups/">
-                <span class="nav-menu-title">Vertical AI startups</span>
-                <span class="nav-menu-desc">Small tuned models you can prove and deploy</span>
-              </a></li>
-              
-              <li><a href="../us/integrators/">
-                <span class="nav-menu-title">System integrators</span>
-                <span class="nav-menu-desc">Tuned models for the private AI you deliver</span>
-              </a></li>
-              
-              <li><a href="../us/#use-cases">
-                <span class="nav-menu-title">Use cases</span>
-                <span class="nav-menu-desc">Legal, health, finance and more</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">Results <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../us/#results">
-                <span class="nav-menu-title">Before and after</span>
-                <span class="nav-menu-desc">Same test set, base model against tuned model</span>
-              </a></li>
-              
-              <li><a href="../us/customers/">
-                <span class="nav-menu-title">Customer stories</span>
-                <span class="nav-menu-desc">Deployments and measured results</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">Docs <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../us/help-center/privtuner-quickstart/">
-                <span class="nav-menu-title">Quickstart</span>
-                <span class="nav-menu-desc">Your first fine-tuned model, step by step</span>
-              </a></li>
-              
-              <li><a href="https://privtuner.apmic.ai/tour?lang=en" target="_blank" rel="noopener">
-                <span class="nav-menu-title">Product tour</span>
-                <span class="nav-menu-desc">Try the full workflow without signing in</span>
-              </a></li>
-              
-              <li><a href="../us/#faq">
-                <span class="nav-menu-title">FAQ</span>
-                <span class="nav-menu-desc">Data, cost and the OpenAI SDK</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">Company <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../us/about-us/">
-                <span class="nav-menu-title">About APMIC</span>
-                <span class="nav-menu-desc">Company, offices and investors</span>
-              </a></li>
-              
-              <li><a href="../us/trust/">
-                <span class="nav-menu-title">Trust center</span>
-                <span class="nav-menu-desc">Certifications and security</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-      </ul>
-      <div class="nav-actions">
-        <details class="lang-menu"><summary class="lang-switch" aria-label="Choose region and language: Global (English)"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>Global (English)</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../us/" hreflang="en" lang="en" aria-current="true">Global (English)</a></li><li><a href="../jp/" hreflang="ja" lang="ja">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
-        
-        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up</a>
-        
-        <a class="btn btn-primary btn-sm" href="../us/contact-us/">Contact Sales</a>
-      </div>
-    </nav>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
-      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-    </button>
-  </div>
-</header>
-
-<main id="main">
-
-
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow">PRIVTUNER · FOR AI BUILDERS</span>
-      <h1>Build a dedicated AI brain<br><em>for every customer.</em></h1>
-      <div class="lead"><p>Whether you ship a vertical AI product or deliver AI projects, tune a model on each customer's data, prove it on an exam built from their own work, and run it where their data has to stay.</p></div>
-      
-<div class="hero-actions">
-  <a class="btn btn-primary" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up and start <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="btn btn-ghost" href="../us/contact-us/">Talk to our team</a>
-</div>
-
-      
-      <ul class="hero-points">
-        <li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> No ML team required</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> Before-and-after score on each customer's exam</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> Online, your private cloud or on-prem</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> ISO/IEC 42001 · 27001 · 27701</li><li><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg> SOC 2 Type I &amp; II</li>
-      </ul>
-      
-    </div>
-    
-    <div class="hero-media"><img src="../media/import/d13c3d_11392d7635f64de8b305cde5badfac58.webp" alt="" fetchpriority="high"></div>
-    
-  </div>
-</section>
-<section class="section section-soft" id="builders">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">WHO IT IS FOR</span>
-  <h2>Two ways teams use PrivTuner</h2>
-  <div class="lead"><p>You know your customers and their work. PrivTuner gives you the stack to turn each customer's data into a model you can prove and deploy.</p></div>
-</div>
-
-    <div class="grid cols-2">
-      <a class="card reveal" href="../us/startups/">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 114 0v2h4v4h2a2 2 0 110 4h-2v5h-5v-2a2 2 0 10-4 0v2H4v-5h2a2 2 0 100-4H4V6h6V4z"/></svg></div>
-        <span class="card-tag">AI STARTUPS</span>
-        <h3>Build it into your product</h3>
-        <p>Give each customer a model tuned on their own documents, at a fraction of the cost of running a frontier model on every call. Show them the score before you ship.</p>
-        <span class="text-link">Learn more <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="card reveal" href="../us/integrators/">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
-        <span class="card-tag">SYSTEM INTEGRATORS</span>
-        <h3>Deliver it with every project</h3>
-        <p>Bring a model tuned on the customer's data to each private AI project, running on the hardware you install, including air-gapped sites.</p>
-        <span class="text-link">Learn more <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-    </div>
-    
-  </div>
-</section>
-<section class="section section-light richtext wide" id="models">
-  <div class="container">
-    
-    <div class="section-head reveal">
-      <span class="eyebrow">INFERENCE</span>
-      <h2>13 models you can call right after you sign up</h2>
-    </div>
-    
-    <div class="prose reveal">
-      <p>No fine-tuning required to begin. Create an API key and call open models and APMIC's ACE family through the OpenAI-compatible API. When you need a model that knows your business, fine-tune one on the same platform.</p><table><thead><tr><th>Model</th><th>Model ID for the API</th><th>Notes</th></tr></thead><tbody><tr><td colspan="3"><strong>Open models</strong></td></tr><tr><td>Muse-Spark-Open-816B-A42B-NVFP4</td><td><code>muse-spark-open-816b-a42b-nvfp4</code></td><td>816B (42B active), NVFP4 quantized</td></tr><tr><td>Kimi-K3.1-Pro-NVFP4</td><td><code>kimi-k3.1-pro-nvfp4</code></td><td>NVFP4 quantized</td></tr><tr><td>Kimi-K3-NVFP4</td><td><code>kimi-k3-nvfp4</code></td><td>NVFP4 quantized</td></tr><tr><td>gemma-4-31B-it</td><td><code>gemma-4-31b-it</code></td><td>31B</td></tr><tr><td>gemma-4-26B-A4B-it</td><td><code>gemma-4-26b-a4b-it</code></td><td>26B (4B active)</td></tr><tr><td>gemma-4-E4B-it</td><td><code>gemma-4-e4b-it</code></td><td>E4B, for edge use and quick trials</td></tr><tr><td colspan="3"><strong>ACE models by APMIC</strong></td></tr><tr><td>ACE-3-26B-A4B-preview</td><td><code>ace-3-26b-a4b-preview</code></td><td>ACE-3 preview, 26B (4B active)</td></tr><tr><td>ACE-2-2602</td><td><code>ace-2-2602</code></td><td>ACE-2</td></tr><tr><td>Ace1-24B-2604</td><td><code>ace1-24b-2604</code></td><td>ACE-1, 24B</td></tr><tr><td>Ace1-24B-NVFP4</td><td><code>ace1-24b-nvfp4</code></td><td>ACE-1, 24B, NVFP4 quantized</td></tr><tr><td>ACE-12B-VC-it-0308</td><td><code>ace-12b-vc-it-0308</code></td><td>ACE, 12B</td></tr><tr><td>ACE-Security</td><td><code>ace-c-jjnet</code></td><td>Security-domain model</td></tr><tr><td>APMIC-bank-preview</td><td><code>apmic-bank-preview</code></td><td>Banking-domain model, preview</td></tr></tbody></table><p><small>Availability as of November 15, 2026. The live list for your account is at <code>GET /api/v1/models</code>.</small></p>
-      
-    </div>
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up and get an API key <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="btn btn-outline" href="../us/model-library/">Browse the model library</a>
-</div>
-
-  </div>
+ </div>
 </section>
 
-<section class="section section-soft" id="how">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">HOW IT WORKS</span>
-  <h2>Four steps from data to a model you can call</h2>
-  <div class="lead"><p>The same four steps appear in the product. Beginner mode walks you through them on your first run.</p></div>
-</div>
-
-    <div class="steps cols-4 grid">
-      
-      <div class="step reveal"><h3>Set up training</h3><p>Create a project, upload a dataset or generate one, and choose what you want the model to learn.</p></div>
-      
-      <div class="step reveal"><h3>Training</h3><p>Click Start training. Watch progress and the loss curve; no hyperparameters to hand-tune.</p></div>
-      
-      <div class="step reveal"><h3>Evaluation</h3><p>Build an exam from your own material and compare the base model with the tuned one, side by side.</p></div>
-      
-      <div class="step reveal"><h3>Bring online and try</h3><p>Deploy the tuned model, chat with it in the browser and call it from your code.</p></div>
-      
-    </div>
-    
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="https://privtuner.apmic.ai/tour?lang=en" target="_blank" rel="noopener">Try the full workflow without signing in <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  
-</div>
-
+<!-- MODELS -->
+<section class="u2-sec u2-sec-soft u2-models-sec" id="models">
+ <div class="container">
+  <div class="u2-models-head">
+   <div><p class="u2-kicker">Model library</p><h2 class="u2-h2">Start from leading open models and APMIC’s ACE family</h2></div>
+   <div><p class="u2-sub">Ready to call on one OpenAI-compatible API as soon as you sign up. Pick the one that fits your task, then make it yours.</p>
+    <div class="u2-actions"><a class="u2-btn u2-btn-dark" href="model-library/">Browse models →</a></div></div>
   </div>
+ </div>
+ <div class="u2-carousel" aria-roledescription="carousel" aria-label="Models you can call after sign-up" tabindex="0">
+  <div class="u2-mc-stage"><a class="u2-mc" href="model-library/#serverless" data-i="0" aria-label="Kimi K3.1 Pro by Moonshot AI">
+ <span class="u2-mc-logo u2-mc-moonshot" title="Moonshot AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1.053 16.91 9.538 2.55a21 20.981 0 0 0 .06 2.031l5.956 1.592a12 11.99 0 0 1-15.554-6.172m-1.02-5.79 11.352 3.035a21 20.981 0 0 0-.469 2.01l10.817 2.89a12 11.99 0 0 1-1.845 2.004L.658 15.918a12 11.99 0 0 1-.625-4.796m1.593-5.146L13.573 9.17a21 20.981 0 0 0-1.01 1.874l11.297 3.02a21 20.981 0 0 1-.67 2.362l-11.55-3.087L.125 10.26a12 11.99 0 0 1 1.499-4.285ZM6.067 1.58l11.285 3.016a21 20.981 0 0 0-1.688 1.719l7.824 2.091a21 20.981 0 0 1 .513 2.664L2.107 5.218a12 11.99 0 0 1 3.96-3.638M21.68 4.866 7.222 1.003A12 11.99 0 0 1 21.68 4.866"/></svg></span>
+ <span class="u2-mc-body"><b>Kimi K3.1 Pro</b><small>Moonshot AI · <code>kimi-k3.1-pro-nvfp4</code></small><span class="u2-mc-price">$2.00/M input · $10.00/M output</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="1" aria-label="Gemma 4 31B by Google">
+ <span class="u2-mc-logo u2-mc-google" title="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></span>
+ <span class="u2-mc-body"><b>Gemma 4 31B</b><small>Google · <code>gemma-4-31b-it</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="2" aria-label="ACE-3 26B A4B preview by APMIC">
+ <span class="u2-mc-logo u2-mc-apmic" title="APMIC"><img src="../static/img/favicon-logo-black.png" alt="APMIC" width="28" height="28"></span>
+ <span class="u2-mc-body"><b>ACE-3 26B A4B preview</b><small>APMIC · <code>ace-3-26b-a4b-preview</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="3" aria-label="Muse Spark Open 816B by Meta">
+ <span class="u2-mc-logo u2-mc-meta" title="Meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span>
+ <span class="u2-mc-body"><b>Muse Spark Open 816B</b><small>Meta · <code>muse-spark-open-816b-a42b-nvfp4</code></small><span class="u2-mc-price">$1.25/M input · $4.25/M output</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="4" aria-label="Gemma 4 26B A4B by Google">
+ <span class="u2-mc-logo u2-mc-google" title="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></span>
+ <span class="u2-mc-body"><b>Gemma 4 26B A4B</b><small>Google · <code>gemma-4-26b-a4b-it</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="5" aria-label="Kimi K3 by Moonshot AI">
+ <span class="u2-mc-logo u2-mc-moonshot" title="Moonshot AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1.053 16.91 9.538 2.55a21 20.981 0 0 0 .06 2.031l5.956 1.592a12 11.99 0 0 1-15.554-6.172m-1.02-5.79 11.352 3.035a21 20.981 0 0 0-.469 2.01l10.817 2.89a12 11.99 0 0 1-1.845 2.004L.658 15.918a12 11.99 0 0 1-.625-4.796m1.593-5.146L13.573 9.17a21 20.981 0 0 0-1.01 1.874l11.297 3.02a21 20.981 0 0 1-.67 2.362l-11.55-3.087L.125 10.26a12 11.99 0 0 1 1.499-4.285ZM6.067 1.58l11.285 3.016a21 20.981 0 0 0-1.688 1.719l7.824 2.091a21 20.981 0 0 1 .513 2.664L2.107 5.218a12 11.99 0 0 1 3.96-3.638M21.68 4.866 7.222 1.003A12 11.99 0 0 1 21.68 4.866"/></svg></span>
+ <span class="u2-mc-body"><b>Kimi K3</b><small>Moonshot AI · <code>kimi-k3-nvfp4</code></small><span class="u2-mc-price">$3.00/M input · $15.00/M output</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="6" aria-label="ACE-2 2602 by APMIC">
+ <span class="u2-mc-logo u2-mc-apmic" title="APMIC"><img src="../static/img/favicon-logo-black.png" alt="APMIC" width="28" height="28"></span>
+ <span class="u2-mc-body"><b>ACE-2 2602</b><small>APMIC · <code>ace-2-2602</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="7" aria-label="Gemma 4 E4B by Google">
+ <span class="u2-mc-logo u2-mc-google" title="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></span>
+ <span class="u2-mc-body"><b>Gemma 4 E4B</b><small>Google · <code>gemma-4-e4b-it</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="8" aria-label="ACE-1 24B 2604 by APMIC">
+ <span class="u2-mc-logo u2-mc-apmic" title="APMIC"><img src="../static/img/favicon-logo-black.png" alt="APMIC" width="28" height="28"></span>
+ <span class="u2-mc-body"><b>ACE-1 24B 2604</b><small>APMIC · <code>ace1-24b-2604</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="9" aria-label="ACE-1 24B NVFP4 by APMIC">
+ <span class="u2-mc-logo u2-mc-apmic" title="APMIC"><img src="../static/img/favicon-logo-black.png" alt="APMIC" width="28" height="28"></span>
+ <span class="u2-mc-body"><b>ACE-1 24B NVFP4</b><small>APMIC · <code>ace1-24b-nvfp4</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a><a class="u2-mc" href="model-library/#serverless" data-i="10" aria-label="ACE 12B VC by APMIC">
+ <span class="u2-mc-logo u2-mc-apmic" title="APMIC"><img src="../static/img/favicon-logo-black.png" alt="APMIC" width="28" height="28"></span>
+ <span class="u2-mc-body"><b>ACE 12B VC</b><small>APMIC · <code>ace-12b-vc-it-0308</code></small><span class="u2-mc-price">Price shown after sign-up</span></span>
+ <span class="u2-mc-chip">Serverless</span>
+</a></div>
+  <div class="u2-mc-nav">
+   <button type="button" class="u2-mc-btn" data-dir="-1" aria-label="Previous model">←</button>
+   <span class="u2-mc-bar" aria-hidden="true"><i></i></span>
+   <button type="button" class="u2-mc-btn" data-dir="1" aria-label="Next model">→</button>
+  </div>
+ </div>
 </section>
 
-<section class="section section-light" id="templates">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">FINE-TUNING TEMPLATES</span>
-  <h2>Pick what the model should learn, not hyperparameters</h2>
-  <div class="lead"><p>Each fine-tuning template is a tested set of training settings for one kind of task. Most customer projects start with the first three: extraction, de-identification and decisions.</p></div>
-</div>
-
-    <div class="grid cols-3">
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-        
-        <h3>Summarize and extract</h3>
-        <p>Pull dates, providers, diagnoses or claim fields out of long records into a fixed format, page by page.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-        
-        <h3>PII de-identification</h3>
-        <p>Masks names, addresses, phone numbers, ID and account numbers, and leaves the rest of the text unchanged.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></svg></div>
-        
-        <h3>Decision model</h3>
-        <p>Reads a document or situation and picks one option: routing, triage, intent classification and review decisions. Fast and easy to parse.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13M9 7h6"/></svg></div>
-        
-        <h3>Domain knowledge Q&amp;A</h3>
-        <p>Learns your domain from Q&amp;A made out of your documents, with part of the data held back to catch memorization.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1h-7l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
-        
-        <h3>Customer service assistant</h3>
-        <p>Learns the tone and steps of your support team from real conversations, and keeps its general knowledge.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800L11 3z"/><path d="M18.500 15l.800 2.200 2.200.800-2.200.800-.800 2.200-.800-2.200-2.200-.800 2.200-.800.800-2.200z"/></svg></div>
-        
-        <h3>Writing style</h3>
-        <p>Learns a specific voice for consistent drafts, letters and summaries.</p>
-        
-      </div>
-      
+<!-- WHY FINE-TUNE -->
+<section class="u2-sec">
+ <div class="container">
+  <p class="u2-kicker">Why teams fine-tune</p>
+  <h2 class="u2-h2">Prompting gets you most of the way.<br><span class="u2-muted">Fine-tuning closes the gap.</span></h2>
+  <div class="u2-pains">
+   <article class="u2-pain-card u2-pc-blue">
+    <div class="u2-scene u2-chat" aria-label="The same question gets three differently formatted answers">
+     <span class="u2-bub u2-bub-me">Which team handles this ticket?</span>
+     <span class="u2-bub u2-bub-bot"><code>{"category": "billing"}</code></span>
+     <span class="u2-bub u2-bub-bot u2-warn">Category: Billing</span>
+     <span class="u2-bub u2-bub-bot u2-bad">Sounds like a billing issue…</span>
     </div>
-    
-  </div>
-</section>
-<section class="section section-soft" id="results">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">EVALUATION</span>
-  <h2>Prove it before you switch</h2>
-  <div class="lead"><p>Lock the exam first, then measure every model against it. Build the exam from each customer's own reviewed work, and compare the model you call today with the tuned one on the same questions. These are results from APMIC's own engagements and published models.</p></div>
-</div>
-
-    <div class="stats grid cols-4">
-      
-      <div class="stat reveal">
-        <div class="stat-value">60% → 78%</div>
-        <div class="stat-label">Credit Q&amp;A accuracy</div>
-        <div class="stat-note">Credit-domain model for a bank, fixed evaluation set</div>
-      </div>
-      
-      <div class="stat reveal">
-        <div class="stat-value">~40% → ~70%</div>
-        <div class="stat-label">Regulatory inquiry accuracy</div>
-        <div class="stat-note">Ministry petition model, with about 95% retrieval hit rate</div>
-      </div>
-      
-      <div class="stat reveal">
-        <div class="stat-value">68% → 79%</div>
-        <div class="stat-label">National legal exam accuracy</div>
-        <div class="stat-note">31B legal model after continual pre-training, against the same-size base model</div>
-      </div>
-      
-      <div class="stat reveal">
-        <div class="stat-value">62.5% → 95.8%</div>
-        <div class="stat-label">PII detection</div>
-        <div class="stat-note">Next-generation privacy filter against the original open model; false positives down from 0.38 to 0.05 per item</div>
-      </div>
-      
+    <div class="u2-pc-text">
+     <span class="u2-pc-tag">01 · Inconsistent output</span>
+     <h3>Same request. Three different answers.</h3>
+     <p>The format drifts between answers, and the systems downstream break.</p>
+     <p class="u2-pc-fix">Fine-tuning teaches it the exact format you need.</p>
     </div>
-    
-
+   </article>
+   <article class="u2-pain-card u2-pc-violet">
+    <div class="u2-scene u2-chat" aria-label="A general model does not understand internal terms">
+     <span class="u2-bub u2-bub-me">Escalate the <mark>RMA</mark> to <mark>L2</mark> under the <mark>tier-B SLA</mark>.</span>
+     <span class="u2-bub u2-bub-bot u2-bad">What does tier-B mean here?</span>
+    </div>
+    <div class="u2-pc-text">
+     <span class="u2-pc-tag">02 · Your vocabulary</span>
+     <h3>Your terms mean nothing to a general model.</h3>
+     <p>Domain terms, internal categories and house rules it has never seen.</p>
+     <p class="u2-pc-fix">Fine-tuning teaches it your language.</p>
+    </div>
+   </article>
+   <article class="u2-pain-card u2-pc-amber">
+    <div class="u2-scene u2-cost" aria-label="Every small task is sent to a large general model">
+     <div class="u2-tix"><span>ticket</span><span>ticket</span><span>ticket</span><span>ticket</span></div>
+     <span class="u2-cost-arrow">every single call →</span>
+     <span class="u2-big">Large general model</span>
+    </div>
+    <div class="u2-pc-text">
+     <span class="u2-pc-tag">03 · Cost at volume</span>
+     <h3>A giant model, paid for every small job.</h3>
+     <p>One narrow task, sent to a large general model again and again.</p>
+     <p class="u2-pc-fix">Fine-tuning gives you a small model sized to the job.</p>
+    </div>
+   </article>
+   <article class="u2-pain-card u2-pc-teal">
+    <div class="u2-scene u2-vault" aria-label="Your files stay inside your environment, not sent to a third-party API">
+     <div class="u2-vault-box"><span>tickets.csv</span><span>contracts/</span><b>your model</b></div>
+     <span class="u2-vault-x">Third-party API</span>
+    </div>
+    <div class="u2-pc-text">
+     <span class="u2-pc-tag">04 · Data constraints</span>
+     <h3>Some data can’t leave the building.</h3>
+     <p>Sensitive examples need to stay in an environment you control.</p>
+     <p class="u2-pc-fix">Train and run where your data already lives.</p>
+    </div>
+   </article>
   </div>
+  <div class="u2-note"><p>Not every task needs fine-tuning. If a good prompt or retrieval already meets your bar, we’ll tell you.</p><a class="u2-link" href="contact-us/">Check if your task fits →</a></div>
+ </div>
 </section>
 
-<section class="section section-light" id="api">
-  <div class="container container-narrow">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">FOR DEVELOPERS</span>
-  <h2>Once deployed, call it in a few lines</h2>
-  <div class="lead"><p>The API is OpenAI-compatible. Use the official OpenAI SDK and point it at PrivTuner.</p></div>
-</div>
+<!-- WHO -->
+<section class="u2-sec u2-sec-soft">
+ <div class="container">
+  <p class="u2-kicker">Who it’s for</p>
+  <h2 class="u2-h2 u2-h2-line">You know what a good answer looks like.<br><span class="u2-muted">That’s enough to start.</span></h2>
+  <div class="u2-who">
+   <a class="u2-card u2-who-card" href="startups/">
+    <span class="u2-tag">Startups and SMEs</span>
+    <h3>Ship a reliable AI feature without hiring an ML team</h3>
+    <ul class="u2-checks u2-checks-col"><li>Start from examples you already have</li><li>An APMIC engineer guides your first model</li><li>Usage-based pricing that grows with you</li></ul>
+    <span class="u2-link">For vertical AI startups →</span>
+   </a>
+   <a class="u2-card u2-who-card u2-who-alt" href="integrators/">
+    <span class="u2-tag u2-tag-violet">Consultancies and integrators</span>
+    <h3>Add specialized models to your client offering</h3>
+    <ul class="u2-checks u2-checks-col"><li>One workflow you can repeat across clients</li><li>Hosted for pilots, on-prem for regulated clients</li><li>Hand over each model with its own evaluation</li></ul>
+    <span class="u2-link">For system integrators →</span>
+   </a>
+  </div>
+ </div>
+</section>
 
-    
-    <div class="code-card reveal">
-      <div class="code-bar"><span>Python</span><em>OpenAI-compatible</em></div>
-      <pre><code>from openai import OpenAI
+<!-- HOW IT WORKS -->
+<section class="u2-sec" id="how">
+ <div class="container">
+  <p class="u2-kicker">How it works</p>
+  <h2 class="u2-h2 u2-h2-line">From your examples<br><span class="u2-muted">to a model you can call.</span></h2>
+  <div class="u2-flow" data-flow>
+   <ol class="u2-flow-steps" role="tablist" aria-label="The four steps">
+    <li><button type="button" role="tab" aria-selected="true" aria-controls="flow-1" data-step="0"><span class="u2-flow-n">1</span><span class="u2-flow-t"><b>Bring your examples</b><small>Upload a dataset, or generate a first draft from your documents and review it.</small></span><span class="u2-flow-bar" aria-hidden="true"><i></i></span></button></li>
+    <li><button type="button" role="tab" aria-selected="false" aria-controls="flow-2" data-step="1"><span class="u2-flow-n">2</span><span class="u2-flow-t"><b>Pick a tested template</b><small>Choose the task. The template carries the training settings.</small></span><span class="u2-flow-bar" aria-hidden="true"><i></i></span></button></li>
+    <li><button type="button" role="tab" aria-selected="false" aria-controls="flow-3" data-step="2"><span class="u2-flow-n">3</span><span class="u2-flow-t"><b>Test on your own cases</b><small>Compare the base model and your tuned model on the same questions.</small></span><span class="u2-flow-bar" aria-hidden="true"><i></i></span></button></li>
+    <li><button type="button" role="tab" aria-selected="false" aria-controls="flow-4" data-step="3"><span class="u2-flow-n">4</span><span class="u2-flow-t"><b>Call it from your code</b><small>Deploy and call it through an OpenAI-compatible API.</small></span><span class="u2-flow-bar" aria-hidden="true"><i></i></span></button></li>
+   </ol>
+   <div class="u2-flow-stage">
+    <div class="u2-flow-win" aria-hidden="true"><i></i><i></i><i></i><span>ticket-router · example project</span></div>
+    <div class="u2-flow-panel is-on" id="flow-1" role="tabpanel">
+     <p class="u2-flow-cap">Your examples</p>
+     <div class="u2-ds">
+      <div class="u2-ds-head"><span>input</span><span>output</span></div>
+      <div class="u2-ds-row"><span>“Charged twice…”</span><b>billing</b></div>
+      <div class="u2-ds-row"><span>“Can’t log in…”</span><b>access</b></div>
+      <div class="u2-ds-row"><span>“Where’s my order…”</span><b>delivery</b></div>
+     </div>
+     <div class="u2-flow-chips"><span class="on">↑ Upload a dataset</span><span>✦ Generate from documents</span></div>
+    </div>
+    <div class="u2-flow-panel" id="flow-2" role="tabpanel" hidden>
+     <p class="u2-flow-cap">Choose the task</p>
+     <div class="u2-tpls"><span>Extract</span><span class="on">Decide</span><span>De-identify</span><span>Reply</span></div>
+     <p class="u2-flow-hint">✓ Settings included in the template</p>
+    </div>
+    <div class="u2-flow-panel" id="flow-3" role="tabpanel" hidden>
+     <p class="u2-flow-cap">Same questions, two models</p>
+     <div class="u2-ab">
+      <div class="u2-ab-head"><span>Your test case</span><span>Base</span><span>Tuned</span></div>
+      <div class="u2-ab-row"><span>“Charged twice…”</span><em>general</em><b>billing ✓</b></div>
+      <div class="u2-ab-row"><span>“Can’t log in…”</span><em>general</em><b>access ✓</b></div>
+      <div class="u2-ab-row"><span>“Where’s my order…”</span><em>shipping?</em><b>delivery ✓</b></div>
+     </div>
+    </div>
+    <div class="u2-flow-panel" id="flow-4" role="tabpanel" hidden>
+     <p class="u2-flow-cap">Your model, live</p>
+     <pre class="u2-flow-code"><code>reply = client.chat.completions.create(
+    model="ticket-router",
+    messages=[{"role": "user",
+               "content": "Charged twice…"}],
+)
+# → "billing"</code></pre>
+     <p class="u2-flow-live"><i></i>Endpoint live · OpenAI-compatible</p>
+    </div>
+    <p class="u2-flow-note">Illustrative example</p>
+   </div>
+  </div>
+  <div class="u2-note"><p>The hard part isn’t training. It’s the data and the test. In a guided trial, an APMIC engineer helps you shape your examples, choose a template and build the test.</p><a class="u2-link" href="contact-us/">Start with a guided trial →</a></div>
+ </div>
+</section>
+
+<!-- TEMPLATES (merged with use cases, 24 Dec) -->
+<section class="u2-sec u2-sec-soft" id="templates">
+ <div class="container">
+  <p class="u2-kicker">Fine-tuning templates</p>
+  <h2 class="u2-h2 u2-h2-line">Pick what the model should learn.<br><span class="u2-muted">The template handles the settings.</span></h2>
+  <div class="u2-task" data-tabs>
+   <div class="u2-task-tabs" role="tablist" aria-label="Templates">
+    <button type="button" role="tab" id="tt-1" aria-controls="tp-1" aria-selected="true"><b>Extract</b><small>Summarize and extract</small></button>
+    <button type="button" role="tab" id="tt-2" aria-controls="tp-2" aria-selected="false" tabindex="-1"><b>De-identify</b><small>PII de-identification</small></button>
+    <button type="button" role="tab" id="tt-3" aria-controls="tp-3" aria-selected="false" tabindex="-1"><b>Decide</b><small>Decision model</small></button>
+   </div>
+   <div class="u2-task-panel is-on" id="tp-1" role="tabpanel" aria-labelledby="tt-1">
+    <div class="u2-task-demo">
+     <div class="u2-task-in"><em>Input</em><p>“This Agreement may be terminated by either party with ninety (90) days’ written notice.”</p></div>
+     <span class="u2-task-arrow" aria-hidden="true">→</span>
+     <div class="u2-task-out u2-task-mono"><em>Output</em><p>{"clause": "termination",<br>&nbsp;"notice_days": 90,<br>&nbsp;"either_party": true}</p></div>
+    </div>
+    <div class="u2-task-info">
+     <p class="u2-task-what">Pull the same fields from contracts, claims or reports into a fixed structure.</p>
+     <p class="u2-task-why"><b>Why fine-tune?</b> Large models can do this. A small tuned model does it faster and cheaper when the volume is high.</p>
+     <p class="u2-task-where"><span>Where teams use it</span><i>Legal</i><i>Insurance claims</i><i>Financial services</i><i>Manufacturing</i></p>
+    </div>
+   </div>
+   <div class="u2-task-panel" id="tp-2" role="tabpanel" aria-labelledby="tt-2" hidden>
+    <div class="u2-task-demo">
+     <div class="u2-task-in"><em>Input</em><p>“Please call Anna Weber on +49&nbsp;30&nbsp;1234&nbsp;567 or email anna.weber@example.de.”</p></div>
+     <span class="u2-task-arrow" aria-hidden="true">→</span>
+     <div class="u2-task-out"><em>Output</em><p>“Please call <mark>[NAME]</mark> on <mark>[PHONE]</mark> or email <mark>[EMAIL]</mark>.”</p></div>
+    </div>
+    <div class="u2-task-info">
+     <p class="u2-task-what">Find and mask names, phone numbers, IDs and account numbers in free text before it is stored or shared.</p>
+     <p class="u2-task-why"><b>Why fine-tune?</b> General models miss local identifier formats. A small tuned model handles them at volume, close to your data.</p>
+     <p class="u2-task-where"><span>Where teams use it</span><i>Health</i><i>Financial services</i><i>Legal</i><i>Support logs</i></p>
+    </div>
+   </div>
+   <div class="u2-task-panel" id="tp-3" role="tabpanel" aria-labelledby="tt-3" hidden>
+    <div class="u2-task-demo">
+     <div class="u2-task-in"><em>Customer</em><p>“I’m happy with my current plan, but go on.”</p></div>
+     <span class="u2-task-arrow" aria-hidden="true">→</span>
+     <div class="u2-task-out"><em>Agent screen</em><p>“What would make a switch worth it for you?”</p></div>
+    </div>
+    <div class="u2-task-info">
+     <p class="u2-task-what">Read a situation and pick one approved option: routing, triage, intent or the next line for an agent.</p>
+     <p class="u2-task-why"><b>Why fine-tune?</b> A large model is too slow for a live conversation. A small decision model picks an approved option within seconds.</p>
+     <p class="u2-task-where"><span>Where teams use it</span><i>Contact centres</i><i>Claims triage</i><i>Ticket routing</i></p>
+    </div>
+   </div>
+   <p class="u2-task-note">Illustrative examples</p>
+  </div>
+  <div class="u2-task-more">
+   <a class="u2-link" href="help-center/privtuner-quickstart/#templates">8 more templates, including knowledge Q&amp;A, customer service chat and long documents →</a>
+   <a class="u2-link" href="customers/">See use cases and results →</a>
+  </div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section class="u2-dark" id="results">
+ <div class="container">
+  <p class="u2-kicker u2-kicker-dark">Before and after</p>
+  <h2 class="u2-h2">The same pipeline behind a top-ranked model</h2>
+  <p class="u2-dark-lead">ACE-3, a 26-billion-parameter model APMIC trained with this pipeline, ranked first on the combined score of the AIEC Taiwan Sovereign AI baseline evaluation in November 2026, ahead of every international model tested.</p>
+  <div class="u2-stats">
+   <div><b class="u2-shimmer-light">#1</b><span>ACE-3 in the AIEC evaluation, Nov 2026</span></div>
+   <div><b class="u2-shimmer-light">60→78%</b><span>Credit Q&amp;A accuracy for a bank, on a fixed evaluation set</span></div>
+   <div><b class="u2-shimmer-light">62.5→95.8%</b><span>PII detection, tuned model against the original open model</span></div>
+  </div>
+  <p class="u2-dark-note">Bank and PII figures come from expert-led projects that use the same pipeline. Every result is measured on a test set fixed before training.</p>
+  <div class="u2-actions"><a class="u2-btn u2-btn-light" href="contact-us/">Get results like these →</a><a class="u2-link u2-link-light" href="customers/">See use cases and results</a></div>
+ </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="u2-sec" id="deploy">
+ <div class="container">
+  <p class="u2-kicker">Deployment</p>
+  <h2 class="u2-h2">Start in the browser.<br><span class="u2-muted">Run it where your data has to stay.</span></h2>
+  <p class="u2-sub">Same workflow and the same API, wherever PrivStudio runs.</p>
+  <div class="u2-levels">
+   <article class="u2-card"><span class="u2-tag">Fastest</span><h3>Online</h3><p>Sign up and start. Nothing to install.</p><a class="u2-link" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up →</a></article>
+   <article class="u2-card"><span class="u2-tag u2-tag-teal">Private</span><h3>Your cloud account</h3><p>Keep datasets inside your own cloud.</p><a class="u2-link" href="contact-us/">Talk to us →</a></article>
+   <article class="u2-card"><span class="u2-tag u2-tag-violet">On-prem</span><h3>Your own hardware</h3><p>Install on servers you own, including air-gapped sites.</p><a class="u2-link" href="contact-us/">Talk to us →</a></article>
+  </div>
+  <p class="u2-certs"><a href="trust/">ISO/IEC 42001 · ISO/IEC 27001 · SOC 2 Type II →</a></p>
+ </div>
+</section>
+
+<!-- CODE -->
+<section class="u2-dark" id="api">
+ <div class="container u2-code-grid">
+  <div>
+   <p class="u2-kicker u2-kicker-dark">For your developers</p>
+   <h2 class="u2-h2">Call it in a few lines</h2>
+   <p class="u2-dark-lead">Point the OpenAI SDK at PrivStudio and set the model to your project alias.</p>
+   <div class="u2-actions"><a class="u2-btn u2-btn-light" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up for an API key</a><a class="u2-link u2-link-light" href="help-center/privtuner-quickstart/">Read the quickstart →</a></div>
+  </div>
+  <div class="u2-code">
+   <div class="u2-code-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="py">Python</button><button type="button" role="tab" aria-selected="false" data-tab="curl">cURL</button></div>
+<pre data-pane="py"><code>from openai import OpenAI
 
 client = OpenAI(
-    base_url=&quot;https://privtuner.apmic.ai/api/v1&quot;,
-    api_key=&quot;pt_...&quot;,  # create a key under &quot;API access&quot;
+    base_url="https://privtuner.apmic.ai/api/v1",
+    api_key="pt_...",
 )
 
 reply = client.chat.completions.create(
-    model=&quot;support-assistant&quot;,  # your project alias
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How long is the warranty?&quot;}],
+    model="ticket-router",  # your project alias
+    messages=[{"role": "user", "content": "I was charged twice."}],
 )
 print(reply.choices[0].message.content)</code></pre>
-    </div>
-    
-    
+<pre data-pane="curl" hidden><code>curl https://privtuner.apmic.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer pt_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "ticket-router",
+    "messages": [{"role": "user", "content": "I was charged twice."}]
+  }'</code></pre>
   </div>
+ </div>
 </section>
 
-<section class="section section-soft">
-  <div class="container">
-    
-<div class="section-head reveal">
-  
-  <h2>What the API covers</h2>
-  
-</div>
+<section class="u2-sec" id="faq"><div class="container u2-faq-grid">
+<div><p class="u2-kicker">FAQ</p><h2 class="u2-h2">Questions before you start</h2>
+<div class="u2-ask"><b>Still have questions?</b><p>Ask an engineer about your task, your data or your setup.</p><a class="u2-btn u2-btn-dark" href="contact-us/">Talk to an engineer</a></div></div>
+<div class="u2-faq"><details><summary>Do I need an ML team?</summary><p>No. You need someone who knows the task and can provide good examples. In a guided trial, our engineers help with the rest.</p></details><details><summary>How much data do I need?</summary><p>It depends on the task. In a guided trial we review your examples with you and tell you if you need more. No data yet? PrivStudio can generate a first draft from your documents for you to review.</p></details><details><summary>How do I know the tuned model is better?</summary><p>You build a test from your own cases and compare the base model and the tuned model on the same questions.</p></details><details><summary>Can I use it for client projects?</summary><p>Yes. Consultancies and integrators can run PrivStudio for client projects. <a href="integrators/">See the integrator program</a>.</p></details><details><summary>Who owns the data and the tuned model?</summary><p>Your datasets and tuned models belong to your account and are never used to train anyone else’s model. <a href="trust/">See the Trust center</a>.</p></details><details><summary>How much does it cost?</summary><p>Plans and pricing are shown inside PrivStudio after you sign up. For private-cloud or on-prem deployment, <a href="contact-us/">talk to our team</a>.</p></details></div>
+</div></section>
 
-    <div class="grid cols-3">
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1h-7l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
-        
-        <h3>Chat</h3>
-        <p>Streaming, structured output (JSON Schema) and tool calling.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-        
-        <h3>Embeddings and rerank</h3>
-        <p>Build retrieval over your knowledge base with data staying on the machine.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></svg></div>
-        
-        <h3>Decision models</h3>
-        <p>Give a situation and options; get the choice and a probability for each.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-        
-        <h3>PII redaction</h3>
-        <p>Detect and mask Taiwanese PII in text or whole files.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
-        
-        <h3>Batch inference</h3>
-        <p>Submit large jobs to run in the background and collect one result file.</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
-        
-        <h3>Keys and usage</h3>
-        <p>Calls and token usage are recorded per API key.</p>
-        
-      </div>
-      
-    </div>
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="../us/model-library/">Browse the model library: 10+ models ready for inference <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  
-</div>
-
-  </div>
-</section>
-
-<section class="section section-light" id="deploy">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">WHERE IT RUNS</span>
-  <h2>Start in the browser. Run it where your customers' data has to stay.</h2>
-  <div class="lead"><p>When a customer asks for a private deployment, the workflow and the API stay the same.</p></div>
-</div>
-
-    <div class="grid cols-3">
-      
-      <a class="card reveal" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg></div>
-        <span class="card-tag">FASTEST</span>
-        <h3>Sign up online</h3>
-        <p>Create an account at privtuner.apmic.ai and start your first project. Nothing to install.</p>
-        <span class="text-link">Learn more <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      
-      <a class="card reveal" href="../us/contact-us/">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
-        <span class="card-tag">PRIVATE</span>
-        <h3>Your private cloud</h3>
-        <p>Run PrivTuner inside your own cloud account when datasets have to stay in your environment.</p>
-        <span class="text-link">Learn more <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      
-      <a class="card reveal" href="../us/contact-us/">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
-        <span class="card-tag">ON-PREM</span>
-        <h3>Your own machine</h3>
-        <p>Install it on hardware you own, including air-gapped sites. On-prem deployment takes as little as 7 days.</p>
-        <span class="text-link">Learn more <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      
-    </div>
-    
-  </div>
-</section>
-
-<section class="section section-soft">
-  <div class="container">
-    <div class="split">
-      <div class="split-body reveal">
-        <span class="eyebrow">PROOF OF METHOD</span>
-        <h2>Why a small tuned model can beat a far larger one</h2>
-        <div class="prose"><p>Frontier models are strong generalists. They are weakest where the vocabulary, the rules and the paperwork are specific to you.</p><p>ACE-3, a 26-billion-parameter model we trained with this pipeline, ranked first on the national sovereign-AI benchmark run by Taiwan's AI Evaluation Center, ahead of every frontier model tested (data as of November 6, 2026). Read it as evidence of the method: tuned on the right data and measured on a fixed test, a small model can win on the work that matters to you — and cost far less to run.</p></div>
-        
-        
-
-      </div>
-      <div class="split-media reveal"><a href="../media/import/d13c3d_b75cfbcc17234965981112bd2f329ea3.webp" target="_blank" rel="noopener"><img src="../media/import/d13c3d_b75cfbcc17234965981112bd2f329ea3.webp" alt="" loading="lazy"></a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-light" id="use-cases">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">USE CASES</span>
-  <h2>Where teams start</h2>
-  <div class="lead"><p>Customer-specific documents, strict formats and data that cannot go just anywhere. This is where a small tuned model earns its place next to a frontier model.</p></div>
-</div>
-
-    <div class="grid cols-3">
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-        <span class="card-tag">LEGAL</span>
-        <h3>Legal</h3>
-        <p>Medical record review, chronologies with page citations, case-file extraction and document classification.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-        <span class="card-tag">HEALTH</span>
-        <h3>Health</h3>
-        <p>Clinical note summaries, medical coding support and de-identification before records leave the provider.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></svg></div>
-        <span class="card-tag">CLAIMS</span>
-        <h3>Insurance and claims</h3>
-        <p>Claim-file review, field extraction, triage and routing decisions at high volume.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
-        <span class="card-tag">FINANCE</span>
-        <h3>Financial services</h3>
-        <p>Field extraction from loan and account documents, credit Q&amp;A and compliance checks.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></div>
-        <span class="card-tag">MANUFACTURING</span>
-        <h3>Manufacturing</h3>
-        <p>Q&amp;A over plant documents and field extraction from inspection and claims records.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1h-7l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
-        <span class="card-tag">SUPPORT &amp; KNOWLEDGE</span>
-        <h3>Customer service and internal knowledge</h3>
-        <p>Assistants that follow each customer's tone and procedures, and answer from their own documents.</p>
-      </div>
-    </div>
-    
-  </div>
-</section>
-
-<section class="section section-soft richtext" id="compare">
-  <div class="container">
-    
-    <div class="section-head reveal">
-      <span class="eyebrow">COMPARE</span>
-      <h2>Three ways to build a dedicated model for each customer</h2>
-    </div>
-    
-    <div class="prose reveal">
-      <p>Most teams start on a frontier model API, and they should. PrivTuner is for the moment volume, cost or a customer's data rules make that hard.</p><table><thead><tr><th></th><th>Frontier model API</th><th>Hire an ML team</th><th>PrivTuner</th></tr></thead><tbody><tr><td><strong>Getting started</strong></td><td>Same day</td><td>Hiring, GPUs and tooling first</td><td>Same day, no training code</td></tr><tr><td><strong>Proof on your task</strong></td><td>You build the evaluation</td><td>You build the evaluation</td><td>Built-in exam, base model against tuned model</td></tr><tr><td><strong>Cost at volume</strong></td><td>A large model on every page</td><td>Salaries plus infrastructure</td><td>A small tuned model on the routine work</td></tr><tr><td><strong>Where it runs</strong></td><td>The provider's cloud</td><td>Wherever you build it</td><td>Online, your private cloud or on-prem, including air-gapped sites</td></tr><tr><td><strong>Know-how</strong></td><td>Stays with the provider</td><td>Stays with you</td><td>Stays with you: your data, your model, your exam</td></tr></tbody></table>
-      
-    </div>
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up and start <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  
-</div>
-
-  </div>
-</section>
-
-<section class="section section-light" id="partners">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">WORKING WITH US</span>
-  <h2>Your customers and your know-how. Our fine-tuning stack.</h2>
-  <div class="lead"><p>You keep the customer relationship, the domain know-how and the product or project. PrivTuner handles training, evaluation and deployment, so you do not have to build that stack yourself.</p></div>
-</div>
-
-    <div class="grid cols-3">
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
-        <h3>Show the score in the deal</h3>
-        <p>Tune on your data and compare before-and-after scores on a fixed exam. Hand your customer a number, not a demo.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
-        <h3>Deploy into your customer's environment</h3>
-        <p>Online, in a private cloud or on hardware they own. On-prem deployment takes as little as 7 days, with the same workflow and API.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 114 0v2h4v4h2a2 2 0 110 4h-2v5h-5v-2a2 2 0 10-4 0v2H4v-5h2a2 2 0 100-4H4V6h6V4z"/></svg></div>
-        <h3>Drop it into what you already built</h3>
-        <p>The API is OpenAI-compatible. Point your product or your customer's systems at the tuned model by changing the base URL and model name.</p>
-      </div>
-    </div>
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="../us/startups/">For AI startups <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="btn btn-outline" href="../us/integrators/">For system integrators</a>
-  <a class="btn btn-ghost" href="../us/contact-us/">Talk to our team</a>
-</div>
-
-  </div>
-</section>
-
-<section class="section section-soft" id="faq">
-  <div class="container">
-    
-<div class="section-head reveal">
-  
-  <h2>Questions before you sign up</h2>
-  
-</div>
-
-    <div class="faq">
-      
-      <details class="reveal"><summary>Do I need machine-learning experience?</summary><div class="faq-a"><p>No. If you know the task and can prepare examples, you can tune a model. Templates carry the training settings, and beginner mode guides your first run through four steps.</p></div></details>
-      
-      <details class="reveal"><summary>What data do I need?</summary><div class="faq-a"><p>A dataset in JSONL: chat conversations, instruction and response pairs, plain text, PII annotations or preference comparisons. If you have no data yet, generate a dataset with AI-assisted templates and review it before training.</p></div></details>
-      
-      <details class="reveal"><summary>How do I know the tuned model is better?</summary><div class="faq-a"><p>Build an exam and PrivTuner scores the base model and the tuned model on the same questions. It can exclude questions that overlap your training data, so the score is not just memory.</p></div></details>
-      
-      <details class="reveal"><summary>Can I use the OpenAI SDK?</summary><div class="faq-a"><p>Yes. Point the official OpenAI SDK at the PrivTuner API, use your API key and set the model to your project alias. Chat, embeddings and batch follow the OpenAI format.</p></div></details>
-      
-      <details class="reveal"><summary>Can we build a separate model for each of our customers?</summary><div class="faq-a"><p>Yes. Create a project for each customer, with its own dataset, exam and deployed model alias, and call each one through the same OpenAI-compatible API.</p></div></details>
-      
-      <details class="reveal"><summary>Can I deploy a tuned model into my customers&#x27; environments?</summary><div class="faq-a"><p>Yes. PrivTuner runs online, inside a private cloud account or on hardware your customer owns, including air-gapped sites. The workflow and the OpenAI-compatible API are the same in each. Talk to our team about private-cloud and on-prem deployment.</p></div></details>
-      
-      <details class="reveal"><summary>We already use a frontier model API. Why switch?</summary><div class="faq-a"><p>You do not have to switch everything. Many teams keep a frontier model for the hardest steps and move routine, high-volume work such as page-level extraction, classification and de-identification to a small tuned model. The built-in exam shows whether the tuned model holds up on your task before you change anything in production.</p></div></details>
-      
-      <details class="reveal"><summary>Is my data used to train other customers&#x27; models?</summary><div class="faq-a"><p>No. Your datasets and tuned models belong to your account and are never used to train anyone else's model.</p></div></details>
-      
-      <details class="reveal"><summary>How much does it cost?</summary><div class="faq-a"><p>Plans and pricing are shown inside PrivTuner after you sign up. For private-cloud or on-prem deployment, talk to our team.</p></div></details>
-      
-    </div>
-    
-  </div>
-</section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need machine\u002Dlearning experience?","acceptedAnswer":{"@type":"Answer","text":"No. If you know the task and can prepare examples, you can tune a model. Templates carry the training settings, and beginner mode guides your first run through four steps."}},{"@type":"Question","name":"What data do I need?","acceptedAnswer":{"@type":"Answer","text":"A dataset in JSONL: chat conversations, instruction and response pairs, plain text, PII annotations or preference comparisons. If you have no data yet, generate a dataset with AI\u002Dassisted templates and review it before training."}},{"@type":"Question","name":"How do I know the tuned model is better?","acceptedAnswer":{"@type":"Answer","text":"Build an exam and PrivTuner scores the base model and the tuned model on the same questions. It can exclude questions that overlap your training data, so the score is not just memory."}},{"@type":"Question","name":"Can I use the OpenAI SDK?","acceptedAnswer":{"@type":"Answer","text":"Yes. Point the official OpenAI SDK at the PrivTuner API, use your API key and set the model to your project alias. Chat, embeddings and batch follow the OpenAI format."}},{"@type":"Question","name":"Can we build a separate model for each of our customers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Create a project for each customer, with its own dataset, exam and deployed model alias, and call each one through the same OpenAI\u002Dcompatible API."}},{"@type":"Question","name":"Can I deploy a tuned model into my customers\u0027 environments?","acceptedAnswer":{"@type":"Answer","text":"Yes. PrivTuner runs online, inside a private cloud account or on hardware your customer owns, including air\u002Dgapped sites. The workflow and the OpenAI\u002Dcompatible API are the same in each. Talk to our team about private\u002Dcloud and on\u002Dprem deployment."}},{"@type":"Question","name":"We already use a frontier model API. Why switch?","acceptedAnswer":{"@type":"Answer","text":"You do not have to switch everything. Many teams keep a frontier model for the hardest steps and move routine, high\u002Dvolume work such as page\u002Dlevel extraction, classification and de\u002Didentification to a small tuned model. The built\u002Din exam shows whether the tuned model holds up on your task before you change anything in production."}},{"@type":"Question","name":"Is my data used to train other customers\u0027 models?","acceptedAnswer":{"@type":"Answer","text":"No. Your datasets and tuned models belong to your account and are never used to train anyone else\u0027s model."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Plans and pricing are shown inside PrivTuner after you sign up. For private\u002Dcloud or on\u002Dprem deployment, talk to our team."}}]}</script>
-
-<section class="section section-soft">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">TRUST &amp; COMPLIANCE</span>
-  <h2>Independently audited</h2>
-  <div class="lead"><p>ISO/IEC 42001 for AI management, ISO/IEC 27001 and 27701 for security and privacy, and a SOC 2 Type II report. We support GDPR and CCPA compliance and provide a Data Processing Addendum. The SOC 2 report is available on request.</p></div>
-</div>
-
-    <div class="logos logos-cert reveal" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
-      
-      <div class="logo-cell" title="ISO/IEC 42001:2023">
-        <img src="../media/import/d13c3d_d9058f56561849b795f313dabc927548.webp" alt="ISO/IEC 42001:2023" loading="lazy">
-        <span>ISO/IEC 42001:2023 AI management system</span>
-      </div>
-      
-      <div class="logo-cell" title="ISO/IEC 27001:2022">
-        <img src="../media/import/d13c3d_dcc02ab1e9a4455fbbb5060f7138fe58.webp" alt="ISO/IEC 27001:2022" loading="lazy">
-        <span>ISO/IEC 27001:2022 information security management</span>
-      </div>
-      
-      <div class="logo-cell" title="ISO/IEC 27701:2019">
-        <img src="../media/import/d13c3d_11496417bb554c90aa518cabcb19421b.webp" alt="ISO/IEC 27701:2019" loading="lazy">
-        <span>ISO/IEC 27701:2019 privacy information management</span>
-      </div>
-      
-      <div class="logo-cell" title="AICPA SOC 2">
-        <img src="../media/import/d13c3d_fc936e78e6554d90a49d522d3f98ee2e.webp" alt="AICPA SOC 2" loading="lazy">
-        <span>SOC 2 Type II</span>
-      </div>
-      
-      <div class="logo-cell" title="AIEC">
-        <img src="../media/import/d13c3d_f107a25e29004c8f81650fb2bd028c79.webp" alt="AIEC" loading="lazy">
-        <span>AIEC trustworthy LLM evaluation</span>
-      </div>
-      
-      <div class="logo-cell" title="NVIDIA Cloud Validated">
-        <img src="../media/import/d13c3d_43107466a37b4a2899dc291976e9b7b3.webp" alt="NVIDIA Cloud Validated" loading="lazy">
-        <span>NVIDIA Cloud Validated Partner</span>
-      </div>
-      
-      <div class="logo-cell" title="NVIDIA Inception">
-        <img src="../media/import/d13c3d_90ccc8e7a67e432b8078814c3ccdb6dc.webp" alt="NVIDIA Inception" loading="lazy">
-        <span>NVIDIA Inception Program</span>
-      </div>
-      
-      <div class="logo-cell" title="Google Developer Experts">
-        <img src="../media/import/d13c3d_0edce0bbb9ef4f1ebd555dd164416fe0.webp" alt="Google Developer Experts" loading="lazy">
-        <span>Google Developer Experts</span>
-      </div>
-      
-      <div class="logo-cell" title="Dell">
-        <img src="../media/import/d13c3d_c0d89b26245842eebaf6d77b6caf4074.webp" alt="Dell" loading="lazy">
-        <span>Dell AI ISV Partner</span>
-      </div>
-      
-      <div class="logo-cell" title="HPE">
-        <img src="../media/import/d13c3d_6f7014da4efa449db5a9a96a1418b924.webp" alt="HPE" loading="lazy">
-        <span>HPE AI ISV Partner</span>
-      </div>
-      
-    </div>
-    <p class="logos-note">* Logos are listed in alphabetical order.</p>
-    
-<div class="section-actions">
-  <a class="btn btn-primary" href="../us/trust/">Visit the trust center <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  
-</div>
-
-  </div>
-</section>
-
-<section class="section section-light" id="us">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">US PRESENCE</span>
-  <h2>On the ground in the United States</h2>
-  <div class="lead"><p>APMIC is headquartered in Taipei, with three US offices and a US general manager — an NVIDIA veteran — since August 2025.</p></div>
-</div>
-
-    <div class="grid cols-3">
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
-        <span class="card-tag">MOUNTAIN VIEW</span>
-        <h3>Northern California</h3>
-        <p>1916 Old Middlefield Way, Suite B</p><p>Mountain View, CA 94043</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
-        <span class="card-tag">PASADENA</span>
-        <h3>Southern California</h3>
-        <p>157 S Fair Oaks Ave, Suite 1168</p><p>Pasadena, CA 91105</p>
-        
-      </div>
-      
-      <div class="card reveal">
-        <div class="card-icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
-        <span class="card-tag">SCOTTSDALE</span>
-        <h3>Arizona</h3>
-        <p>4300 N Miller Rd, Suite 110-10</p><p>Scottsdale, AZ 85251</p>
-        
-      </div>
-      
-    </div>
-    
-  </div>
-</section>
-
-<section class="section section-soft">
-  <div class="container">
-    
-<div class="section-head reveal">
-  <span class="eyebrow">INVESTORS</span>
-  <h2>Backed by</h2>
-  <div class="lead"><p>US$13 million raised to date, led by AIPO with Trend Micro.</p></div>
-</div>
-
-    <div class="logos reveal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
-      
-      <div class="logo-cell" title="AIPO Fund">
-        <img src="../media/investors/aipo.png" alt="AIPO Fund" loading="lazy">
-        <span>AIPO Fund</span>
-      </div>
-      
-      <div class="logo-cell" title="Trend Micro">
-        <img src="../media/investors/trendmicro.png" alt="Trend Micro" loading="lazy">
-        <span>Trend Micro</span>
-      </div>
-      
-      <div class="logo-cell" title="PEGAVC">
-        <img src="../media/investors/hoding.png" alt="PEGAVC" loading="lazy">
-        <span>PEGAVC</span>
-      </div>
-      
-      <div class="logo-cell" title="Taishin Venture Capital">
-        <img src="../media/investors/taishin-vc.png" alt="Taishin Venture Capital" loading="lazy">
-        <span>Taishin Venture Capital</span>
-      </div>
-      
-      <div class="logo-cell" title="Taiwan Cooperative Venture Capital">
-        <img src="../media/investors/tcb-vc.png" alt="Taiwan Cooperative Venture Capital" loading="lazy">
-        <span>Taiwan Cooperative Venture Capital</span>
-      </div>
-      
-      <div class="logo-cell" title="JJNET">
-        <img src="../media/investors/jjnet.png" alt="JJNET" loading="lazy">
-        <span>JJNET</span>
-      </div>
-      
-      <div class="logo-cell" title="SYSTEX">
-        <img src="../media/investors/systex.png" alt="SYSTEX" loading="lazy">
-        <span>SYSTEX</span>
-      </div>
-      
-      <div class="logo-cell" title="Addin Ventures">
-        <img src="../media/investors/addin.png" alt="Addin Ventures" loading="lazy">
-        <span>Addin Ventures</span>
-      </div>
-      
-      <div class="logo-cell" title="Taiwan Leap Angel Venture">
-        <img src="../media/investors/twleap.png" alt="Taiwan Leap Angel Venture" loading="lazy">
-        <span>Taiwan Leap Angel Venture</span>
-      </div>
-      
-      <div class="logo-cell" title="Upstream Ventures">
-        <img src="../media/investors/upstream.svg" alt="Upstream Ventures" loading="lazy">
-        <span>Upstream Ventures</span>
-      </div>
-      
-    </div>
-    
-    
-  </div>
-</section>
-<section class="cta">
-  <div class="container reveal">
-    
-    <h2>Build your first customer's model</h2>
-    <div class="lead"><p>Create an account, run the four steps on one customer's documents and compare the tuned model with the one you call today.</p></div>
-    
-<div class="hero-actions">
-  <a class="btn btn-primary" href="https://privtuner.apmic.ai/?lang=en" target="_blank" rel="noopener">Sign up and start <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="btn btn-ghost" href="../us/contact-us/">Talk to sales</a>
-</div>
-
-  </div>
-</section>
-
+<section class="u2-cta"><div class="container"><h2>Bring one task.<br><span class="u2-shimmer-light">Leave with a tested model.</span></h2>
+<div class="u2-actions u2-center"><a class="u2-btn u2-btn-light" href="contact-us/">Request a guided trial</a><a class="u2-link u2-link-light" href="https://privtuner.apmic.ai/tour?lang=en" target="_blank" rel="noopener">Take the 3-minute tour →</a></div></div></section>
 
 </main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
-        <p>Own your AI. Control your intelligence.</p>
-        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
-        <div class="social">
-          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
-          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
-          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
-          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
-          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
-        </div>
-      </div>
-      <div class="footer-cols">
-        
-        <div class="footer-col">
-          <h3>Products</h3>
-          <ul>
-            <li><a href="../us/privtuner/">PrivTuner</a></li><li><a href="../us/model-library/">Model library</a></li>
-          </ul>
-        </div>
-        
-        <div class="footer-col">
-          <h3>Solutions</h3>
-          <ul>
-            <li><a href="../us/startups/">Vertical AI startups</a></li><li><a href="../us/integrators/">System integrators</a></li><li><a href="../us/#use-cases">Use cases</a></li><li><a href="../us/customers/">Customer stories</a></li>
-          </ul>
-        </div>
-        
-        <div class="footer-col">
-          <h3>Resources</h3>
-          <ul>
-            <li><a href="../us/help-center/privtuner-quickstart/">Quickstart</a></li><li><a href="../us/#faq">FAQ</a></li>
-          </ul>
-        </div>
-        
-        <div class="footer-col">
-          <h3>Company</h3>
-          <ul>
-            <li><a href="../us/about-us/">About us</a></li><li><a href="../us/trust/">Trust center</a></li><li><a href="../us/contact-us/">Contact us</a></li>
-          </ul>
-        </div>
-        
-      </div>
-      <div class="footer-news" id="newsletter">
-        <h3>Newsletter</h3>
-        <p>Monthly insights on enterprise-owned AI, fine-tuning and adoption.</p>
-        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
-          
-          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <label class="sr-only" for="sub-email">Email</label>
-          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
-          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
-      <p class="footer-legal">
-        <a href="../us/privacy-policy/">Privacy</a>
-        <a href="../us/terms-of-use/">Terms</a>
-        <a href="../us/information-security-policy/">Security Policy</a>
-      </p>
-    </div>
-  </div>
-</footer>
-<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-
+<footer class="site-footer"> <div class="container"> <div class="footer-top"> <div class="footer-brand"> <img src="../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy"> <p>Own your AI. Control your intelligence.</p> <p class="footer-company">Accelerate Private Machine Intelligence Company</p> <div class="social"> <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.7 1.7-1.7h1.5V3.2C16.4 3.1 15.5 3 14.5 3 12.2 3 10.5 4.4 10.5 7.2V10H8v3.5h2.5V21h3z"></path></svg></a> <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.9v1.7h.1c.4-.8 1.5-1.9 3.3-1.9 3.5 0 4.2 2.2 4.2 5.2V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.5-2.3 3.2V21H9V9z"></path></svg></a> <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3-5.2 3z"></path></svg></a> <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a> <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a> </div> </div> <div class="footer-cols"> <div class="footer-col"> <h3>Product</h3> <ul> <li><a href="./">PrivStudio</a></li><li><a href="model-library/">Model library</a></li><li><a href="#templates">Fine-tuning templates</a></li> </ul> </div> <div class="footer-col"> <h3>Solutions</h3> <ul> <li><a href="startups/">Vertical AI startups</a></li><li><a href="integrators/">System integrators</a></li><li><a href="customers/">Use cases &amp; results</a></li> </ul> </div> <div class="footer-col"> <h3>Resources</h3> <ul> <li><a href="help-center/privtuner-quickstart/">Quickstart</a></li><li><a href="#faq">FAQ</a></li> </ul> </div> <div class="footer-col"> <h3>Company</h3> <ul> <li><a href="about-us/">About APMIC</a></li><li><a href="trust/">Trust center</a></li><li><a href="contact-us/">Contact us</a></li> </ul> </div> </div> <div class="footer-news" id="newsletter"> <h3>Newsletter</h3> <p>Be the first to get insights on enterprise-owned AI, fine-tuning and adoption.</p> <form class="subscribe-form js-ajax" action="https://docs.google.com/forms/d/e/1FAIpQLSdMUtVrtysov2IHZJ_N0Pb5CwTw9eyvNXHp-OnDL2TxnWhKUA/formResponse" method="post" novalidate data-sending="Sending…" data-error="Something went wrong. Please try again later."> <input type="hidden" name="entry.1373903654" value="US-en"> <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"> <label class="sr-only" for="sub-name">Name</label> <input id="sub-name" class="sub-name" type="text" name="entry.666757054" placeholder="Name" required maxlength="80" autocomplete="name"> <label class="sr-only" for="sub-email">Email</label> <input id="sub-email" type="email" name="entry.560343405" maxlength="200" placeholder="name@company.com" required autocomplete="email"> <button class="btn btn-primary btn-sm" type="submit">Subscribe</button> <p class="form-msg" role="status" aria-live="polite" data-ok="Thanks for subscribing! Our newsletter will arrive in your inbox."></p> </form> </div> </div> <div class="footer-bottom"> <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p> <p class="footer-legal"> <a href="https://www.apmic.ai/en/privacy-policy/">Privacy</a> <a href="https://www.apmic.ai/en/terms-of-use/">Terms</a> <a href="https://www.apmic.ai/en/information-security-policy/">Security Policy</a> </p> </div> </div> </footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <script src="../static/js/site.js?v=8" defer></script>
-
 <script>
-/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
-(function () {
-  var en = document.documentElement.lang.indexOf('en') === 0;
-  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
-  document.addEventListener('submit', function (e) {
-    e.preventDefault(); e.stopImmediatePropagation();
-    var box = e.target.querySelector('.form-msg');
-    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
-  }, true);
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 (same shim as the other staging pages; remove when the form backend is live) */
+(function () { var en = document.documentElement.lang.indexOf('en') === 0; var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。'; document.addEventListener('submit', function (e) { if (/docs\.google\.com\/forms\//.test(e.target.getAttribute('action') || '')) return; e.preventDefault(); e.stopImmediatePropagation(); var box = e.target.querySelector('.form-msg'); if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); } }, true); })();
+</script>
+<script>
+(function(){
+  var words=["routing support tickets","extracting contract fields","masking personal data","drafting on-brand replies"],i=0,el=document.getElementById("u2-word");
+  if(el&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove("is-in");void el.offsetWidth;el.classList.add("is-in");},2400);}
+  document.querySelectorAll("[data-tabs]").forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll("[role=tab]"));
+    function sel(i,focus){tabs.forEach(function(t,k){var on=k===i,p=document.getElementById(t.getAttribute("aria-controls"));t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("is-on",on);});if(focus)tabs[i].focus();}
+    tabs.forEach(function(t,k){t.addEventListener("click",function(){sel(k)});t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:(e.key==="ArrowLeft"?-1:0);if(d){e.preventDefault();sel((k+d+tabs.length)%tabs.length,true);}});});
+  });
+  document.querySelectorAll("[data-flow]").forEach(function(flow){
+    var tabs=[].slice.call(flow.querySelectorAll("[role=tab]")),panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"))});
+    var cur=0,ms=4200,timer=null,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,seen=false;
+    flow.style.setProperty("--flow-ms",ms+"ms");
+    function show(i){cur=i;tabs.forEach(function(t,k){var on=k===i;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;t.classList.toggle("is-done",k<i);panels[k].hidden=!on;panels[k].classList.toggle("is-on",on);});}
+    function play(){if(still)return;stop();flow.classList.add("is-playing");restartBar();timer=setInterval(function(){show((cur+1)%tabs.length);restartBar();},ms);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}flow.classList.remove("is-playing");}
+    function restartBar(){var i=tabs[cur].querySelector(".u2-flow-bar i");if(i){i.style.animation="none";void i.offsetWidth;i.style.animation="";}}
+    tabs.forEach(function(t,k){t.addEventListener("click",function(){show(k);stop();});
+      t.addEventListener("keydown",function(e){var d=e.key==="ArrowDown"||e.key==="ArrowRight"?1:(e.key==="ArrowUp"||e.key==="ArrowLeft"?-1:0);if(d){e.preventDefault();var n=(cur+d+tabs.length)%tabs.length;show(n);tabs[n].focus();stop();}});});
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;play();}else if(!e.isIntersecting&&timer){stop();seen=false;}})},{threshold:.4}).observe(flow);}else{play();}
+    show(0);
+  });
+  document.querySelectorAll(".u2-carousel").forEach(function(c){
+    var cards=[].slice.call(c.querySelectorAll(".u2-mc")),n=cards.length,cur=0,timer=null,bar=c.querySelector(".u2-mc-bar i");
+    var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function draw(){
+      var w=c.clientWidth,step=w<600?200:(w<1100?250:300);
+      cards.forEach(function(el,i){
+        var d=((i-cur)%n+n)%n; if(d>n/2)d-=n;
+        var a=Math.abs(d),s=a===0?1:(a===1?.86:.74),show=a<=(w<600?1:2);
+        el.style.transform="translateX("+(d*step)+"px) scale("+s+")";
+        el.style.opacity=show?(a===0?1:.9):0; el.style.zIndex=10-a; el.style.pointerEvents=show?"auto":"none";
+        el.setAttribute("data-pos",d); el.setAttribute("aria-hidden",show?"false":"true"); el.tabIndex=show?0:-1;
+      });
+      if(bar)bar.style.width=((cur+1)/n*100)+"%";
+    }
+    function go(k){cur=((cur+k)%n+n)%n;draw();}
+    function play(){if(still)return;stop();timer=setInterval(function(){go(1)},3500);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    c.querySelectorAll(".u2-mc-btn").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.dir);play();})});
+    cards.forEach(function(el,i){el.addEventListener("click",function(e){var d=+el.getAttribute("data-pos");if(d!==0){e.preventDefault();go(d);play();}})});
+    c.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(-1);play();}if(e.key==="ArrowRight"){go(1);play();}});
+    c.addEventListener("mouseenter",stop);c.addEventListener("mouseleave",play);c.addEventListener("focusin",stop);c.addEventListener("focusout",play);
+    window.addEventListener("resize",draw);draw();play();
+  });
+  document.querySelectorAll(".u2-code").forEach(function(box){
+    var tabs=box.querySelectorAll(".u2-code-tabs button");
+    tabs.forEach(function(b){b.addEventListener("click",function(){
+      tabs.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+      box.querySelectorAll("pre").forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
+    })});
+  });
 })();
 </script>
 </body>

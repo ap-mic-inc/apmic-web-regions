@@ -1,439 +1,218 @@
 <!DOCTYPE html>
-<html class="no-js" lang="ja">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.remove("no-js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrivTuner クイックスタート｜ヘルプセンター｜APMIC</title>
-<meta name="description" content="PrivTuner クイックスタートガイド。アカウント作成から、学習の準備、学習、評価、デプロイまでの 4 ステップと、OpenAI 互換 API でファインチューニング済みモデルを呼び出す方法を説明します。">
-<link rel="canonical" href="https://www.apmic.ai/jp/help-center/privtuner-quickstart">
-<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/help-center/privtuner-quickstart">
-<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/help-center/privtuner-quickstart">
-<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/help-center/privtuner-quickstart">
-<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/help-center/privtuner-quickstart">
-<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/help-center/privtuner-quickstart">
+<title>PrivStudio クイックスタート | ドキュメント｜APMIC</title>
+<meta name="description" content="新しいアカウントから、自社のコードで呼び出せるファインチューニング済みモデルまで：トレーニングの設定、学習、評価、オンライン公開。">
+<link rel="canonical" href="https://www.apmic.ai/jp/help-center/privtuner-quickstart/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://www.apmic.ai/">
+<link rel="alternate" hreflang="en-TW" href="https://www.apmic.ai/en/">
+<link rel="alternate" hreflang="en" href="https://www.apmic.ai/us/">
+<link rel="alternate" hreflang="ja" href="https://www.apmic.ai/jp/">
+<link rel="alternate" hreflang="x-default" href="https://www.apmic.ai/us/">
 <meta property="og:site_name" content="APMIC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PrivTuner クイックスタート｜ヘルプセンター｜APMIC">
-<meta property="og:description" content="PrivTuner クイックスタートガイド。アカウント作成から、学習の準備、学習、評価、デプロイまでの 4 ステップと、OpenAI 互換 API でファインチューニング済みモデルを呼び出す方法を説明します。">
-<meta property="og:url" content="https://www.apmic.ai/jp/help-center/privtuner-quickstart">
-<meta property="og:image" content="https://www.apmic.ai/media/import/d13c3d_107d5ba2bc1946ac8b6694107fc38f18.webp">
+<meta property="og:title" content="PrivStudio クイックスタート | ドキュメント">
+<meta property="og:description" content="新しいアカウントから、自社のコードで呼び出せるファインチューニング済みモデルまで：トレーニングの設定、学習、評価、オンライン公開。">
+<meta property="og:url" content="https://www.apmic.ai/jp/help-center/privtuner-quickstart/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#061427">
-<link rel="icon" href="../../../static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../static/img/favicon-logo-black.png" type="image/png" sizes="96x96" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../../../static/img/favicon-logo-white.png" type="image/png" sizes="96x96" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../static/img/favicon-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../static/css/site.css?v=50">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"APMIC","alternateName":"亞太智能機器股份有限公司","url":"https://www.apmic.ai","logo":"https://www.apmic.ai/static/img/apmic-logo-white.png","sameAs":["https://www.facebook.com/apmic2017","https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA","https://www.linkedin.com/company/apmic"]}</script>
-
-
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../static/css/site.css?v=54">
+<link rel="stylesheet" href="../../privstudio.css?v=1">
 <meta name="robots" content="noindex">
 </head>
-<body class="">
-<a class="skip-link" href="#main">本文へ移動</a>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="announce"> <div class="container"> <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivStudio の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a> </div> </div>
+<header class="site-header" id="site-header"> <div class="container header-inner"> <a class="brand" href="../../" aria-label="PrivStudio ホーム"> <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30"> </a> <nav class="main-nav" id="main-nav" aria-label="メインメニュー"> <ul class="nav-list"> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">PrivStudio <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu nav-menu-wide"> <ul> <li><a href="../../"> <span class="nav-menu-title">概要</span> <span class="nav-menu-desc">データから API まで、モデルの実行とファインチューニング</span> </a></li> <li><a href="../../model-library/"> <span class="nav-menu-title">モデルライブラリ</span> <span class="nav-menu-desc">すぐに呼び出せるオープンモデルと ACE シリーズ</span> </a></li> <li><a href="../../#how"> <span class="nav-menu-title">使い方</span> <span class="nav-menu-desc">4 つのステップ。最初の 1 回はガイド付き</span> </a></li> <li><a href="../../#templates"> <span class="nav-menu-title">ファインチューニング用テンプレート</span> <span class="nav-menu-desc">抽出、匿名化、判断など</span> </a></li> <li><a href="../../#api"> <span class="nav-menu-title">API</span> <span class="nav-menu-desc">OpenAI 互換。API キーと利用状況の管理つき</span> </a></li> <li><a href="../../#deploy"> <span class="nav-menu-title">利用環境</span> <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span> </a></li> </ul> </div> </li> <li class="nav-item"> <a class="nav-link" href="../../startups/">特化型 AI スタートアップ向け</a> </li> <li class="nav-item"> <a class="nav-link" href="../../integrators/">SIer 向け</a> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="../../#results"> <span class="nav-menu-title">学習前後の比較</span> <span class="nav-menu-desc">同じテストセットで、ベースモデルとチューニング後のモデルを比較</span> </a></li> <li><a href="../../customers/"> <span class="nav-menu-title">活用例と実績</span> <span class="nav-menu-desc">実際のタスクと、お客様のもとで測定した結果</span> </a></li> </ul> </div> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="../../help-center/privtuner-quickstart/"> <span class="nav-menu-title">クイックスタート</span> <span class="nav-menu-desc">最初のファインチューニングを順を追って</span> </a></li> <li><a href="../../#faq"> <span class="nav-menu-title">よくある質問</span> <span class="nav-menu-desc">データ、料金、OpenAI SDK</span> </a></li> </ul> </div> </li> <li class="nav-item has-menu"> <button class="nav-link" type="button" aria-expanded="false">会社情報 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button> <div class="nav-menu"> <ul> <li><a href="../../about-us/"> <span class="nav-menu-title">APMIC について</span> <span class="nav-menu-desc">会社概要・沿革・拠点</span> </a></li> <li><a href="../../trust/"> <span class="nav-menu-title">トラストセンター</span> <span class="nav-menu-desc">認証とセキュリティ</span> </a></li> <li><a href="../../contact-us/"> <span class="nav-menu-title">お問い合わせ</span> <span class="nav-menu-desc">チームに相談する</span> </a></li> </ul> </div> </li> </ul> <div class="nav-actions"> <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"></path></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en">Taiwan (English)</a></li></ul></details> <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a> <a class="btn btn-primary btn-sm" href="../../contact-us/">お問い合わせ</a> </div> </nav> <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉"> <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span> </button> </div> </header>
+<main id="main" class="u2">
 
-<div class="announce">
-  <div class="container">
-    <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivTuner の登録受付中 — 最初のモデルを今日ファインチューニング <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    
-  </div>
-</div>
+<section class="u2-page-hero" style="padding:56px 0 48px">
+ <div class="container">
+  <p class="u2-crumb"><a href="../../">PrivStudio</a> / ドキュメント / クイックスタート</p>
+  <h1>PrivStudio クイックスタート</h1>
+  <p class="u2-lead">新しいアカウントから、自社のコードで呼び出せるファインチューニング済みモデルまで。PrivStudio の画面に表示される 4 つのステップ（トレーニング設定、トレーニング、評価、オンライン公開と試用）に沿って進めます。</p>
+  <div class="u2-actions"><a class="u2-btn u2-btn-dark" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivStudio にサインイン</a><a class="u2-link" href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">まず 3 分間のツアーを見る →</a></div>
+ </div>
+</section>
 
-<header class="site-header" id="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="../../../jp/" aria-label="APMIC ホーム">
-      <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="123" height="30">
-    </a>
-    <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
-      <ul class="nav-list">
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">PrivTuner <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu nav-menu-wide">
-            <ul>
-              
-              <li><a href="../../../jp/">
-                <span class="nav-menu-title">概要</span>
-                <span class="nav-menu-desc">モデルの実行からファインチューニングまで</span>
-              </a></li>
-              
-              <li><a href="../../../jp/model-library/">
-                <span class="nav-menu-title">モデルライブラリ</span>
-                <span class="nav-menu-desc">オープンモデルと ACE シリーズ</span>
-              </a></li>
-              
-              <li><a href="../../../jp/#how">
-                <span class="nav-menu-title">使い方</span>
-                <span class="nav-menu-desc">4 つのステップ</span>
-              </a></li>
-              
-              <li><a href="../../../jp/#templates">
-                <span class="nav-menu-title">テンプレート</span>
-                <span class="nav-menu-desc">ハイパーパラメータではなく用途を選ぶ</span>
-              </a></li>
-              
-              <li><a href="../../../jp/#api">
-                <span class="nav-menu-title">API</span>
-                <span class="nav-menu-desc">OpenAI 互換</span>
-              </a></li>
-              
-              <li><a href="../../../jp/#deploy">
-                <span class="nav-menu-title">利用環境</span>
-                <span class="nav-menu-desc">オンライン、プライベートクラウド、自社サーバー</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">実績 <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../../../jp/#results">
-                <span class="nav-menu-title">学習前後の比較</span>
-                <span class="nav-menu-desc">同じ試験でベースモデルと比較</span>
-              </a></li>
-              
-              <li><a href="../../../jp/benchmarks/">
-                <span class="nav-menu-title">ベンチマーク</span>
-                <span class="nav-menu-desc">分野別のスコアと出典</span>
-              </a></li>
-              
-              <li><a href="../../../jp/customers/">
-                <span class="nav-menu-title">導入事例</span>
-                <span class="nav-menu-desc">導入内容と測定結果</span>
-              </a></li>
-              
-              <li><a href="../../../jp/customers/#dev-cases">
-                <span class="nav-menu-title">開発者事例</span>
-                <span class="nav-menu-desc">PrivTuner の検証の手順と結果</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">ドキュメント <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
-              <li><a href="../../../jp/help-center/privtuner-quickstart/">
-                <span class="nav-menu-title">クイックスタート</span>
-                <span class="nav-menu-desc">最初のモデルを作るまで</span>
-              </a></li>
-              
-              <li><a href="https://privtuner.apmic.ai/tour" target="_blank" rel="noopener">
-                <span class="nav-menu-title">製品ツアー</span>
-                <span class="nav-menu-desc">ログイン不要で全体の流れを体験</span>
-              </a></li>
-              
-              <li><a href="../../../jp/#faq">
-                <span class="nav-menu-title">よくある質問</span>
-                <span class="nav-menu-desc">データ、料金、OpenAI SDK</span>
-              </a></li>
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-        <li class="nav-item has-menu">
-          
-          <button class="nav-link" type="button" aria-expanded="false">エンタープライズ <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu">
-            <ul>
-              
+<div class="container u2-docs">
+ <nav class="u2-toc" aria-label="このページの内容"><b>このページの内容</b><ol><li><a href="#before">はじめる前に</a></li><li><a href="#step1">1. トレーニングの設定</a></li><li><a href="#templates">ファインチューニング用テンプレート</a></li><li><a href="#step2">2. トレーニング</a></li><li><a href="#step3">3. 評価</a></li><li><a href="#step4">4. オンライン公開と試用</a></li><li><a href="#code">コードからモデルを呼び出す</a></li><li><a href="#api">API でできるその他のこと</a></li><li><a href="#workflow">API でワークフロー全体を実行</a></li><li><a href="#limits">制限とエラー</a></li><li><a href="#next">次のステップ</a></li></ol></nav>
+ <article class="u2-doc">
+  <h2 id="before">はじめる前に</h2>
+  <ul>
+   <li><strong>アカウント。</strong>  <a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">privtuner.apmic.ai</a> にアクセスしてサインインします。Auth0 でサインインした後、プラットフォームに戻ります。</li>
+   <li><strong>タスク。</strong> モデルに何をさせたいか、そして良くなったことをどう判断するかを決めます。学習の前に試験を決めておきましょう。</li>
+   <li><strong>データ、またはトピック。</strong> JSONL のデータセットがあれば使えます。なければ、PrivStudio が AI の支援でデータセットを生成できます。</li>
+  </ul>
+  <p class="u2-tip"><b>はじめての方へ</b> サインイン後に初心者モードを選んでください。4 つのステップを順番に案内します。</p>
 
-              <li><a href="../../../jp/privtuner-partners/">
-                <span class="nav-menu-title">PrivTuner パートナープログラム</span>
-                <span class="nav-menu-desc">SIer・受託開発会社向けの協業プログラム</span>
-              </a></li>
+  <h2 id="step1">ステップ 1. トレーニングの設定</h2>
+  <h3>プロジェクトを作成する</h3>
+  <p>プロジェクトには、1 つのテーマのデータセット、学習ジョブ、評価がまとまります。プロジェクトの短い名前（プロジェクトエイリアス）が、デプロイ後に API で使うモデル名になります。</p>
+  <h3 id="templates">モデルに学習させる内容を選ぶ</h3>
+  <p>タスクに最も近いファインチューニング用テンプレートを選びます。テンプレートは検証済みの学習設定のセットなので、ハイパーパラメータを手作業で調整する必要はありません。</p>
+  <div class="u2-table-wrap"><table class="u2-table"><thead><tr><th scope="col">テンプレート</th><th scope="col">用途</th><th scope="col">対応データ</th></tr></thead><tbody><tr><th scope="row">クイックトライアル</th><td>最小限の時間と GPU で、データセットで学習できるかを確認する</td><td>チャット、指示と応答、プレーンテキスト</td></tr><tr><th scope="row">カスタマーサービス用チャットアシスタント</th><td>サポートチームの口調と手順を学習させる</td><td>チャット</td></tr><tr><th scope="row">社内ナレッジ Q&amp;A</th><td>社内文書から作った Q&amp;A で、会社の知識を学習させる</td><td>指示と応答、チャット</td></tr><tr><th scope="row">要約・抽出</th><td>長文の要約、項目の抽出、決まった形式への変換</td><td>指示と応答、チャット</td></tr><tr><th scope="row">個人情報の匿名化</th><td>個人情報をマスキングし、それ以外のテキストはそのまま残す</td><td>指示と応答、チャット</td></tr><tr><th scope="row">個人情報のタグ付け（Privacy Filter）</th><td>個人情報の位置を 1 文字単位でマークする</td><td>個人情報アノテーション</td></tr><tr><th scope="row">判断モデル</th><td>状況を読み取り、選択肢を 1 つ選ぶ：振り分け、意図の判定、ポリシー上の判断</td><td>チャット</td></tr><tr><th scope="row">文体の模倣</th><td>特定の語り口や口調を学習させる</td><td>チャット、プレーンテキスト、指示と応答</td></tr><tr><th scope="row">小型モデルのフルファインチューニング</th><td>20 億パラメータ（2B）以下のモデルの全パラメータを学習する</td><td>チャット、指示と応答</td></tr><tr><th scope="row">少ないメモリでの大型モデル学習</th><td>8B などの大きめのモデルを、少ない GPU メモリでファインチューニングする</td><td>チャット、指示と応答</td></tr><tr><th scope="row">長文理解</th><td>長い文書や長い会話で学習する</td><td>チャット、指示と応答、プレーンテキスト</td></tr></tbody></table></div>
+  <h3>データセットを追加する</h3>
+  <p>JSONL ファイルをアップロードし、形式を選びます：</p>
+  <ul><li>チャット：1 行に 1 つの会話。形式は <code>{"messages": [...]}</code></li><li>指示と応答、補完、またはプレーンテキスト</li><li>個人情報アノテーション（タグ付けモデル用）</li><li>選好比較</li></ul>
+  <pre><code>{&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How long is the warranty?&quot;}, {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Two years from the date of purchase.&quot;}]}</code></pre>
+  <p>まだデータがない場合は、生成テンプレートからデータセットを生成できます。テンプレートによっては「要確認」のデータセットが作られるので、PrivStudio が学習に使う前に、ブラウザで確認・修正してください。</p>
+  <p class="u2-tip"><b>ヒント：</b> 最初の実行では、小さなベースモデルとクイックトライアルのテンプレートを選びましょう。スコアを追うのではなく、流れが正しく動くかを確認する段階です。</p>
 
-              <li><a href="../../../jp/about-us/">
-                <span class="nav-menu-title">会社概要</span>
-                <span class="nav-menu-desc">会社情報、拠点、投資家</span>
-              </a></li>
+  <h2 id="step2">ステップ 2. トレーニング</h2>
+  <p> <strong>トレーニング開始</strong>を選択します。ジョブは「待機中」「準備中」「実行中」を経て、「成功」または「失敗」になります。GPU が混んでいる場合はキューで待機するので、再送信しないでください。</p>
+  <p>損失曲線を確認しましょう。学習損失が下がっていれば、モデルは学習しています。検証損失が上がり始めたら、モデルがデータを丸暗記し始めたサインなので、そこで止めるか、エポック数を減らしてください。</p>
 
-              
+  <h2 id="step3">ステップ 3. 評価</h2>
+  <p>試験によって、チューニング後のモデルがベースモデルより良くなったかが分かります。</p>
+  <ul>
+   <li><strong>試験を作る。</strong> PrivStudio が、資料やトピックから選択式の問題を作成します。参考回答つきの記述式問題を用意したり、組み込みの試験を使ったりすることもできます。</li>
+   <li><strong>学習データと分けておく。</strong> 試験を作るときは学習用データセットを除外し、重複する問題を取り除きます。学習データで作った試験では、モデルが何を丸暗記したかしか分かりません。</li>
+   <li><strong>評価を実行する。</strong> PrivStudio は初期設定でベースモデルも採点し、2 つの結果を並べて表示します。</li>
+  </ul>
+  <p>スコアが低いときは、設定を変える前にデータを見直してください。ラベルの抜けや、実際の使い方と異なる形式がよくある原因です。1 回につき変更は 1 つだけにし、比較できるよう各回に名前を付けましょう。</p>
 
-              <li><a href="../../../jp/ace/">
-                <span class="nav-menu-title">ACE モデル</span>
-                <span class="nav-menu-desc">同じ手法で開発した自社モデル</span>
-              </a></li>
+  <h2 id="step4">ステップ 4. オンライン公開と試用</h2>
+  <p>プロジェクトからチューニング済みモデルをデプロイします。ステータスが「準備完了」になったら、ブラウザで試せます。各プロジェクトでオンラインにできるモデルは一度に 1 つで、新しいバージョンをデプロイしてもプロジェクトエイリアスは変わりません。不要になったモデルはオフラインにしてください。</p>
 
-              
-              
-            </ul>
-          </div>
-          
-        </li>
-        
-      </ul>
-      <div class="nav-actions">
-        <details class="lang-menu"><summary class="lang-switch" aria-label="地域と言語を選択：日本（日本語）"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg> <span>日本（日本語）</span> <svg class="icon chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="https://www.apmic.ai/" hreflang="zh-Hant" lang="zh-Hant">台灣（中文）</a></li><li><a href="../../../us/" hreflang="en" lang="en">Global (English)</a></li><li><a href="../../../jp/" hreflang="ja" lang="ja" aria-current="true">日本（日本語）</a></li><li><a href="https://www.apmic.ai/en/" hreflang="en-TW" lang="en-TW">Taiwan (English)</a></li></ul></details>
-        
-        <a class="btn btn-ghost btn-sm" href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">新規登録</a>
-        
-        <a class="btn btn-primary btn-sm" href="../../../jp/contact-us/">お問い合わせ</a>
-      </div>
-    </nav>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="メニューを開閉">
-      <span class="icon-open"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="icon-close"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-    </button>
-  </div>
-</header>
-
-<main id="main">
-
-<header class="article-head">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../../jp/help-center/">ヘルプセンター</a> / PrivTuner</nav>
-    <h1>PrivTuner クイックスタート</h1>
-    <div class="post-meta">最終更新：2026年11月22日</div>
-  </div>
-</header>
-<section class="section">
-  <div class="container help-layout">
-    <aside class="help-nav" aria-label="ガイド一覧">
-
-      <h3>PrivTuner</h3>
-      <ul><li><a href="../../../jp/help-center/privtuner-quickstart/" class="active" aria-current="page">PrivTuner クイックスタート</a></li></ul>
-
-    </aside>
-    <div>
-      <div class="prose"><p>このガイドでは、アカウントの作成から、自社のコードから呼び出せるファインチューニング済みモデルの完成までを説明します。PrivTuner の画面に表示される 4 つのステップ、<strong>「学習を設定」</strong>、<strong>「学習」</strong>、<strong>「評価」</strong>、<strong>「オンラインにして試す」</strong>に沿って進めます。</p>
-<p>まず全体を見てみたい場合は、<a href="https://privtuner.apmic.ai/tour?lang=ja" target="_blank" rel="noopener">プロダクトツアー</a>をご利用ください。サンプルデータでワークフロー全体を約 3 分で体験でき、サインインは不要です。</p>
-
-<h2>始める前に</h2>
-<ul>
-<li><strong>アカウント。</strong><a href="https://privtuner.apmic.ai/?lang=ja" target="_blank" rel="noopener">privtuner.apmic.ai</a> にアクセスし、<em>「サインイン」</em>を選択します。Auth0 でサインインすると、プラットフォームに戻ります。</li>
-<li><strong>タスク。</strong>モデルに何をさせたいか、そして改善したことをどう確かめるかを決めておきます。学習の前に試験を決めておきましょう。</li>
-<li><strong>データ、またはテーマ。</strong>JSONL 形式のデータセットがあれば用意します。ない場合は、PrivTuner が AI の支援でデータセットを生成できます。</li>
-</ul>
-<p>初めてご利用の場合は、サインイン後に<strong>ビギナーモード</strong>を選択してください。4 つのステップを順に案内します。</p>
-
-<h2>ステップ 1. 学習の準備</h2>
-<h3>プロジェクトを作成</h3>
-<p>プロジェクトには、1 つのテーマに関するデータセット、学習ジョブ、評価がまとめられます。プロジェクトの短い名前である<em>プロジェクトエイリアス</em>は、デプロイ後に API で使うモデル名になります。</p>
-<h3>モデルに学習させる内容を選択</h3>
-<p>タスクに最も近いファインチューニングテンプレートを選びます。テンプレートは検証済みの学習設定のセットなので、ハイパーパラメータを手動で調整する必要はありません。</p>
-<table><thead><tr><th>テンプレート</th><th>用途</th><th>適したデータ</th></tr></thead><tbody>
-<tr><td>Quick trial（クイックトライアル）</td><td>最小限の時間と GPU で、データセットで学習できることを確認する</td><td>チャット、指示と応答、プレーンテキスト</td></tr>
-<tr><td>Customer service chat assistant（カスタマーサービス チャットアシスタント）</td><td>サポートチームの口調と対応手順を学習させる</td><td>チャット</td></tr>
-<tr><td>Internal knowledge Q&amp;A（社内ナレッジ Q&amp;A）</td><td>社内文書から作成した Q&amp;A で、自社の知識を学習させる</td><td>指示と応答、チャット</td></tr>
-<tr><td>Summarize and extract（要約と抽出）</td><td>長文の要約、項目の抽出、決まった形式への変換</td><td>指示と応答、チャット</td></tr>
-<tr><td>PII de-identification（個人情報の匿名化）</td><td>個人情報をマスキングし、それ以外のテキストはそのまま残す</td><td>指示と応答、チャット</td></tr>
-<tr><td>PII tagging (Privacy Filter)（個人情報のタグ付け）</td><td>個人情報の位置を 1 文字単位でマークする</td><td>個人情報アノテーション</td></tr>
-<tr><td>Decision model（判断モデル）</td><td>状況を読み取って選択肢から 1 つを選ぶ：振り分け、意図判定、ポリシー判断</td><td>チャット</td></tr>
-<tr><td>Writing style imitation（文体の模倣）</td><td>特定の文体や口調を学習させる</td><td>チャット、プレーンテキスト、指示と応答</td></tr>
-<tr><td>Small model full fine-tuning（小型モデルのフルファインチューニング）</td><td>2B 以下のモデルのすべてのパラメータを学習させる</td><td>チャット、指示と応答</td></tr>
-<tr><td>Large model with less memory（省メモリでの大型モデル学習）</td><td>8B などの大きなモデルを、少ない GPU メモリでファインチューニングする</td><td>チャット、指示と応答</td></tr>
-<tr><td>Long text understanding（長文理解）</td><td>長い文書や長い会話で学習させる</td><td>チャット、指示と応答、プレーンテキスト</td></tr>
-</tbody></table>
-<h3>データセットを追加</h3>
-<p>JSONL ファイルをアップロードし、形式を選択します。</p>
-<ul>
-<li><strong>「チャット」</strong>：1 行に 1 つの会話を <code>{"messages": [...]}</code> の形で記述</li>
-<li><strong>「指示と応答」</strong>、<strong>「補完」</strong>、または<strong>「プレーンテキスト」</strong></li>
-<li><strong>「個人情報アノテーション」</strong>：個人情報タグ付けモデル用</li>
-<li><strong>「選好比較」</strong></li>
-</ul>
-<pre><code>{"messages": [{"role": "user", "content": "保証期間はどのくらいですか？"}, {"role": "assistant", "content": "ご購入日から 2 年間です。"}]}</code></pre>
-<p>まだデータがない場合は、生成テンプレートからデータセットを生成できます。一部のテンプレートでは、レビューが必要なデータセットが生成されます。PrivTuner で学習する前に、ブラウザで内容を確認して修正してください。</p>
-<p>最初の実行では、小さなベースモデルと Quick trial テンプレートを選んでください。目的はスコアを上げることではなく、ワークフローが正しく動くかを確かめることです。</p>
-
-<h2>ステップ 2. 学習</h2>
-<p>学習を開始します。ジョブは <em>queued</em>（待機中）、<em>preparing</em>（準備中）、<em>running</em>（実行中）を経て、<em>succeeded</em>（成功）または <em>failed</em>（失敗）になります。GPU が使用中の場合、ジョブはキューで待機します。再度送信しないでください。</p>
-<p>損失曲線を確認しましょう。学習損失が下がっていれば、モデルは学習しています。検証損失が上がり始めたら、モデルがデータを丸暗記し始めているので、そこで止めるか、エポック数を減らして学習してください。</p>
-
-<h2>ステップ 3. 評価</h2>
-<p>試験によって、チューニングしたモデルがベースモデルより優れているかを確認できます。</p>
-<ol>
-<li><strong>試験を作成します。</strong>PrivTuner が手元の資料やテーマから選択式の問題を作成します。参考解答付きの記述式問題を用意したり、組み込みの試験を使ったりすることもできます。</li>
-<li><strong>学習データと分けておきます。</strong>試験の作成時に学習用データセットを除外すると、重複する問題が取り除かれます。学習データで作った試験では、モデルが何を暗記したかしかわかりません。</li>
-<li><strong>評価を実行します。</strong>デフォルトでは PrivTuner がベースモデルも採点し、2 つの結果を並べて表示します。</li>
-</ol>
-<p>スコアが低い場合は、設定を変える前にデータを確認してください。ラベルの欠落や、実際の利用場面と異なる形式がよくある原因です。1 回につき変更は 1 か所にとどめ、比較できるよう各回に名前を付けておきましょう。</p>
-
-<h2>ステップ 4. デプロイして試す</h2>
-<p>プロジェクトからチューニング済みモデルをデプロイします。ステータスが <em>ready</em>（準備完了）になったら、ブラウザで試せます。オンラインにできるモデルは 1 プロジェクトにつき 1 つです。新しいバージョンをデプロイしても、プロジェクトエイリアスは変わりません。不要になったモデルはオフラインにしてください。</p>
-
-<h2>コードからモデルを呼び出す</h2>
-<p>PrivTuner の API アクセスの画面で API キーを作成します。キーは <code>pt_</code> で始まり、表示されるのは一度だけです。キーはコードに書かず、環境変数に保存してください。</p>
-<pre><code>export PRIVTUNER_BASE_URL="https://privtuner.apmic.ai/api/v1"
-export PRIVTUNER_API_KEY="pt_..."</code></pre>
-<p>キーで呼び出せるモデルを一覧表示します。返ってきた <code>id</code> をモデル名として使います。</p>
-<pre><code>curl -s "$PRIVTUNER_BASE_URL/models" -H "Authorization: Bearer $PRIVTUNER_API_KEY"</code></pre>
-<p>チャットエンドポイントは OpenAI 形式に準拠しているため、ベース URL を設定すれば公式の OpenAI SDK をそのまま使えます。</p>
-<pre><code>import os
+  <h2 id="code">コードからモデルを呼び出す</h2>
+  <p> <strong>API アクセス</strong>で API キーを作成します。キーは <code>pt_</code> で始まり、表示されるのは一度だけです。キーはコードに書かず、環境変数に保存してください。</p>
+  <pre><code>export PRIVSTUDIO_BASE_URL=&quot;https://privtuner.apmic.ai/api/v1&quot;
+export PRIVSTUDIO_API_KEY=&quot;pt_...&quot;</code></pre>
+  <p>キーで呼び出せるモデルを一覧表示します。返ってきた id をモデル名として使います。</p>
+  <pre><code>curl -s &quot;$PRIVSTUDIO_BASE_URL/models&quot; -H &quot;Authorization: Bearer $PRIVSTUDIO_API_KEY&quot;</code></pre>
+  <p>チャットのエンドポイントは OpenAI の形式に準拠しているため、ベース URL を設定すれば公式の OpenAI SDK がそのまま使えます：</p>
+  <pre><code>import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url=os.environ["PRIVTUNER_BASE_URL"],
-    api_key=os.environ["PRIVTUNER_API_KEY"],
+    base_url=os.environ[&quot;PRIVSTUDIO_BASE_URL&quot;],
+    api_key=os.environ[&quot;PRIVSTUDIO_API_KEY&quot;],
 )
 reply = client.chat.completions.create(
-    model="support-assistant",  # プロジェクトエイリアス（/models で確認）
-    messages=[{"role": "user", "content": "保証期間はどのくらいですか？"}],
+    model=&quot;support-assistant&quot;,  # your project alias, from /models
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How long is the warranty?&quot;}],
 )
 print(reply.choices[0].message.content)</code></pre>
-<p>ストリーミング、JSON Schema による構造化出力、ツール呼び出し、対数確率は、OpenAI と同じパラメータで利用できます。再現性が必要な回答では、<code>temperature</code> を 0 に設定してください。</p>
+  <p>ストリーミング、JSON Schema による構造化出力、ツール呼び出し、対数確率は、OpenAI と同じパラメータで使えます。再現性が必要な回答では、 <code>temperature</code> を 0 に設定してください。</p>
 
-<h2>API でできるその他のこと</h2>
-<table><thead><tr><th>エンドポイント</th><th>機能</th></tr></thead><tbody>
-<tr><td><code>POST /chat/completions</code></td><td>チューニング済みモデルとのチャット：ストリーミング、構造化出力、ツール呼び出し</td></tr>
-<tr><td><code>POST /embeddings</code>, <code>POST /rerank</code></td><td>自社文書を対象とした検索の構築</td></tr>
-<tr><td><code>POST /decide</code>, <code>POST /decisions</code></td><td>判断モデル：状況と選択肢を渡すと、選ばれた選択肢と各選択肢の確率を返す</td></tr>
-<tr><td><code>POST /redact</code>, <code>POST /redact-file</code></td><td>個人情報モデル：テキストやファイル全体の個人情報をマークしてマスキング</td></tr>
-<tr><td><code>POST /files</code>, <code>POST /batches</code></td><td>OpenAI Batch 形式によるバッチ推論（数百〜数万件のリクエスト向け）</td></tr>
-</tbody></table>
-<p>完全なスキーマは <code>https://privtuner.apmic.ai/api/v1/openapi.json</code> にあります。閲覧に API キーは不要です。</p>
+  <h2 id="api">API でできるその他のこと</h2>
+  <div class="u2-table-wrap"><table class="u2-table"><thead><tr><th scope="col">エンドポイント</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row"><code>POST /chat/completions</code></th><td>チューニング済みモデルとのチャット：ストリーミング、構造化出力、ツール呼び出し</td></tr><tr><th scope="row"><code>POST /embeddings</code>、<code>POST /rerank</code></th><td>自社文書を対象にした検索を構築</td></tr><tr><th scope="row"><code>POST /decide</code>、<code>POST /decisions</code></th><td>判断モデル：状況と選択肢を渡すと、選択結果と各選択肢の確率を返す</td></tr><tr><th scope="row"><code>POST /redact</code>、<code>POST /redact-file</code></th><td>個人情報モデル：テキストやファイル全体の個人情報をマークしてマスキング</td></tr><tr><th scope="row"><code>POST /files</code>、<code>POST /batches</code></th><td>OpenAI Batch 形式のバッチ推論。数百〜数万件のリクエスト向け</td></tr></tbody></table></div>
+  <p>完全なスキーマは <code>https://privtuner.apmic.ai/api/v1/openapi.json</code>で公開されています。閲覧に API キーは不要です。</p>
 
-<h2>API でワークフロー全体を実行</h2>
-<p>学習操作（Training operations）のスコープを持つキーを使えば、上記のすべてのステップを API で実行できます。プロジェクトの作成、データセットのアップロードや生成、学習の開始、試験の作成、評価の実行、デプロイまで行えます。これにより、スクリプトやコーディングエージェントにファインチューニングを任せることができます。API で行った操作はすべてブラウザにも表示され、どのキーによる操作かが記録されます。</p>
-<pre><code>H="Authorization: Bearer $PRIVTUNER_API_KEY"
+  <h2 id="workflow">API でワークフロー全体を実行する</h2>
+  <p> <strong>Training operations</strong> スコープを持つキーなら、上記のすべてのステップを実行できます：プロジェクトの作成、データセットのアップロードや生成、トレーニング開始、試験の作成、評価の実行、デプロイ。スクリプトやコーディングエージェントにファインチューニングを任せられるのはこの仕組みによるものです。実行内容はすべてブラウザにも表示され、どのキーが実行したかが記録されます。</p>
+  <pre><code>H=&quot;Authorization: Bearer $PRIVSTUDIO_API_KEY&quot;
 
-# 1. プロジェクトを作成
-curl -s "$PRIVTUNER_BASE_URL/projects" -H "$H" -H "Content-Type: application/json" \
-  -d '{"name": "Support assistant", "slug": "support"}'
+# 1. Create a project
+curl -s &quot;$PRIVSTUDIO_BASE_URL/projects&quot; -H &quot;$H&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;name&quot;: &quot;Support assistant&quot;, &quot;slug&quot;: &quot;support&quot;}&#x27;
 
-# 2. データセットをアップロードし、ステータスが "ready" になるまで待つ
-curl -s "$PRIVTUNER_BASE_URL/projects/&lt;プロジェクト ID&gt;/datasets" -H "$H" \
-  -F file=@train.jsonl -F name="Training data" -F schema_kind=chat
+# 2. Upload a dataset, then wait until its status is &quot;ready&quot;
+curl -s &quot;$PRIVSTUDIO_BASE_URL/projects/&lt;project id&gt;/datasets&quot; -H &quot;$H&quot; \
+  -F file=@train.jsonl -F name=&quot;Training data&quot; -F schema_kind=chat
 
-# 3. 利用できるベースモデルとファインチューニングテンプレートを確認
-curl -s "$PRIVTUNER_BASE_URL/base-models" -H "$H"
-curl -s "$PRIVTUNER_BASE_URL/recipes" -H "$H"
+# 3. See the base models and fine-tuning templates you can use
+curl -s &quot;$PRIVSTUDIO_BASE_URL/base-models&quot; -H &quot;$H&quot;
+curl -s &quot;$PRIVSTUDIO_BASE_URL/recipes&quot; -H &quot;$H&quot;
 
-# 4. 学習を開始
-curl -s "$PRIVTUNER_BASE_URL/training-jobs" -H "$H" -H "Content-Type: application/json" \
-  -d '{"project_id": "&lt;プロジェクト ID&gt;", "name": "R1 baseline", "dataset_id": "&lt;データセット ID&gt;",
-       "base_model_id": "&lt;ベースモデル ID&gt;", "recipe_key": "&lt;テンプレートキー&gt;"}'
+# 4. Start training
+curl -s &quot;$PRIVSTUDIO_BASE_URL/training-jobs&quot; -H &quot;$H&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;project_id&quot;: &quot;&lt;project id&gt;&quot;, &quot;name&quot;: &quot;R1 baseline&quot;, &quot;dataset_id&quot;: &quot;&lt;dataset id&gt;&quot;,
+       &quot;base_model_id&quot;: &quot;&lt;base model id&gt;&quot;, &quot;recipe_key&quot;: &quot;&lt;template key&gt;&quot;}&#x27;
 
-# 5. 進捗を確認
-curl -s "$PRIVTUNER_BASE_URL/training-jobs/&lt;ジョブ ID&gt;" -H "$H"</code></pre>
-<p>各呼び出しで返された ID を使ってください。試験、評価、デプロイも同じ流れで、それぞれ <code>/eval-sets</code>、<code>/eval-jobs</code>、<code>/deployments</code> を使います。</p>
+# 5. Check progress
+curl -s &quot;$PRIVSTUDIO_BASE_URL/training-jobs/&lt;job id&gt;&quot; -H &quot;$H&quot;</code></pre>
+  <p>各呼び出しで返される ID を使います。試験、評価、デプロイも同じパターンで、 <code>/eval-sets</code>、<code>/eval-jobs</code> 、 <code>/deployments</code>。</p>
 
-<h2>制限とエラー</h2>
-<ul>
-<li>各キーのリクエスト上限は 1 分あたり 120 件です。超えると、API は <code>Retry-After</code> ヘッダー付きで 429 を返します。</li>
-<li>エラーは <code>{"detail": "..."}</code> の形で返されます。detail には、何が起きたか、どう対処すればよいかが記載されています。</li>
-<li>401 は、キーがない、無効、失効済み、または期限切れであることを示します。403 は、その API に必要なスコープがキーにないことを示します。409 は、リソースの準備がまだできていないことを示します（例：読み込み中のモデル）。</li>
-<li>プロジェクト、データセット、ジョブの削除はブラウザでのみ可能で、API からは削除できません。</li>
-<li>個人情報のマスキングは補助機能であり、完全性を保証するものではありません。公開前に出力を確認してください。</li>
-</ul>
+  <h2 id="limits">制限とエラー</h2>
+  <ul>
+   <li>各キーのリクエスト上限は 1 分あたり 120 件です。超えると API は <code>429</code> と <code>Retry-After</code> ヘッダーを返します。</li>
+   <li>エラーは <code>{"detail": "..."}</code>の形式で返されます。detail に、何が起きたかと対処方法が書かれています。</li>
+   <li><code>401</code> は、キーがない、無効、失効、または期限切れであることを示します。 <code>403</code> は、その API に必要なスコープがキーにないことを示します。 <code>409</code> は、リソースの準備がまだできていないことを示します（例：読み込み中のモデル）。</li>
+   <li>プロジェクト、データセット、ジョブの削除はブラウザでのみ可能で、API からはできません。</li>
+   <li>個人情報のマスキングは補助機能であり、完全を保証するものではありません。公開前に出力を確認してください。</li>
+  </ul>
 
-<h2>次のステップ</h2>
-<ul>
-<li><a href="https://privtuner.apmic.ai/?lang=ja" target="_blank" rel="noopener">PrivTuner にサインイン</a>して、最初のプロジェクトを実行しましょう。</li>
-<li>PrivTuner をプライベートクラウドや自社のマシンで利用したい場合は、<a href="../../../jp/contact-us/">担当チームにご相談ください</a>。</li>
-</ul></div>
-      <div class="inline-cta">
-        <div><h3>解決しない場合は</h3><p>担当者がお手伝いします。</p></div>
-        <a class="btn btn-primary" href="../../../jp/contact-us/">お問い合わせ</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <h2 id="next">次のステップ</h2>
+  <ul>
+   <li><a href="https://privtuner.apmic.ai/" target="_blank" rel="noopener">PrivStudio にサインイン</a> して、最初のプロジェクトを実行しましょう。</li>
+   <li>PrivStudio をプライベートクラウドや自社マシンで使いたい場合は、 <a href="../../contact-us/">チームに相談する</a>。</li>
+   <li>ファインチューニングが必要か迷ったら、 <a href="../../customers/">効果が出る場面を見る</a>。</li>
+  </ul>
+  <div class="u2-ask"><b>お困りですか？</b><p>タスクやデータについて、エンジニアがご相談に応じます。</p><a class="u2-btn u2-btn-dark" href="../../contact-us/">お問い合わせ</a></div>
+ </article>
+</div>
 
 </main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy">
-        <p>Own your AI. Control your intelligence.</p>
-        <p class="footer-company">Accelerate Private Machine Intelligence Company</p>
-        <div class="social">
-          <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.700 1.700-1.700h1.500V3.200C16.400 3.100 15.500 3 14.500 3 12.200 3 10.500 4.400 10.500 7.200V10H8v3.500h2.500V21h3z"/></svg></a>
-          <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 3.500a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.900v1.700h.1c.400-.800 1.500-1.900 3.300-1.900 3.500 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3.300-2-3.300s-2.300 1.500-2.300 3.200V21H9V9z"/></svg></a>
-          <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.400A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.400 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.400a2.500 2.500 0 001.800-1.800c.400-1.600.400-4.800.400-4.800s0-3.200-.400-4.800zM10 15V9l5.200 3-5.200 3z"/></svg></a>
-          <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".800" fill="currentColor"/></svg></a>
-          <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a>
-        </div>
-      </div>
-      <div class="footer-cols">
-        
-        <div class="footer-col">
-          <h3>製品</h3>
-          <ul>
-            <li><a href="../../../jp/privtuner/">PrivTuner</a></li><li><a href="../../../jp/model-library/">モデルライブラリ</a></li><li><a href="../../../jp/ace/">ACE モデル</a></li>
-          </ul>
-        </div>
-        
-        
-        <div class="footer-col">
-          <h3>実績</h3>
-          <ul>
-            <li><a href="../../../jp/benchmarks/">ベンチマーク</a></li><li><a href="../../../jp/customers/">導入事例</a></li><li><a href="../../../jp/customers/#dev-cases">開発者事例</a></li>
-          </ul>
-        </div>
-        
-        
-        <div class="footer-col">
-          <h3>ドキュメント</h3>
-          <ul>
-            <li><a href="../../../jp/help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../../jp/#faq">よくある質問</a></li>
-          </ul>
-        </div>
-        
-        
-        <div class="footer-col">
-          <h3>会社情報</h3>
-          <ul>
-            <li><a href="../../../jp/about-us/">会社概要</a></li><li><a href="../../../jp/contact-us/">お問い合わせ</a></li>
-          </ul>
-        </div>
-        
-      </div>
-      <div class="footer-news" id="newsletter">
-        <h3>ニュースレター</h3>
-        <p>企業が自ら保有する AI、ファインチューニング、導入に関する情報を毎月お届けします。</p>
-        <form class="subscribe-form js-ajax" action="#" method="post" novalidate>
-          
-          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <label class="sr-only" for="sub-email">Email</label>
-          <input id="sub-email" type="email" name="email" placeholder="name@company.com" required autocomplete="email">
-          <button class="btn btn-primary btn-sm" type="submit">登録する</button>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p>
-      <p class="footer-legal">
-        <a href="../../../jp/privacy-policy/">プライバシー</a>
-        <a href="../../../jp/terms-of-use/">利用規約</a>
-        <a href="../../../jp/information-security-policy/">セキュリティポリシー</a>
-      </p>
-    </div>
-  </div>
-</footer>
-<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-
+<footer class="site-footer"> <div class="container"> <div class="footer-top"> <div class="footer-brand"> <img src="../../../static/img/apmic-logo-white.png" alt="APMIC" width="140" height="34" loading="lazy"> <p>Own your AI. Control your intelligence.</p> <p class="footer-company">Accelerate Private Machine Intelligence Company</p> <div class="social"> <a href="https://www.facebook.com/apmic2017" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V8c0-1 .3-1.7 1.7-1.7h1.5V3.2C16.4 3.1 15.5 3 14.5 3 12.2 3 10.5 4.4 10.5 7.2V10H8v3.5h2.5V21h3z"></path></svg></a> <a href="https://www.linkedin.com/company/apmic" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.9v1.7h.1c.4-.8 1.5-1.9 3.3-1.9 3.5 0 4.2 2.2 4.2 5.2V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.5-2.3 3.2V21H9V9z"></path></svg></a> <a href="https://www.youtube.com/channel/UCbJGWjvf7nIntBEAjrrQmqA" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3-5.2 3z"></path></svg></a> <a href="https://www.instagram.com/apmic2017/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a> <a href="https://huggingface.co/APMIC" target="_blank" rel="noopener" aria-label="Hugging Face" class="social-text">🤗</a> </div> </div> <div class="footer-cols"> <div class="footer-col"> <h3>製品</h3> <ul> <li><a href="../../">PrivStudio</a></li><li><a href="../../model-library/">モデルライブラリ</a></li><li><a href="../../#templates">ファインチューニング用テンプレート</a></li> </ul> </div> <div class="footer-col"> <h3>ソリューション</h3> <ul> <li><a href="../../startups/">特化型 AI スタートアップ向け</a></li><li><a href="../../integrators/">SIer 向け</a></li><li><a href="../../customers/">活用例と実績</a></li> </ul> </div> <div class="footer-col"> <h3>リソース</h3> <ul> <li><a href="../../help-center/privtuner-quickstart/">クイックスタート</a></li><li><a href="../../#faq">よくある質問</a></li> </ul> </div> <div class="footer-col"> <h3>会社情報</h3> <ul> <li><a href="../../about-us/">APMIC について</a></li><li><a href="../../trust/">トラストセンター</a></li><li><a href="../../contact-us/">お問い合わせ</a></li> </ul> </div> </div> <div class="footer-news" id="newsletter"> <h3>ニュースレター</h3> <p>企業が自ら保有する AI、ファインチューニング、導入に関する最新情報をいち早く受け取れます。</p> <form class="subscribe-form js-ajax" action="https://docs.google.com/forms/d/e/1FAIpQLSdMUtVrtysov2IHZJ_N0Pb5CwTw9eyvNXHp-OnDL2TxnWhKUA/formResponse" method="post" novalidate data-sending="送信中…" data-error="エラーが発生しました。しばらくしてからもう一度お試しください。"> <input type="hidden" name="entry.1373903654" value="JP-ja"> <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"> <label class="sr-only" for="sub-name">お名前</label> <input id="sub-name" class="sub-name" type="text" name="entry.666757054" placeholder="お名前" required maxlength="80" autocomplete="name"> <label class="sr-only" for="sub-email">メール</label> <input id="sub-email" type="email" name="entry.560343405" maxlength="200" placeholder="name@company.com" required autocomplete="email"> <button class="btn btn-primary btn-sm" type="submit">登録</button> <p class="form-msg" role="status" aria-live="polite" data-ok="ご登録ありがとうございます。ニュースレターをメールでお届けします。"></p> </form> </div> </div> <div class="footer-bottom"> <p>© 2026 APMIC (Accelerate Private Machine Intelligence Company). All Rights Reserved.</p> <p class="footer-legal"> <a href="https://www.apmic.ai/en/privacy-policy/">プライバシー</a> <a href="https://www.apmic.ai/en/terms-of-use/">利用規約</a> <a href="https://www.apmic.ai/en/information-security-policy/">セキュリティポリシー</a> </p> </div> </div> </footer>
+<button class="to-top" id="to-top" type="button" aria-label="ページの先頭へ"><svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <script src="../../../static/js/site.js?v=8" defer></script>
-
 <script>
-/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 */
-(function () {
-  var en = document.documentElement.lang.indexOf('en') === 0;
-  var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : '這是靜態預覽版，表單與搜尋功能尚未啟用。';
-  document.addEventListener('submit', function (e) {
-    e.preventDefault(); e.stopImmediatePropagation();
-    var box = e.target.querySelector('.form-msg');
-    if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); }
-  }, true);
+/* 靜態預覽版：表單與搜尋需要後端，這裡先攔下來並顯示說明 (same shim as the other staging pages; remove when the form backend is live) */
+(function () { var en = document.documentElement.lang.indexOf('en') === 0; var note = en ? 'This is a static preview. Forms and search are not enabled yet.' : (document.documentElement.lang.indexOf('ja') === 0 ? 'これは静的プレビューです。フォームと検索はまだ有効になっていません。' : '這是靜態預覽版，表單與搜尋功能尚未啟用。'); document.addEventListener('submit', function (e) { if (/docs\.google\.com\/forms\//.test(e.target.getAttribute('action') || '')) return; e.preventDefault(); e.stopImmediatePropagation(); var box = e.target.querySelector('.form-msg'); if (box) { box.textContent = note; box.className = 'form-msg err'; } else { alert(note); } }, true); })();
+</script>
+<script>
+(function(){
+  var words=["問い合わせの振り分け","契約書の項目抽出","個人情報のマスキング","ブランドに沿った返信の作成"],i=0,el=document.getElementById("u2-word");
+  if(el&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove("is-in");void el.offsetWidth;el.classList.add("is-in");},2400);}
+  document.querySelectorAll("[data-tabs]").forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll("[role=tab]"));
+    function sel(i,focus){tabs.forEach(function(t,k){var on=k===i,p=document.getElementById(t.getAttribute("aria-controls"));t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("is-on",on);});if(focus)tabs[i].focus();}
+    tabs.forEach(function(t,k){t.addEventListener("click",function(){sel(k)});t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:(e.key==="ArrowLeft"?-1:0);if(d){e.preventDefault();sel((k+d+tabs.length)%tabs.length,true);}});});
+  });
+  document.querySelectorAll("[data-flow]").forEach(function(flow){
+    var tabs=[].slice.call(flow.querySelectorAll("[role=tab]")),panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"))});
+    var cur=0,ms=4200,timer=null,still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,seen=false;
+    flow.style.setProperty("--flow-ms",ms+"ms");
+    function show(i){cur=i;tabs.forEach(function(t,k){var on=k===i;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;t.classList.toggle("is-done",k<i);panels[k].hidden=!on;panels[k].classList.toggle("is-on",on);});}
+    function play(){if(still)return;stop();flow.classList.add("is-playing");restartBar();timer=setInterval(function(){show((cur+1)%tabs.length);restartBar();},ms);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}flow.classList.remove("is-playing");}
+    function restartBar(){var i=tabs[cur].querySelector(".u2-flow-bar i");if(i){i.style.animation="none";void i.offsetWidth;i.style.animation="";}}
+    tabs.forEach(function(t,k){t.addEventListener("click",function(){show(k);stop();});
+      t.addEventListener("keydown",function(e){var d=e.key==="ArrowDown"||e.key==="ArrowRight"?1:(e.key==="ArrowUp"||e.key==="ArrowLeft"?-1:0);if(d){e.preventDefault();var n=(cur+d+tabs.length)%tabs.length;show(n);tabs[n].focus();stop();}});});
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;play();}else if(!e.isIntersecting&&timer){stop();seen=false;}})},{threshold:.4}).observe(flow);}else{play();}
+    show(0);
+  });
+  document.querySelectorAll(".u2-carousel").forEach(function(c){
+    var cards=[].slice.call(c.querySelectorAll(".u2-mc")),n=cards.length,cur=0,timer=null,bar=c.querySelector(".u2-mc-bar i");
+    var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function draw(){
+      var w=c.clientWidth,step=w<600?200:(w<1100?250:300);
+      cards.forEach(function(el,i){
+        var d=((i-cur)%n+n)%n; if(d>n/2)d-=n;
+        var a=Math.abs(d),s=a===0?1:(a===1?.86:.74),show=a<=(w<600?1:2);
+        el.style.transform="translateX("+(d*step)+"px) scale("+s+")";
+        el.style.opacity=show?(a===0?1:.9):0; el.style.zIndex=10-a; el.style.pointerEvents=show?"auto":"none";
+        el.setAttribute("data-pos",d); el.setAttribute("aria-hidden",show?"false":"true"); el.tabIndex=show?0:-1;
+      });
+      if(bar)bar.style.width=((cur+1)/n*100)+"%";
+    }
+    function go(k){cur=((cur+k)%n+n)%n;draw();}
+    function play(){if(still)return;stop();timer=setInterval(function(){go(1)},3500);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    c.querySelectorAll(".u2-mc-btn").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.dir);play();})});
+    cards.forEach(function(el,i){el.addEventListener("click",function(e){var d=+el.getAttribute("data-pos");if(d!==0){e.preventDefault();go(d);play();}})});
+    c.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(-1);play();}if(e.key==="ArrowRight"){go(1);play();}});
+    c.addEventListener("mouseenter",stop);c.addEventListener("mouseleave",play);c.addEventListener("focusin",stop);c.addEventListener("focusout",play);
+    window.addEventListener("resize",draw);draw();play();
+  });
+  document.querySelectorAll(".u2-code").forEach(function(box){
+    var tabs=box.querySelectorAll(".u2-code-tabs button");
+    tabs.forEach(function(b){b.addEventListener("click",function(){
+      tabs.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+      box.querySelectorAll("pre").forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
+    })});
+  });
 })();
 </script>
 </body>
